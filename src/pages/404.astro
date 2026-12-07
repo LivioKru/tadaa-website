@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import Button from '../components/Button.astro';
+import Bang from '../components/Bang.astro';
+---
+<Base title="Seite nicht gefunden" noindex>
+  <section class="nf wrap">
+    <p class="nf__code display" aria-hidden="true">4<Bang class="nf__bang" />4</p>
+    <h1 class="h2">Hier ist leider nichts.</h1>
+    <p class="lead muted">Diese Seite gibt es nicht, oder nicht mehr. Kein Drama.</p>
+    <Button href="/" variant="tinte" arrow>Zur Startseite</Button>
+  </section>
+</Base>
+<style>
+  .nf { display: grid; gap: var(--s-5); justify-items: start; padding-top: var(--s-8); }
+  .nf__code { display: flex; align-items: flex-end; font-size: clamp(8rem, 30vw, 22rem); line-height: 0.8; }
+  .nf__bang { width: 0.3em; height: 0.7em; margin: 0 0.04em 0.02em; }
+</style>

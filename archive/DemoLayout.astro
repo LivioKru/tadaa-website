@@ -1,0 +1,36 @@
+---
+/**
+ * Wrapper for design examples. Adds a clear disclosure bar ("fictional business")
+ * and a way back to tadaa!. ?shot=1 hides the bar for screenshot generation.
+ */
+import Base from './Base.astro';
+import Bang from '../components/Bang.astro';
+import { demoBySlug } from '../data/demos';
+interface Props { slug: string }
+const demo = demoBySlug(Astro.props.slug)!;
+---
+<Base title={`${demo.name}: Designbeispiel`} description={`Designbeispiel von tadaa! für ein fiktives Unternehmen (${demo.industry}).`} chrome={false} noindex>
+  <div class="demobar" role="note">
+    <a href="/beispiele" class="demobar__back"><Bang class="demobar__bang" stem="#f2f2ef" /><span>Zurück zu tadaa!</span></a>
+    <p class="demobar__txt"><strong>Designbeispiel.</strong> «{demo.name}» ist ein erfundenes Unternehmen. Alle Angaben sind fiktiv.</p>
+    <a href="/bestellen" class="demobar__cta">Auch so eine Website? Ab CHF 499</a>
+  </div>
+  <slot />
+</Base>
+<style>
+  .demobar {
+    position: relative; z-index: 60;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1.25rem;
+    padding: 0.6rem var(--gutter);
+    background: var(--tinte); color: var(--kreide);
+    font-family: var(--font); font-size: 0.85rem; line-height: 1.3;
+  }
+  .demobar a { color: inherit; text-decoration: none; font-weight: 700; }
+  .demobar__back { display: inline-flex; align-items: center; gap: 0.5rem; }
+  .demobar__bang { width: 0.8rem; height: 1.2rem; }
+  .demobar__txt { flex: 1 1 18rem; color: var(--grau-on-dark); }
+  .demobar__txt strong { color: var(--kreide); }
+  .demobar__cta { background: var(--sonne); color: var(--tinte) !important; padding: 0.4rem 0.9rem; border-radius: var(--r-pill); }
+  .demobar a:focus-visible { outline-color: var(--sonne); }
+  :global(html.shot) .demobar { display: none; }
+</style>

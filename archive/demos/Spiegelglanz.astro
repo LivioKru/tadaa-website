@@ -1,0 +1,118 @@
+---
+// FICTIONAL design example – car detailing. All names, prices and data are invented.
+const pkgs = [
+  { t: 'Innen', p: '149', d: ['Staubsaugen & Polster', 'Cockpit & Scheiben', 'Geruchsneutralisierung'] },
+  { t: 'Aussen', p: '189', d: ['Handwäsche', 'Felgen & Reifen', 'Wachsversiegelung'] },
+  { t: 'Komplett', p: '299', d: ['Innen + Aussen', 'Lackreinigung', 'Abhol-Service'], hot: true },
+  { t: 'Keramik', p: 'ab 890', d: ['Lackkorrektur', 'Keramikversiegelung', 'Bis zu 3 Jahre Schutz'] },
+];
+---
+<div class="sg">
+  <header class="sg-nav">
+    <a href="#" class="sg-logo">Spiegel<span>glanz</span></a>
+    <a href="#termin" class="sg-btn sg-btn--ghost">Termin anfragen</a>
+  </header>
+
+  <section class="sg-hero">
+    <h1><span class="sg-shine">Glanz,</span><br />der bleibt.</h1>
+    <p class="sg-lead">Professionelle Fahrzeugaufbereitung im Raum Zug. Wir holen dein Auto ab und bringen es zurück, als käme es direkt vom Band.</p>
+    <div class="sg-car" aria-hidden="true">
+      <svg viewBox="0 0 800 260">
+        <defs>
+          <linearGradient id="sg-body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3a3a"/><stop offset=".45" stop-color="#0d0d0d"/><stop offset="1" stop-color="#000"/></linearGradient>
+          <linearGradient id="sg-glare" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+          <clipPath id="sg-clip"><path d="M40 190c0-30 20-44 60-50l120-18c40-40 90-72 170-76 90-4 150 20 200 64l110 20c40 8 60 26 60 56v14H40z"/></clipPath>
+        </defs>
+        <ellipse cx="400" cy="236" rx="360" ry="14" fill="#d4f05a" opacity=".25"/>
+        <path d="M40 190c0-30 20-44 60-50l120-18c40-40 90-72 170-76 90-4 150 20 200 64l110 20c40 8 60 26 60 56v14H40z" fill="url(#sg-body)" stroke="#555" stroke-width="1.5"/>
+        <path d="M250 120c36-34 80-56 140-58 70-2 116 14 150 48z" fill="#1d2326" stroke="#555" stroke-width="1.5"/>
+        <path d="M390 62v58" stroke="#555" stroke-width="2"/>
+        <g clip-path="url(#sg-clip)"><rect class="sg-glare" x="-200" y="0" width="160" height="260" fill="url(#sg-glare)" transform="skewX(-20)"/></g>
+        <circle cx="200" cy="214" r="40" fill="#0a0a0a" stroke="#777" stroke-width="3"/><circle cx="200" cy="214" r="18" fill="#d4f05a"/>
+        <circle cx="610" cy="214" r="40" fill="#0a0a0a" stroke="#777" stroke-width="3"/><circle cx="610" cy="214" r="18" fill="#d4f05a"/>
+      </svg>
+    </div>
+  </section>
+
+  <section class="sg-pkgs" aria-labelledby="sg-p">
+    <h2 id="sg-p">Pakete</h2>
+    <div class="sg-grid">
+      {pkgs.map((p) => (
+        <article class:list={['sg-card', { 'sg-card--hot': p.hot }]}>
+          <h3>{p.t}</h3>
+          <p class="sg-price"><small>CHF</small> {p.p}</p>
+          <ul>{p.d.map((x) => <li>{x}</li>)}</ul>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="sg-steps">
+    <ol>
+      <li><b>Anfragen</b>Per Formular oder WhatsApp.</li>
+      <li><b>Abholen</b>Wir holen dein Auto zuhause oder im Büro ab.</li>
+      <li><b>Glänzen</b>Zurück am gleichen Tag, bei Keramik nach 2 Tagen.</li>
+    </ol>
+  </section>
+
+  <section class="sg-cta" id="termin">
+    <p>Bereit für den<br /><em>Spiegel-Effekt?</em></p>
+    <a href="#" class="sg-btn">Termin anfragen</a>
+    <span>Musterstrasse 8, 6300 Zug · +41 00 000 00 00</span>
+  </section>
+
+  <footer class="sg-foot">Spiegelglanz, fiktives Designbeispiel</footer>
+</div>
+
+<style>
+  .sg { --lime: #d4f05a; --bg: #0a0a0a; --mute: #8d8d8d; background: var(--bg); color: #f4f4f4; font-family: var(--font); min-height: 100vh; overflow: hidden; }
+  .sg h1, .sg h2, .sg h3, .sg-logo, .sg-cta p, .sg-price { font-stretch: 125%; font-weight: 800; font-style: italic; text-transform: uppercase; letter-spacing: -0.02em; }
+  .sg-nav { display: flex; justify-content: space-between; align-items: center; padding: 1.25rem clamp(1.25rem, 4vw, 3rem); }
+  .sg-logo { font-size: 1.3rem; color: #fff; text-decoration: none; }
+  .sg-logo span { color: var(--lime); }
+  .sg-btn { display: inline-block; background: var(--lime); color: #0a0a0a !important; font-weight: 800; font-stretch: 112%; padding: 0.9rem 1.5rem; border-radius: 0.35rem; text-decoration: none; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 0.04em; transform: skewX(-8deg); }
+  .sg-btn--ghost { background: transparent; color: var(--lime) !important; box-shadow: inset 0 0 0 2px var(--lime); }
+
+  .sg-hero { padding: clamp(2.5rem, 7vw, 6rem) clamp(1.25rem, 4vw, 3rem) 0; display: grid; gap: 1.5rem; }
+  .sg-hero h1 { font-size: clamp(3rem, 10vw, 9.5rem); line-height: 0.85; }
+  .sg-shine {
+    background: linear-gradient(100deg, #fff 30%, var(--lime) 45%, #fff 60%) 0 0 / 300% 100%;
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .sg-lead { max-width: 30rem; color: var(--mute); font-size: 1.1rem; }
+  .sg-car { margin: 1rem -4% 0; }
+  .sg-car svg { width: 100%; height: auto; }
+  @media (prefers-reduced-motion: no-preference) {
+    .sg-shine { animation: sg-shine 4s ease-in-out infinite; }
+    .sg-glare { animation: sg-glare 4s ease-in-out infinite; }
+  }
+  @keyframes sg-shine { 0%, 20% { background-position: 100% 0; } 60%, 100% { background-position: 0 0; } }
+  @keyframes sg-glare { 0%, 20% { transform: skewX(-20deg) translateX(0); } 70%, 100% { transform: skewX(-20deg) translateX(1200px); } }
+
+  .sg-pkgs { padding: clamp(3rem, 8vw, 6rem) clamp(1.25rem, 4vw, 3rem); }
+  .sg-pkgs h2 { font-size: clamp(2.2rem, 5vw, 4rem); margin-bottom: 2rem; }
+  .sg-grid { display: grid; gap: 1rem; }
+  @media (min-width: 40rem) { .sg-grid { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 70rem) { .sg-grid { grid-template-columns: repeat(4, 1fr); } }
+  .sg-card { border: 1px solid #2a2a2a; padding: 1.5rem; display: grid; gap: 1rem; align-content: start; background: linear-gradient(160deg, #161616, #0a0a0a); }
+  .sg-card--hot { border-color: var(--lime); box-shadow: 0 0 0 1px var(--lime); }
+  .sg-card h3 { font-size: 1.4rem; }
+  .sg-price { font-size: 2.6rem; color: var(--lime); line-height: 1; }
+  .sg-price small { font-size: 0.9rem; }
+  .sg-card ul { list-style: none; padding: 0; display: grid; gap: 0.4rem; color: var(--mute); }
+  .sg-card li::before { content: '+ '; color: var(--lime); }
+
+  .sg-steps { padding: 0 clamp(1.25rem, 4vw, 3rem) clamp(3rem, 8vw, 6rem); }
+  .sg-steps ol { list-style: none; padding: 0; display: grid; gap: 1px; background: #2a2a2a; counter-reset: s; }
+  @media (min-width: 48rem) { .sg-steps ol { grid-template-columns: repeat(3, 1fr); } }
+  .sg-steps li { background: var(--bg); padding: 1.5rem 1.5rem 1.5rem 0; color: var(--mute); counter-increment: s; }
+  .sg-steps li::before { content: '0' counter(s); display: block; color: var(--lime); font-weight: 800; font-stretch: 125%; font-style: italic; font-size: 2rem; }
+  .sg-steps b { display: block; color: #fff; font-size: 1.15rem; }
+
+  .sg-cta { background: var(--lime); color: #0a0a0a; padding: clamp(3rem, 8vw, 6rem) clamp(1.25rem, 4vw, 3rem); display: grid; gap: 1.5rem; justify-items: start; }
+  .sg-cta p { font-size: clamp(2.2rem, 6vw, 5rem); line-height: 0.9; }
+  .sg-cta em { font-style: italic; }
+  .sg-cta .sg-btn { background: #0a0a0a; color: var(--lime) !important; }
+  .sg-cta span { font-size: 0.9rem; }
+  .sg-foot { padding: 1.25rem clamp(1.25rem, 4vw, 3rem); color: var(--mute); font-size: 0.8rem; }
+</style>

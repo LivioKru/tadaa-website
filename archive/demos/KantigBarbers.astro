@@ -1,0 +1,133 @@
+---
+// FICTIONAL design example – Barbershop. All names, prices and data are invented.
+import '@fontsource/dm-serif-display/400.css';
+import '@fontsource/dm-serif-display/400-italic.css';
+const services = [
+  ['Haarschnitt', 'Waschen, Schnitt, Styling', '45'],
+  ['Bart in Form', 'Konturen, Trimmen, Öl', '30'],
+  ['Schnitt & Bart', 'Das volle Programm', '70'],
+  ['Nassrasur', 'Heisses Tuch, Messer, Ruhe', '50'],
+  ['Kids bis 12', 'Für die kleinen Gentlemen', '30'],
+];
+const hours = [['Di–Fr', '09–19'], ['Sa', '08–15'], ['So–Mo', 'zu']];
+---
+<div class="kb">
+  <header class="kb-nav">
+    <a href="#" class="kb-logo">Kantig<span>Barbers</span></a>
+    <nav aria-label="Demo-Navigation"><a href="#leistungen">Preise</a><a href="#zeiten">Zeiten</a><a href="#termin" class="kb-btn kb-btn--sm">Termin</a></nav>
+  </header>
+
+  <section class="kb-hero">
+    <div class="kb-hero__txt">
+      <p class="kb-kicker">Barbershop in Winterthur</p>
+      <h1>Schnitt mit <em>Haltung.</em></h1>
+      <p class="kb-lead">Klassisches Handwerk, scharfe Konturen und eine Stunde, die nur dir gehört. Ohne Schnickschnack, mit gutem Kaffee.</p>
+      <a href="#termin" class="kb-btn">Termin buchen</a>
+    </div>
+    <div class="kb-pole" aria-hidden="true">
+      <div class="kb-pole__cap"></div>
+      <div class="kb-pole__glass"><div class="kb-pole__stripes"></div></div>
+      <div class="kb-pole__cap"></div>
+    </div>
+    <p class="kb-seal" aria-hidden="true"><span>Est. Winterthur</span></p>
+  </section>
+
+  <section class="kb-services" id="leistungen">
+    <h2>Preise</h2>
+    <ul>
+      {services.map(([t, d, p]) => (
+        <li><span class="kb-s__t">{t}<small>{d}</small></span><span class="kb-s__dots"></span><span class="kb-s__p">{p}.–</span></li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="kb-quote">
+    <p>«Wir schneiden nicht schnell. Wir schneiden gut.»</p>
+  </section>
+
+  <section class="kb-info" id="zeiten">
+    <div>
+      <h2>Öffnungszeiten</h2>
+      <dl>{hours.map(([d, h]) => <div><dt>{d}</dt><dd>{h}</dd></div>)}</dl>
+    </div>
+    <div id="termin">
+      <h2>Termin</h2>
+      <p>Online buchen oder einfach anrufen. Walk-ins, wenn ein Stuhl frei ist.</p>
+      <p class="kb-contact">Musterstrasse 12<br />8400 Winterthur<br />+41 00 000 00 00</p>
+      <a href="#" class="kb-btn">Jetzt online buchen</a>
+    </div>
+  </section>
+
+  <footer class="kb-foot"><span>Kantig Barbers</span><span>Fiktives Designbeispiel</span></footer>
+</div>
+
+<style>
+  .kb {
+    --bg: #141311; --brass: #c9a45c; --cream: #ede6d6; --mute: #a39d8f;
+    background: var(--bg); color: var(--cream);
+    font-family: var(--font);
+    min-height: 100vh;
+  }
+  .kb h1, .kb h2, .kb-logo, .kb-quote p { font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; text-transform: none; }
+  .kb-nav { display: flex; justify-content: space-between; align-items: center; padding: 1.5rem clamp(1.25rem, 5vw, 4rem); border-bottom: 1px solid #2c2a26; }
+  .kb-logo { font-size: 1.6rem; color: var(--cream); text-decoration: none; letter-spacing: 0.01em; }
+  .kb-logo span { font-family: var(--font); font-size: 0.65rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--brass); margin-left: 0.5rem; vertical-align: 0.4em; }
+  .kb-nav nav { display: flex; align-items: center; gap: clamp(0.75rem, 3vw, 2rem); font-size: 0.9rem; }
+  .kb-nav nav a { color: var(--cream); text-decoration: none; }
+  .kb-nav nav a:not(.kb-btn) { display: none; }
+  @media (min-width: 40rem) { .kb-nav nav a:not(.kb-btn) { display: inline; } }
+
+  .kb-btn { display: inline-block; background: var(--brass); color: #141311 !important; padding: 0.95rem 1.6rem; font-weight: 700; text-decoration: none; letter-spacing: 0.02em; transition: background 200ms; }
+  .kb-btn:hover { background: var(--cream); }
+  .kb-btn--sm { padding: 0.6rem 1.1rem; }
+
+  .kb-hero { position: relative; display: grid; gap: 3rem; padding: clamp(3rem, 8vw, 7rem) clamp(1.25rem, 5vw, 4rem); overflow: hidden; }
+  .kb-kicker { color: var(--brass); font-size: 0.8rem; letter-spacing: 0.25em; text-transform: uppercase; margin-bottom: 1.25rem; }
+  .kb-hero h1 { font-size: clamp(3.6rem, 10vw, 9rem); line-height: 0.92; letter-spacing: -0.01em; }
+  .kb-hero h1 em { color: var(--brass); }
+  .kb-lead { max-width: 30rem; color: var(--mute); font-size: 1.15rem; margin: 1.75rem 0 2.25rem; }
+  .kb-pole { display: none; }
+  .kb-seal {
+    position: absolute; right: 8%; top: 10%;
+    width: 8rem; height: 8rem; border-radius: 50%; border: 1px solid var(--brass);
+    display: grid; place-items: center; text-align: center;
+    color: var(--brass); font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+    transform: rotate(-12deg);
+  }
+  .kb-seal span { max-width: 5rem; }
+  @media (min-width: 56rem) {
+    .kb-hero { grid-template-columns: 1fr auto; align-items: center; }
+    .kb-pole { display: grid; justify-items: center; margin-right: 6vw; }
+    .kb-seal { right: auto; left: 52%; top: auto; bottom: 12%; }
+  }
+  .kb-pole__cap { width: 5.5rem; height: 1.5rem; background: linear-gradient(90deg, #8c7240, var(--brass), #f1d9a0, var(--brass), #7a6236); border-radius: 0.4rem; }
+  .kb-pole__glass { width: 4.25rem; height: 22rem; overflow: hidden; border-left: 1px solid #ffffff30; border-right: 1px solid #00000080; position: relative; }
+  .kb-pole__glass::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, #0008, #fff3 35%, #fff0 55%, #0009); }
+  .kb-pole__stripes { height: 200%; background: repeating-linear-gradient(-35deg, var(--cream) 0 18px, var(--brass) 18px 36px, #141311 36px 54px); }
+  @media (prefers-reduced-motion: no-preference) {
+    .kb-pole__stripes { animation: kb-roll 6s linear infinite; }
+  }
+  @keyframes kb-roll { to { transform: translateY(-50%); } }
+
+  .kb-services { padding: clamp(3rem, 8vw, 6rem) clamp(1.25rem, 5vw, 4rem); border-top: 1px solid #2c2a26; display: grid; gap: 2rem; }
+  .kb h2 { font-size: clamp(2.4rem, 5vw, 3.75rem); line-height: 1; }
+  .kb-services ul { list-style: none; padding: 0; display: grid; gap: 1.6rem; max-width: 52rem; }
+  .kb-services li { display: flex; align-items: baseline; gap: 1rem; font-size: 1.25rem; }
+  .kb-s__t { display: grid; }
+  .kb-s__t small { font-size: 0.85rem; color: var(--mute); }
+  .kb-s__dots { flex: 1; border-bottom: 1px dotted var(--mute); transform: translateY(-0.35rem); min-width: 2rem; }
+  .kb-s__p { font-family: 'DM Serif Display', serif; font-size: 1.6rem; color: var(--brass); }
+  @media (min-width: 56rem) { .kb-services { grid-template-columns: 1fr 2fr; } }
+
+  .kb-quote { background: var(--brass); color: #141311; padding: clamp(3rem, 7vw, 5rem) clamp(1.25rem, 5vw, 4rem); }
+  .kb-quote p { font-size: clamp(2rem, 5vw, 4rem); line-height: 1.05; font-style: italic; max-width: 20ch; }
+
+  .kb-info { display: grid; gap: 3rem; padding: clamp(3rem, 8vw, 6rem) clamp(1.25rem, 5vw, 4rem); }
+  .kb-info dl { margin-top: 1.5rem; display: grid; gap: 0.75rem; max-width: 22rem; font-size: 1.15rem; }
+  .kb-info dl div { display: flex; justify-content: space-between; border-bottom: 1px solid #2c2a26; padding-bottom: 0.75rem; }
+  .kb-info dd { color: var(--brass); }
+  .kb-info p { color: var(--mute); margin: 1.5rem 0; max-width: 26rem; }
+  .kb-contact { color: var(--cream) !important; line-height: 1.7; }
+  @media (min-width: 56rem) { .kb-info { grid-template-columns: 1fr 1fr; } }
+  .kb-foot { display: flex; justify-content: space-between; padding: 1.5rem clamp(1.25rem, 5vw, 4rem); border-top: 1px solid #2c2a26; color: var(--mute); font-size: 0.8rem; }
+</style>

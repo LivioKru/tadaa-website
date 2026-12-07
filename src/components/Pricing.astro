@@ -1,0 +1,200 @@
+---
+/**
+ * The price list. Set like a printed tariff card: rows, rules and figures,
+ * no cards, no badges, no icon grids.
+ */
+import { packages, comparison, care, chf } from '../data/packages';
+import Button from './Button.astro';
+
+const cols = [packages.one, packages.plus];
+const contents: Record<string, string> = {
+  one: 'Eine Seite mit bis zu sechs Abschnitten, zum Beispiel Angebot, Über uns, Preise, Galerie und Kontakt. Individuell gestaltet, auf dem Handy so gut wie am Computer. Wir helfen bei den Texten, richten das Kontaktformular und die Google-Grundlagen ein und schalten die Website auf. Eine Korrekturrunde ist inklusive.',
+  plus: 'Alles aus tadaa! one, dazu bis zu fünf eigene Seiten mit Platz für mehrere Angebote, Team, Galerie oder Preislisten. Jede Unterseite wird gestaltet, nicht kopiert. Erweiterte Google-Grundlagen und zwei Korrekturrunden sind inklusive.',
+};
+const careText = care.features.map((f) => f.label.replace('­', '')).join(', ').replace(/, ([^,]*)$/, ' und $1');
+const yes = (v: string | boolean) => (v === true ? 'Ja' : v);
+---
+<section class="pricing section" aria-label="Preisliste">
+  <div class="wrap">
+    <!-- price list -->
+    <div class="plist">
+      {cols.map((p) => (
+        <article class="prow" aria-labelledby={`p-${p.id}`}>
+          <header class="prow__name">
+            <h2 class="prow__title" id={`p-${p.id}`}>{p.name}</h2>
+            <p class="prow__tag">{p.tagline}</p>
+          </header>
+          <div class="prow__body">
+            <p class="prow__for">{p.forWhom}</p>
+            <p class="prow__inc">{contents[p.id]}</p>
+          </div>
+          <div class="prow__price">
+            <p class="price"><span class="price__cur">CHF</span><span class="price__n">{p.price}</span></p>
+            <p class="prow__once">einmalig, Fixpreis</p>
+            <Button href={`/bestellen?paket=${p.id}`} variant="tinte" class="prow__cta">{p.name} bestellen</Button>
+          </div>
+        </article>
+      ))}
+
+      <article class="prow prow--care" id="care" aria-labelledby="p-care">
+        <header class="prow__name">
+          <p class="prow__kicker">Dazu, wenn du willst</p>
+          <h2 class="prow__title" id="p-care">{care.name}</h2>
+          <p class="prow__tag">Hosting und Wartung</p>
+        </header>
+        <div class="prow__body">
+          <p class="prow__for">Für alle, die sich nicht um Technik kümmern wollen.</p>
+          <p class="prow__inc">Wir hosten deine Website, kümmern uns um SSL-Zertifikat, Backups, Updates und Überwachung und sind für technische Fragen da. {care.notIncluded}</p>
+        </div>
+        <div class="prow__price">
+          <p class="price"><span class="price__cur">CHF</span><span class="price__n">{care.price}</span></p>
+          <p class="prow__once">pro {care.interval}, optional</p>
+        </div>
+      </article>
+    </div>
+
+    <!-- what else -->
+    <div class="extra">
+      <h2 class="h3 extra__title">Was sonst noch anfällt</h2>
+      <dl class="extra__list">
+        <div>
+          <dt>Die Domain</dt>
+          <dd>Deine Adresse, zum Beispiel www.dein-name.ch. Sie läuft auf deinen Namen, die Kosten weisen wir dir vor der Bestellung separat aus. Hast du schon eine, nutzen wir sie.</dd>
+        </div>
+        <div>
+          <dt>Änderungen nach dem Launch</dt>
+          <dd>Neue Texte, Bilder oder Seiten machen wir gern. Du bekommst vorher einen Preis, auch wenn du tadaa! care hast.</dd>
+        </div>
+        <div>
+          <dt>Die Bezahlung</dt>
+          <dd>Nach deiner Anfrage bekommst du eine Auftragsbestätigung mit Rechnung. Sobald sie bezahlt ist, legen wir los.</dd>
+        </div>
+      </dl>
+    </div>
+
+    <!-- detail table -->
+    <div class="detail">
+      <h2 class="h3 detail__title" id="detail-title">Die Pakete im Detail</h2>
+      <div class="detail__scroll">
+        <table class="dtable" aria-labelledby="detail-title">
+          <thead>
+            <tr><td></td>{cols.map((p) => <th scope="col">{p.name}</th>)}</tr>
+          </thead>
+          <tbody>
+            {comparison.map((row) => (
+              <tr><th scope="row">{row.label}</th><td>{yes(row.one)}</td><td>{yes(row.plus)}</td></tr>
+            ))}
+            <tr class="dtable__sum"><th scope="row">Preis</th>{cols.map((p) => <td>{chf(p.price)}</td>)}</tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- calculator, written as a sentence -->
+  <div class="band band--weiss calcband">
+    <form class="wrap calc" data-calc action="/bestellen" method="get" aria-labelledby="calc-title">
+      <h2 class="sr-only" id="calc-title">Kosten berechnen</h2>
+      <p class="calc__sentence">
+        Ich nehme
+        <span class="seg" role="radiogroup" aria-label="Paket">
+          {cols.map((p, i) => (
+            <label><input type="radio" name="paket" value={p.id} checked={i === 0} /><span>{p.name}</span></label>
+          ))}
+        </span>
+        <span class="seg" role="radiogroup" aria-label="Hosting und Wartung">
+          <label><input type="radio" name="care" value="ja" checked /><span>mit</span></label>
+          <label><input type="radio" name="care" value="nein" /><span>ohne</span></label>
+        </span>
+        tadaa! care.
+      </p>
+      <output class="calc__out" aria-live="polite">
+        Das macht <strong data-once>{chf(499)}</strong> einmalig<span data-monthly-wrap> und <strong data-monthly>{chf(29)}</strong> pro Monat</span>.
+        Im ersten Jahr sind das <strong data-year>{chf(499 + 29 * 12)}</strong>, zuzüglich Domain.
+      </output>
+      <Button type="submit" variant="sonne" size="lg" arrow class="calc__cta">So bestellen</Button>
+    </form>
+  </div>
+</section>
+
+<style>
+  /* ----- price list ----- */
+  .plist { border-top: 3px solid var(--tinte); }
+  .prow {
+    display: grid; gap: var(--s-4) var(--s-7);
+    padding-block: clamp(1.75rem, 4vw, 3rem);
+    border-bottom: 1.5px solid var(--tinte);
+  }
+  .prow--care { border-bottom-width: 3px; }
+  .prow__kicker { font-size: var(--fs-small); font-weight: 600; color: var(--grau-700); margin-bottom: var(--s-2); }
+  .prow__title { font-family: var(--font-display); font-weight: var(--display-weight); font-size: var(--fs-h3); line-height: 1; letter-spacing: -0.02em; }
+  .prow__tag { margin-top: var(--s-2); font-weight: 600; }
+  .prow__for { font-size: var(--fs-lead); line-height: 1.35; max-width: 34rem; }
+  .prow__inc { margin-top: var(--s-3); color: var(--grau-700); max-width: 36rem; }
+  .prow__price { display: grid; justify-items: start; align-content: start; gap: var(--s-1); }
+  .price { display: flex; align-items: flex-start; gap: 0.15em; font-family: var(--font-display); font-weight: var(--display-weight); line-height: 0.85; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+  .price__cur { font-size: 1.1rem; letter-spacing: 0; margin-top: 0.3em; }
+  .price__n { font-size: clamp(3.75rem, 7vw, 6rem); }
+  .prow__once { font-size: var(--fs-small); font-weight: 600; }
+  .prow :global(.prow__cta) { margin-top: var(--s-4); }
+
+  @media (min-width: 60rem) {
+    .prow { grid-template-columns: minmax(0, 3fr) minmax(0, 5fr) minmax(0, 3fr); }
+    .prow__price { justify-items: end; text-align: right; }
+  }
+
+  /* ----- extras ----- */
+  .extra, .detail { margin-top: clamp(3.5rem, 7vw, 6rem); display: grid; gap: var(--s-6); }
+  .extra__list { display: grid; gap: var(--s-6); }
+  .extra__list dt { font-weight: 700; margin-bottom: var(--s-2); }
+  .extra__list dd { color: var(--grau-700); max-width: 30rem; }
+  @media (min-width: 60rem) {
+    .extra, .detail { grid-template-columns: minmax(0, 3fr) minmax(0, 8fr); column-gap: var(--s-7); }
+    .extra__list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+
+  /* ----- detail table ----- */
+  .detail__scroll { overflow-x: auto; }
+  .dtable { width: 100%; border-collapse: collapse; text-align: left; font-variant-numeric: tabular-nums; }
+  .dtable th, .dtable td { padding: 0.85rem 1rem 0.85rem 0; border-bottom: 1px solid var(--grau-300); vertical-align: top; }
+  .dtable thead th { font-weight: 700; border-bottom: 2px solid var(--tinte); }
+  .dtable tbody th { font-weight: 600; width: 34%; }
+  @media (max-width: 40rem) { .dtable { font-size: var(--fs-small); } .dtable th, .dtable td { padding-right: 0.6rem; } }
+  .dtable__sum th, .dtable__sum td { border-bottom: 2px solid var(--tinte); font-weight: 700; }
+
+  /* ----- calculator ----- */
+  .calcband { margin-top: clamp(3.5rem, 7vw, 6rem); }
+  .calc { display: grid; gap: var(--s-5); justify-items: start; }
+  .calc__sentence {
+    font-family: var(--font-display); font-weight: 600;
+    font-size: clamp(1.75rem, 3.6vw, 3rem); line-height: 1.5; letter-spacing: -0.02em;
+    max-width: 52rem;
+  }
+  .seg { display: inline-flex; vertical-align: middle; background: var(--kreide); border-radius: var(--r-pill); padding: 4px; gap: 2px; }
+  .seg label { position: relative; }
+  .seg input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+  .seg span { display: block; padding: 0.2em 0.6em; border-radius: var(--r-pill); font-size: 0.6em; line-height: 1.4; transition: background-color var(--t-fast), color var(--t-fast); }
+  .seg input:checked + span { background: var(--tinte); color: var(--kreide); }
+  .seg input:focus-visible + span { outline: 3px solid var(--veilchen); outline-offset: 2px; }
+  .calc__out { font-size: var(--fs-lead); line-height: 1.5; max-width: 40rem; }
+  .calc__out strong { font-variant-numeric: tabular-nums; }
+</style>
+
+<script>
+  import { packages, care } from '../data/packages';
+  const form = document.querySelector<HTMLFormElement>('[data-calc]');
+  const fmt = (n: number) => `CHF ${n.toLocaleString('de-CH')}`;
+  const update = () => {
+    if (!form) return;
+    const data = new FormData(form);
+    const pkg = packages[(data.get('paket') as 'one' | 'plus') ?? 'one'];
+    const withCare = data.get('care') === 'ja';
+    const monthly = withCare ? care.price : 0;
+    form.querySelector('[data-once]')!.textContent = fmt(pkg.price);
+    form.querySelector('[data-monthly]')!.textContent = fmt(monthly);
+    form.querySelector<HTMLElement>('[data-monthly-wrap]')!.hidden = !withCare;
+    form.querySelector('[data-year]')!.textContent = fmt(pkg.price + monthly * 12);
+  };
+  form?.addEventListener('change', update);
+  update();
+</script>

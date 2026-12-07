@@ -1,0 +1,16 @@
+---
+// 1:1 render target for social/OG exports (noindex, not linked publicly).
+import Base from '../../layouts/Base.astro';
+import SocialTemplate, { TEMPLATES, type Kind } from '../../components/SocialTemplate.astro';
+export function getStaticPaths() {
+  return Object.keys(TEMPLATES).map((kind) => ({ params: { kind } }));
+}
+const kind = Astro.params.kind as Kind;
+---
+<Base title={`Vorlage ${TEMPLATES[kind].label}`} chrome={false} noindex>
+  <SocialTemplate kind={kind} />
+</Base>
+<style is:global>
+  body:has(.sm) { margin: 0; background: #fff; }
+  @media (prefers-reduced-motion: no-preference) { .sm * { animation: none !important; } }
+</style>

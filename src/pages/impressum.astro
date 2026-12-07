@@ -1,0 +1,23 @@
+---
+import Legal from '../layouts/Legal.astro';
+import { site } from '../data/site';
+const c = site.company;
+---
+<Legal title="Impressum">
+  <h2>Verantwortlich für den Inhalt</h2>
+  <p>
+    <span class="ph">{c.legalName}</span><br />
+    {c.owner}<br />
+    <span class="ph">{c.street}</span><br />
+    <span class="ph">{c.city}</span><br />
+    Schweiz
+  </p>
+  <h2>Kontakt</h2>
+  <p>E-Mail: <span class="ph">{site.email}</span><br />Telefon: <span class="ph">{site.phone}</span></p>
+  <h2>Unternehmensangaben</h2>
+  <p><span class="ph">{c.uid}</span></p>
+  <h2>Haftungsausschluss</h2>
+  <p><span class="ph">[PLATZHALTER: Haftungsausschluss für Inhalte und Links, rechtlich prüfen lassen]</span></p>
+  <h2>Designbeispiele</h2>
+  <p>Das auf dieser Website gezeigte Designbeispiel «Studio N°8» zeigt ein erfundenes Unternehmen. Name, Adresse, Team, Preise und weitere Angaben sind fiktiv, die Porträts zeigen Models. Ähnlichkeiten mit realen Unternehmen sind nicht beabsichtigt. Die Fotografien stammen von Unsplash (Unsplash-Lizenz), der Bildnachweis steht im Footer des Beispiels.</p>
+</Legal>

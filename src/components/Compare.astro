@@ -1,0 +1,97 @@
+---
+import Bang from './Bang.astro';
+const agency = [
+  'Erstgespräch vereinbaren',
+  'Briefing-Workshop',
+  'Auf die Offerte warten',
+  'Offerte entziffern',
+  'Moodboard-Meeting',
+  'Zwischenpräsentation',
+  'Rechnung mit Überraschung',
+];
+const tadaa = ['Paket wählen.', 'Formular ausfüllen.', 'Prüfen und freigeben.'];
+const points = [
+  { t: 'Fixpreis', d: 'Du weisst vorher, was deine Website kostet. Auf den Franken genau.' },
+  { t: 'Eine Ansprechperson', d: 'Kein Ticketsystem, kein Weiterleiten. Ein Mensch, der dein Projekt kennt.' },
+  { t: 'Gestaltet, nicht geklont', d: 'Farben, Schrift und Aufbau werden auf dein Business abgestimmt.' },
+  { t: 'Aus der Schweiz', d: 'Wir kennen den Markt, deine Kundschaft und das Grüezi am Telefon.' },
+];
+interface Props { tone?: 'weiss' | 'flieder' | 'gletscher' | 'sonne' }
+const { tone } = Astro.props;
+---
+<section class:list={['compare section', tone && `band band--${tone}`]} aria-labelledby="compare-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="h2" id="compare-title">Den Agentur-Teil lassen wir weg</h2>
+      <p class="lead muted">
+        Eine Website für ein kleines Business sollte kein Grossprojekt sein. Wir haben alles gestrichen, was dich Zeit und Nerven kostet, aber nichts besser macht.
+      </p>
+    </div>
+
+    <div class="split">
+      <div class="todo" data-strike>
+        <h3 class="todo__title">So läuft es oft bei Agenturen</h3>
+        <ol class="todo__list" role="list">
+          {agency.map((item, i) => (
+            <li style={`--i:${i}`}>
+              <span class="todo__box" aria-hidden="true"></span>
+              <span class="todo__text">{item}<span class="sr-only"> (gestrichen)</span>
+                <svg class="todo__strike" viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 12C60 6 120 15 180 9s90-2 116 1" /></svg>
+              </span>
+            </li>
+          ))}
+        </ol>
+      </div>
+
+      <div class="way">
+        <h3 class="todo__title">So läuft es bei tadaa!</h3>
+        <ol class="way__list" role="list">
+          {tadaa.map((t) => <li>{t}</li>)}
+          <li class="way__final">Tadaa<Bang class="way__bang" stem="var(--tinte)" dot="var(--weiss)" /></li>
+        </ol>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .split { display: grid; border-top: 2px solid var(--tinte); }
+  .todo, .way { padding: var(--s-6) 0; }
+  .way { border-top: 2px solid var(--tinte); display: flex; flex-direction: column; }
+  .todo__title { font-weight: 700; font-size: var(--fs-small); margin-bottom: var(--s-5); }
+  .todo__list { display: grid; gap: 0.35rem; }
+  .todo__list li { display: flex; align-items: center; gap: var(--s-4); font-size: clamp(1.1rem, 1.8vw, 1.45rem); color: var(--tinte); }
+  .todo__box { flex: none; width: 1.15rem; height: 1.15rem; border: 2px solid var(--tinte); border-radius: 3px; }
+  .todo__text { position: relative; display: inline-block; white-space: nowrap; }
+  .todo__strike {
+    position: absolute; left: -4%; top: 50%;
+    width: 108%; height: 0.7em; transform: translateY(-50%);
+    overflow: visible;
+  }
+  .todo__strike path { fill: none; stroke: var(--paprika); stroke-width: 4; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+
+  .way__list { display: grid; gap: 0.1em; margin-top: auto; }
+  .way__list li {
+    font-family: var(--font-display); font-weight: var(--display-weight);
+    line-height: 0.92;
+    font-size: clamp(2.3rem, 4.6vw, 4.4rem);
+  }
+  .way__final { display: inline-flex; align-items: flex-end; }
+  .way__bang { width: 0.33em; height: 0.72em; margin-left: 0.05em; margin-bottom: 0.06em; }
+
+
+  @media (min-width: 52rem) {
+    .split { grid-template-columns: 1fr 1fr; }
+    .todo { padding-right: var(--s-7); }
+    .way { border-top: 0; border-left: 2px solid var(--tinte); padding-left: var(--s-7); }
+  }
+
+  /* strike-through: drawn when scrolled into view (JS adds .is-in); static otherwise */
+  :global(.js) .todo__strike path { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  :global(.js) .todo.is-in .todo__strike path { animation: strike 420ms var(--ease-in-out) forwards; animation-delay: calc(200ms + var(--i) * 170ms); }
+  @media (prefers-reduced-motion: reduce) {
+    :global(.js) .todo__strike path { stroke-dashoffset: 0; animation: none !important; }
+  }
+  @keyframes strike { to { stroke-dashoffset: 0; } }
+</style>

@@ -1,0 +1,72 @@
+---
+import { faq } from '../data/faq';
+import Icon from './Icon.astro';
+interface Props { head?: boolean; pick?: string[]; tone?: 'weiss' }
+const { head = true, pick, tone } = Astro.props;
+const groups = pick
+  ? [{ title: '', items: pick.map((q) => faq.flatMap((g) => g.items).find((i) => i.q === q)!).filter(Boolean) }]
+  : faq;
+---
+<section class:list={['faq section', tone && `band band--${tone}`]} aria-labelledby={head ? 'faq-title' : undefined} aria-label={head ? undefined : 'Häufige Fragen'}>
+  <div class:list={['wrap faq__grid', { 'faq__grid--solo': !head }]}>
+    {head && (
+      <div class="faq__intro">
+        <h2 class="h2" id="faq-title">{pick ? 'Was die meisten zuerst fragen' : 'Fragen und Antworten'}</h2>
+        <p class="lead muted">Fehlt etwas, schreib uns. Wir antworten persönlich.</p>
+        {pick && <a class="faq__all" href="/fragen">Alle Fragen ansehen</a>}
+      </div>
+    )}
+    <div class="faq__groups">
+      {groups.map((g) => (
+        <div class="faq__group">
+          {g.title && <h3 class="faq__gtitle">{g.title}</h3>}
+          {g.items.map((item) => (
+            <details class="qa" name="faq">
+              <summary>
+                <span>{item.q}</span>
+                <span class="qa__icon" aria-hidden="true"><Icon name="plus" size={20} /></span>
+              </summary>
+              <div class="qa__a"><p>{item.a}</p></div>
+            </details>
+          ))}
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq__grid { display: grid; gap: var(--s-7); }
+  .faq__all { font-weight: 700; text-underline-offset: 4px; text-decoration-thickness: 2px; justify-self: start; }
+  .faq__intro { display: grid; gap: var(--s-5); align-content: start; }
+  .faq__groups { display: grid; gap: var(--s-7); }
+  .faq__gtitle { font-weight: 700; font-size: var(--fs-small); color: var(--grau-700); margin-bottom: var(--s-3); }
+  .qa { border-top: 2px solid var(--tinte); }
+  .qa:last-child { border-bottom: 2px solid var(--tinte); }
+  .qa summary {
+    display: flex; justify-content: space-between; align-items: center; gap: var(--s-4);
+    padding: var(--s-4) 0;
+    font-weight: 700; font-size: clamp(1.08rem, 1.5vw, 1.3rem); line-height: 1.3;
+    cursor: pointer; list-style: none;
+  }
+  .qa summary::-webkit-details-marker { display: none; }
+  .qa__icon {
+    flex: none; display: grid; place-items: center;
+    width: 2.25rem; height: 2.25rem; border-radius: 50%;
+    border: 2px solid var(--tinte);
+    transition: transform var(--t-mid) var(--ease-pop), background-color var(--t-fast);
+  }
+  .qa summary:hover .qa__icon { background: var(--sonne); }
+  .qa[open] .qa__icon { transform: rotate(135deg); background: var(--tinte); color: var(--kreide); }
+  .qa__a { padding: 0 3.25rem var(--s-5) 0; max-width: 44rem; color: var(--grau-700); }
+  @media (prefers-reduced-motion: no-preference) {
+    .qa[open] .qa__a { animation: qa-in 360ms var(--ease-out); }
+  }
+  @keyframes qa-in { from { opacity: 0; transform: translateY(-6px); } }
+  @media (min-width: 64rem) {
+    .faq__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: var(--s-8); }
+    .faq__intro { position: sticky; top: 7rem; }
+    .faq__grid--solo { grid-template-columns: 1fr; }
+    .faq__grid--solo .faq__groups { grid-template-columns: 1fr 1fr; column-gap: var(--s-8); }
+  }
+</style>

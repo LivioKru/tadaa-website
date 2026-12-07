@@ -1,0 +1,26 @@
+---
+import Base from './Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+interface Props { title: string; description?: string }
+const { title, description } = Astro.props;
+---
+<Base title={title} description={description}>
+  <PageHeader title={title} />
+  <div class="wrap">
+    <article class="legal">
+      <div class="legal__warn" role="note">
+        <strong>Entwurf mit Platzhaltern.</strong> Dieser Text ist nicht rechtsverbindlich und muss vor der Veröffentlichung mit den echten Unternehmensdaten ergänzt und rechtlich geprüft werden.
+      </div>
+      <div class="legal__body"><slot /></div>
+    </article>
+  </div>
+</Base>
+<style>
+  .legal { max-width: 48rem; }
+  .legal__warn { background: var(--sonne); padding: var(--s-4) var(--s-5); margin-bottom: var(--s-7); border-radius: var(--r-tile); }
+  .legal__body { display: grid; gap: var(--s-4); }
+  .legal__body :global(h2) { font-weight: 800; font-size: var(--fs-h4); margin-top: var(--s-5); }
+  .legal__body :global(p), .legal__body :global(li) { max-width: 44rem; }
+  .legal__body :global(ul) { padding-left: 1.2rem; display: grid; gap: var(--s-2); }
+  .legal__body :global(.ph) { background: #fff3c4; padding: 0 0.25em; font-style: italic; overflow-wrap: anywhere; }
+</style>

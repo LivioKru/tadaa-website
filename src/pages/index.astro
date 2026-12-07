@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Work from '../components/Work.astro';
+import Compare from '../components/Compare.astro';
+import PricingTeaser from '../components/PricingTeaser.astro';
+import About from '../components/About.astro';
+import Faq from '../components/Faq.astro';
+import FinalCta from '../components/FinalCta.astro';
+import { organization } from '../data/schema';
+---
+<Base jsonLd={organization(Astro.site!.toString())}>
+  <Hero />
+  <Work tone="weiss" />
+  <Compare tone="flieder" />
+  <PricingTeaser tone="weiss" />
+  <About tone="kreide" />
+  <Faq tone="weiss" pick={['Gibt es versteckte Kosten?', 'Muss ich zuerst ein Beratungsgespräch buchen?', 'Wer schreibt die Texte und woher kommen die Bilder?', 'Wem gehört die Website?']} />
+  <FinalCta tone="sonne" />
+</Base>

@@ -1,0 +1,462 @@
+---
+import Base from '../layouts/Base.astro';
+import Button from '../components/Button.astro';
+import Icon from '../components/Icon.astro';
+import Bang from '../components/Bang.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { packages, care, chf } from '../data/packages';
+import { BRANCHEN, INHALTE, STILE } from '../lib/order-schema';
+
+const steps = ['Paket', 'Business', 'Inhalte', 'Look', 'Kontakt', 'Übersicht'];
+const pk = [packages.one, packages.plus];
+---
+<Base title="Website bestellen" description="Bestell deine tadaa!-Website in wenigen Minuten: Paket wählen, von deinem Business erzählen, fertig. Unverbindliche Anfrage, Fixpreis ab CHF 499.">
+  <PageHeader title="Website bestellen" lead="Dauert etwa fünf Minuten. Die Anfrage ist unverbindlich, bezahlt wird noch nichts." />
+  <section class="order">
+    <div class="wrap order__wrap">
+
+      <div class="order__layout">
+        <div class="order__main">
+          <ol class="progress" role="list" aria-label="Fortschritt" data-progress hidden>
+            {steps.map((s, i) => (
+              <li class="progress__step" data-progress-step={i}>
+                <span class="progress__bar"></span>
+                <span class="progress__label"><span class="sr-only">Schritt {i + 1}: </span>{s}</span>
+              </li>
+            ))}
+          </ol>
+          <p class="progress__count small muted" data-progress-count aria-live="polite" hidden></p>
+
+          <div class="errsum" data-errsum role="alert" tabindex="-1" hidden></div>
+
+          <form class="form" action="/api/anfrage" method="post" novalidate data-order>
+            <!-- bot traps -->
+            <div class="hp" aria-hidden="true">
+              <label>Bitte leer lassen <input type="text" name="_hp" tabindex="-1" autocomplete="off" /></label>
+            </div>
+            <input type="hidden" name="_t" value="" data-started />
+
+            <!-- 1 Paket -->
+            <fieldset class="step" data-step="0">
+              <legend class="step__legend"><span class="step__no">1</span>Welches Paket passt?</legend>
+              <div class="pkgs" data-field="paket">
+                {pk.map((p) => (
+                  <label class:list={['pkg', `pkg--${p.id}`]}>
+                    <input type="radio" name="paket" value={p.id} required aria-describedby="err-paket" />
+                    <span class="pkg__body">
+                      <span class="pkg__top">
+                        <span class="pkg__name">{p.name}</span>
+                        <span class="pkg__check" aria-hidden="true"><Icon name="check" size={18} /></span>
+                      </span>
+                      <span class="pkg__price">{chf(p.price)}<small> einmalig</small></span>
+                      <span class="pkg__for">{p.forWhom}</span>
+                      <span class="pkg__list">
+                        {p.features.slice(0, 5).map((f) => <span><Icon name="check" size={16} />{f}</span>)}
+                      </span>
+                    </span>
+                  </label>
+                ))}
+              </div>
+              <p class="err" id="err-paket" data-error="paket"></p>
+              <p class="hint">Unsicher? <a href="/preise" target="_blank" rel="noopener">Pakete im Detail vergleichen</a>. Du kannst das Paket bis zur Auftragsbestätigung noch wechseln.</p>
+            </fieldset>
+
+            <!-- 2 Business -->
+            <fieldset class="step" data-step="1">
+              <legend class="step__legend"><span class="step__no">2</span>Erzähl uns von deinem Business</legend>
+              <div class="grid2">
+                <div class="field" data-field="firma">
+                  <label for="firma">Name des Unternehmens</label>
+                  <input id="firma" name="firma" type="text" autocomplete="organization" required maxlength="120" aria-describedby="err-firma" />
+                  <p class="err" id="err-firma" data-error="firma"></p>
+                </div>
+                <div class="field" data-field="branche">
+                  <label for="branche">Branche</label>
+                  <div class="select">
+                    <select id="branche" name="branche" required aria-describedby="err-branche">
+                      <option value="">Bitte wählen</option>
+                      {BRANCHEN.map((b) => <option value={b}>{b}</option>)}
+                    </select>
+                  </div>
+                  <p class="err" id="err-branche" data-error="branche"></p>
+                </div>
+              </div>
+              <div class="field" data-field="brancheAndere" data-show-if="branche=Andere">
+                <label for="brancheAndere">Welche Branche?</label>
+                <input id="brancheAndere" name="brancheAndere" type="text" maxlength="80" aria-describedby="err-brancheAndere" />
+                <p class="err" id="err-brancheAndere" data-error="brancheAndere"></p>
+              </div>
+              <div class="field" data-field="website">
+                <label for="website">Bestehende Website <span class="opt">optional</span></label>
+                <input id="website" name="website" type="text" inputmode="url" autocomplete="url" placeholder="www.dein-business.ch" maxlength="200" aria-describedby="hint-website err-website" />
+                <p class="hint" id="hint-website">Falls du schon eine hast. So sehen wir, was du bisher zeigst.</p>
+                <p class="err" id="err-website" data-error="website"></p>
+              </div>
+              <div class="field" data-field="beschreibung">
+                <label for="beschreibung">Was machst du, und für wen?</label>
+                <textarea id="beschreibung" name="beschreibung" rows="5" required maxlength="2000" aria-describedby="hint-beschreibung err-beschreibung" data-count></textarea>
+                <p class="hint" id="hint-beschreibung">Zum Beispiel: «Barbershop in Winterthur, klassische Schnitte und Bartpflege, Kundschaft zwischen 20 und 50, Termine nur online.» <span class="count" data-counter></span></p>
+                <p class="err" id="err-beschreibung" data-error="beschreibung"></p>
+              </div>
+            </fieldset>
+
+            <!-- 3 Inhalte -->
+            <fieldset class="step" data-step="2">
+              <legend class="step__legend"><span class="step__no">3</span>Was soll auf die Website?</legend>
+              <div class="field" data-field="inhalte">
+                <p class="label" id="lbl-inhalte">Wähle alles, was du zeigen möchtest</p>
+                <div class="chips" role="group" aria-labelledby="lbl-inhalte" aria-describedby="err-inhalte">
+                  {INHALTE.map((i) => (
+                    <label class="chip"><input type="checkbox" name="inhalte" value={i.id} /><span><Icon name="check" size={16} />{i.label}</span></label>
+                  ))}
+                </div>
+                <p class="err" id="err-inhalte" data-error="inhalte"></p>
+                <p class="note" data-inhalte-hint hidden>
+                  Du hast <strong data-inhalte-n></strong> Inhalte gewählt. Bei tadaa! one passen bis zu 6 Sektionen auf deine Seite. Wird es mehr, hast du mit tadaa! plus deutlich mehr Platz. Wir beraten dich gerne.
+                </p>
+              </div>
+              <div class="field" data-field="inhalteNotiz">
+                <label for="inhalteNotiz">Sonst noch etwas? <span class="opt">optional</span></label>
+                <textarea id="inhalteNotiz" name="inhalteNotiz" rows="3" maxlength="1500" aria-describedby="err-inhalteNotiz" placeholder="z. B. Speisekarte als PDF, Link zu Google-Bewertungen, Instagram-Feed"></textarea>
+                <p class="err" id="err-inhalteNotiz" data-error="inhalteNotiz"></p>
+              </div>
+            </fieldset>
+
+            <!-- 4 Look -->
+            <fieldset class="step" data-step="3">
+              <legend class="step__legend"><span class="step__no">4</span>Wie soll es sich anfühlen?</legend>
+              <div class="field" data-field="stil">
+                <p class="label" id="lbl-stil">Stimmung <span class="opt">bis zu drei, optional</span></p>
+                <div class="chips" role="group" aria-labelledby="lbl-stil" aria-describedby="err-stil">
+                  {STILE.map((s) => (
+                    <label class="chip"><input type="checkbox" name="stil" value={s.id} /><span><Icon name="check" size={16} />{s.label}</span></label>
+                  ))}
+                </div>
+                <p class="err" id="err-stil" data-error="stil"></p>
+              </div>
+              <div class="grid2">
+                <div class="field" data-field="farben">
+                  <label for="farben">Farbwünsche <span class="opt">optional</span></label>
+                  <input id="farben" name="farben" type="text" maxlength="300" placeholder="z. B. Dunkelgrün und Gold, oder: wie mein Logo" aria-describedby="err-farben" />
+                  <p class="err" id="err-farben" data-error="farben"></p>
+                </div>
+                <div class="field" data-field="vorbilder">
+                  <label for="vorbilder">Websites, die dir gefallen <span class="opt">optional</span></label>
+                  <input id="vorbilder" name="vorbilder" type="text" maxlength="500" placeholder="Links oder Namen" aria-describedby="err-vorbilder" />
+                  <p class="err" id="err-vorbilder" data-error="vorbilder"></p>
+                </div>
+              </div>
+              <div class="grid2">
+                <div class="field" data-field="logo">
+                  <p class="label" id="lbl-logo">Hast du ein Logo?</p>
+                  <div class="radios" role="radiogroup" aria-labelledby="lbl-logo" aria-describedby="err-logo">
+                    <label class="radio"><input type="radio" name="logo" value="ja" /><span>Ja, habe ich</span></label>
+                    <label class="radio"><input type="radio" name="logo" value="nein" /><span>Nein, noch nicht</span></label>
+                  </div>
+                  <p class="err" id="err-logo" data-error="logo"></p>
+                </div>
+                <div class="field" data-field="bilder">
+                  <p class="label" id="lbl-bilder">Hast du eigene Fotos?</p>
+                  <div class="radios" role="radiogroup" aria-labelledby="lbl-bilder" aria-describedby="err-bilder">
+                    <label class="radio"><input type="radio" name="bilder" value="ja" /><span>Ja</span></label>
+                    <label class="radio"><input type="radio" name="bilder" value="teilweise" /><span>Ein paar</span></label>
+                    <label class="radio"><input type="radio" name="bilder" value="nein" /><span>Nein</span></label>
+                  </div>
+                  <p class="err" id="err-bilder" data-error="bilder"></p>
+                </div>
+              </div>
+              <p class="note"><Icon name="mail" size={20} />Logo und Bilder musst du jetzt nicht hochladen. Nach deiner Anfrage schickst du sie uns einfach per E-Mail oder Link, grosse Dateien sind kein Problem.</p>
+            </fieldset>
+
+            <!-- 5 Kontakt -->
+            <fieldset class="step" data-step="4">
+              <legend class="step__legend"><span class="step__no">5</span>Wie erreichen wir dich?</legend>
+              <div class="grid2">
+                <div class="field" data-field="name">
+                  <label for="name">Vor- und Nachname</label>
+                  <input id="name" name="name" type="text" autocomplete="name" required maxlength="120" aria-describedby="err-name" />
+                  <p class="err" id="err-name" data-error="name"></p>
+                </div>
+                <div class="field" data-field="email">
+                  <label for="email">E-Mail</label>
+                  <input id="email" name="email" type="email" autocomplete="email" required maxlength="200" aria-describedby="err-email" />
+                  <p class="err" id="err-email" data-error="email"></p>
+                </div>
+              </div>
+              <div class="field" data-field="telefon">
+                <label for="telefon">Telefon <span class="opt">optional</span></label>
+                <input id="telefon" name="telefon" type="tel" autocomplete="tel" maxlength="40" placeholder="079 123 45 67" aria-describedby="hint-telefon err-telefon" />
+                <p class="hint" id="hint-telefon">Nur falls ein kurzer Anruf schneller ist als drei E-Mails.</p>
+                <p class="err" id="err-telefon" data-error="telefon"></p>
+              </div>
+              <div class="field" data-field="domain">
+                <p class="label" id="lbl-domain">Hast du schon eine Domain? <span class="opt">also eine Adresse wie www.dein-business.ch</span></p>
+                <div class="radios" role="radiogroup" aria-labelledby="lbl-domain" aria-describedby="err-domain">
+                  <label class="radio"><input type="radio" name="domain" value="habe" /><span>Ja</span></label>
+                  <label class="radio"><input type="radio" name="domain" value="brauche" /><span>Nein, brauche eine</span></label>
+                  <label class="radio"><input type="radio" name="domain" value="unsicher" /><span>Weiss nicht</span></label>
+                </div>
+                <p class="err" id="err-domain" data-error="domain"></p>
+              </div>
+              <div class="field" data-field="domainName" data-show-if="domain=habe">
+                <label for="domainName">Welche Domain? <span class="opt">optional</span></label>
+                <input id="domainName" name="domainName" type="text" maxlength="120" placeholder="dein-business.ch" aria-describedby="err-domainName" />
+                <p class="err" id="err-domainName" data-error="domainName"></p>
+              </div>
+              <div class="field" data-field="care">
+                <p class="label" id="lbl-care">Hosting und Wartung mit {care.name} für {chf(care.price)} pro Monat?</p>
+                <div class="radios" role="radiogroup" aria-labelledby="lbl-care" aria-describedby="hint-care err-care">
+                  <label class="radio"><input type="radio" name="care" value="ja" /><span>Ja, gerne</span></label>
+                  <label class="radio"><input type="radio" name="care" value="nein" /><span>Nein, danke</span></label>
+                  <label class="radio"><input type="radio" name="care" value="spaeter" /><span>Später entscheiden</span></label>
+                </div>
+                <p class="hint" id="hint-care">Hosting, SSL, Backups, Wartung, Support und Überwachung. Optional. <a href="/preise#care" target="_blank" rel="noopener">Was ist alles drin?</a></p>
+                <p class="err" id="err-care" data-error="care"></p>
+              </div>
+            </fieldset>
+
+            <!-- 6 Übersicht -->
+            <fieldset class="step" data-step="5">
+              <legend class="step__legend"><span class="step__no">6</span>Alles richtig so?</legend>
+              <div class="summary" data-summary>
+                <p class="muted">Die Zusammenfassung erscheint hier, sobald du die vorherigen Schritte ausgefüllt hast.</p>
+              </div>
+              <div class="terms">
+                <p><strong>So geht es weiter:</strong> Das ist eine unverbindliche Anfrage. Wir prüfen deine Angaben und melden uns persönlich mit einer Auftragsbestätigung und der Rechnung. Erst dann wird bezahlt. Eine Online-Zahlung mit Karte und TWINT ist in Vorbereitung.</p>
+              </div>
+              <div class="field" data-field="datenschutz">
+                <label class="check">
+                  <input type="checkbox" name="datenschutz" value="on" required aria-describedby="err-datenschutz" />
+                  <span>Ich habe die <a href="/datenschutz" target="_blank" rel="noopener">Datenschutzerklärung</a> gelesen und bin einverstanden, dass tadaa! meine Angaben zur Bearbeitung dieser Anfrage verwendet.</span>
+                </label>
+                <p class="err" id="err-datenschutz" data-error="datenschutz"></p>
+              </div>
+            </fieldset>
+
+            <div class="form__nav" data-nav-buttons>
+              <Button variant="line" data-prev hidden>Zurück</Button>
+              <Button variant="tinte" size="lg" arrow data-next hidden>Weiter</Button>
+              <Button type="submit" variant="sonne" size="lg" arrow data-submit>Anfrage senden</Button>
+            </div>
+            <p class="form__status" data-status role="status" aria-live="polite"></p>
+          </form>
+
+          <div class="success on-dark" data-success hidden tabindex="-1">
+            <h2 class="success__title display">Tadaa<span class="sr-only">!</span><Bang class="success__bang" stem="var(--kreide)" /></h2>
+            <p class="lead">Deine Anfrage ist bei uns. Danke!</p>
+            <p class="success__id">Referenz: <strong data-success-id></strong></p>
+            <ol class="success__next" role="list">
+              <li><strong>Gleich:</strong> Wir lesen deine Angaben.</li>
+              <li><strong>Danach:</strong> Deine Ansprechperson meldet sich persönlich, klärt offene Fragen und schickt dir Auftragsbestätigung und Rechnung.</li>
+              <li><strong>Inzwischen:</strong> Leg schon mal Logo, Fotos und Texte bereit, die du hast.</li>
+            </ol>
+            <Button href="/" variant="light" arrow>Zur Startseite</Button>
+          </div>
+        </div>
+
+        <aside class="cart" aria-label="Deine Auswahl" data-cart>
+          <h2 class="cart__title">Deine Auswahl</h2>
+          <dl class="cart__rows">
+            <div><dt data-cart-pkg>Noch kein Paket gewählt</dt><dd data-cart-pkg-price>–</dd></div>
+            <div data-cart-care-row hidden><dt>{care.name}</dt><dd>{chf(care.price)} / Monat</dd></div>
+            <div class="cart__total"><dt><span class="cart__dlabel">Einmalig</span><span class="cart__mlabel" data-cart-mlabel>Noch kein Paket gewählt</span></dt><dd data-cart-total>–</dd></div>
+          </dl>
+          <p class="cart__note small">Fixpreis. Zuzüglich Domain, separat ausgewiesen.</p>
+          <ul class="cart__trust" role="list">
+            <li><Icon name="check" size={18} />Unverbindliche Anfrage</li>
+            <li><Icon name="check" size={18} />Noch keine Zahlung</li>
+            <li><Icon name="check" size={18} />Persönliche Rückmeldung</li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .order__layout { display: grid; gap: var(--s-7); align-items: start; }
+  @media (min-width: 64rem) {
+    .order__layout { grid-template-columns: minmax(0, 1fr) 20rem; gap: var(--s-8); }
+    .cart { position: sticky; top: 6.5rem; }
+  }
+
+  /* progress */
+  .progress { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.35rem; margin-bottom: var(--s-2); }
+  .progress__bar { display: block; height: 6px; border-radius: 3px; background: var(--grau-300); overflow: hidden; position: relative; }
+  .progress__bar::after { content: ''; position: absolute; inset: 0; background: var(--tinte); transform: scaleX(0); transform-origin: left; transition: transform var(--t-slow) var(--ease-out); }
+  .progress__step.is-done .progress__bar::after, .progress__step.is-current .progress__bar::after { transform: scaleX(1); }
+  .progress__step.is-current .progress__bar::after { background: var(--sonne); box-shadow: inset 0 0 0 1.5px var(--tinte); }
+  .progress__label { display: none; font-size: var(--fs-micro); font-weight: 600; margin-top: 0.4rem; color: var(--grau-500); }
+  .progress__step.is-current .progress__label, .progress__step.is-done .progress__label { color: var(--tinte); }
+  @media (min-width: 40rem) { .progress__label { display: block; } }
+  .progress__count { margin-bottom: var(--s-6); }
+
+  /* error summary */
+  .errsum { border-radius: var(--r-tile); border: 2px solid var(--fehler); background: var(--fehler-bg); color: var(--fehler); padding: var(--s-4) var(--s-5); margin-bottom: var(--s-5); font-weight: 600; }
+  .errsum ul { margin-top: var(--s-2); padding-left: 1.2rem; font-weight: 500; }
+  .errsum a { color: inherit; }
+
+  /* steps */
+  .form { display: grid; gap: var(--s-8); }
+  :global(.js) .form.is-enhanced { gap: 0; }
+  .step { border: 0; padding: 0; margin: 0; min-width: 0; display: grid; gap: var(--s-5); }
+  .step__legend {
+    display: flex; align-items: baseline; gap: var(--s-3);
+    padding: 0; margin-bottom: var(--s-5);
+    font-family: var(--font-display); font-weight: var(--display-weight);
+    font-size: clamp(2rem, 4.4vw, 3.4rem); line-height: 0.95;
+  }
+  .step__no {
+    flex: none; display: inline-grid; place-items: center;
+    width: 1.1em; height: 1.1em; border-radius: 50%;
+    background: var(--sonne); font-size: 0.55em; transform: translateY(-0.18em);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .step.is-entering { animation: step-in 420ms var(--ease-out); }
+  }
+  @keyframes step-in { from { opacity: 0; transform: translateX(24px); } }
+
+  .grid2 { display: grid; gap: var(--s-5); }
+  @media (min-width: 40rem) { .grid2 { grid-template-columns: 1fr 1fr; } }
+
+  .field { display: grid; gap: var(--s-2); align-content: start; }
+  .field label, .label { font-weight: 700; }
+  .opt { font-weight: 500; color: var(--grau-500); font-size: var(--fs-small); margin-left: 0.3em; }
+  .hint { font-size: var(--fs-small); color: var(--grau-700); }
+  .hint a, .note a { font-weight: 600; }
+  .count { color: var(--grau-500); white-space: nowrap; }
+  .err { color: var(--fehler); font-size: var(--fs-small); font-weight: 600; }
+  .err:empty { display: none; }
+  .err::before { content: ''; display: inline-block; width: 0.55em; height: 0.55em; border-radius: 50%; background: currentColor; margin-right: 0.45em; vertical-align: 0.08em; }
+
+  input[type='text'], input[type='email'], input[type='tel'], textarea, select {
+    width: 100%;
+    min-height: 3.25rem;
+    padding: 0.75rem 1rem;
+    background: var(--weiss);
+    border: 2px solid var(--tinte);
+    border-radius: var(--r-ui);
+    font-size: 1rem; /* 16px – prevents iOS zoom */
+    transition: box-shadow var(--t-fast), border-color var(--t-fast);
+  }
+  textarea { resize: vertical; min-height: 7rem; line-height: 1.45; }
+  input::placeholder, textarea::placeholder { color: var(--grau-500); }
+  input:focus-visible, textarea:focus-visible, select:focus-visible { outline: none; box-shadow: 0 0 0 4px var(--sonne), 0 0 0 6px var(--tinte); }
+  [aria-invalid='true'] { border-color: var(--fehler) !important; background: var(--fehler-bg) !important; }
+  .select { position: relative; }
+  .select select { appearance: none; padding-right: 2.75rem; cursor: pointer; }
+  .select::after { content: ''; position: absolute; right: 1.1rem; top: 50%; width: 0.6rem; height: 0.6rem; border-right: 2px solid var(--tinte); border-bottom: 2px solid var(--tinte); transform: translateY(-70%) rotate(45deg); pointer-events: none; }
+
+  /* package cards */
+  .pkgs { display: grid; gap: var(--s-4); }
+  @media (min-width: 40rem) { .pkgs { grid-template-columns: 1fr 1fr; } }
+  .pkg { position: relative; display: block; cursor: pointer; }
+  .pkg input { position: absolute; opacity: 0; inset: 0; pointer-events: none; }
+  .pkg__body {
+    display: grid; gap: var(--s-3); height: 100%;
+    padding: var(--s-5);
+    background: var(--weiss);
+    border: 2px solid var(--tinte);
+    border-radius: var(--r-tile);
+    transition: background-color var(--t-mid), transform var(--t-mid) var(--ease-out), box-shadow var(--t-mid);
+  }
+  .pkg:hover .pkg__body { transform: translateY(-3px); box-shadow: 0 6px 0 var(--tinte); }
+  .pkg input:checked + .pkg__body { background: var(--sonne); box-shadow: 0 6px 0 var(--tinte); }
+  .pkg input:focus-visible + .pkg__body { outline: 3px solid var(--veilchen); outline-offset: 3px; }
+  .pkg__top { display: flex; justify-content: space-between; align-items: center; }
+  .pkg__name { font-weight: 800; font-size: 1.1rem; }
+  .pkg__check { display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: 50%; border: 2px solid var(--tinte); color: transparent; transition: background-color var(--t-fast), color var(--t-fast); }
+  .pkg input:checked + .pkg__body .pkg__check { background: var(--tinte); color: var(--sonne); }
+  .pkg__price { font-family: var(--font-display); font-weight: var(--display-weight); font-size: clamp(2.6rem, 6vw, 3.6rem); line-height: 0.9; }
+  .pkg__price small { font-family: var(--font); font-weight: 600; font-size: var(--fs-small); }
+  .pkg__for { font-size: var(--fs-small); line-height: 1.45; }
+  .pkg__list { display: grid; gap: 0.3rem; font-size: var(--fs-small); border-top: 1.5px solid currentColor; padding-top: var(--s-3); }
+  .pkg__list span { display: flex; gap: 0.5rem; align-items: center; }
+  .pkg :global(.pkg__list .icon) { --icon-dot: transparent; }
+
+  /* chips & radios */
+  .chips, .radios { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .chip, .radio { position: relative; }
+  .chip input, .radio input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .chip span, .radio span {
+    display: inline-flex; align-items: center; gap: 0.45rem;
+    min-height: 2.9rem; padding: 0.55rem 1.05rem;
+    border: 2px solid var(--tinte); border-radius: var(--r-pill);
+    background: var(--weiss); font-weight: 600; font-size: 0.95rem;
+    transition: background-color var(--t-fast), color var(--t-fast);
+    cursor: pointer;
+  }
+  .chip :global(.icon) { width: 0; margin-left: -0.45rem; opacity: 0; transition: width var(--t-mid) var(--ease-out), opacity var(--t-fast), margin var(--t-mid); }
+  .chip input:checked + span { background: var(--tinte); color: var(--kreide); }
+  .chip input:checked + span :global(.icon) { width: 16px; margin-left: 0; opacity: 1; }
+  .radio input:checked + span { background: var(--tinte); color: var(--kreide); }
+  .chip input:focus-visible + span, .radio input:focus-visible + span { outline: 3px solid var(--veilchen); outline-offset: 3px; }
+  .chip:hover span, .radio:hover span { background: var(--sonne); color: var(--tinte); }
+  .field[data-invalid] .chips span, .field[data-invalid] .radios span { border-color: var(--fehler); }
+
+  .note { border-radius: var(--r-tile); display: flex; gap: var(--s-3); align-items: flex-start; padding: var(--s-4) var(--s-5); background: var(--gletscher); font-size: var(--fs-small); }
+  .note :global(.icon) { margin-top: 0.1rem; }
+
+  .check { display: flex; gap: var(--s-3); align-items: flex-start; font-weight: 500 !important; cursor: pointer; }
+  .check input { flex: none; width: 1.5rem; height: 1.5rem; margin-top: 0.05rem; accent-color: var(--tinte); cursor: pointer; }
+
+  .terms { border-radius: var(--r-tile); padding: var(--s-5); background: var(--weiss); }
+
+  /* summary */
+  .summary { display: grid; gap: var(--s-5); }
+  .summary :global(section) { border-top: 2px solid var(--tinte); padding-top: var(--s-3); }
+  .summary :global(.sum__head) { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-4); margin-bottom: var(--s-2); }
+  .summary :global(h3) { font-weight: 800; }
+  .summary :global(.sum__edit) { font-weight: 700; font-size: var(--fs-small); text-decoration: underline; text-underline-offset: 3px; }
+  .summary :global(dl) { display: grid; gap: 0.3rem; }
+  .summary :global(dl div) { display: grid; gap: 0 var(--s-4); }
+  .summary :global(dt) { color: var(--grau-700); font-size: var(--fs-small); }
+  .summary :global(dd) { font-weight: 600; overflow-wrap: anywhere; white-space: pre-line; }
+  @media (min-width: 40rem) { .summary :global(dl div) { grid-template-columns: 11rem 1fr; } }
+
+  .form__nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--s-4); margin-top: var(--s-7); padding-top: var(--s-5); border-top: 2px solid var(--tinte); }
+  .form__nav :global([data-next]), .form__nav :global([data-submit]) { margin-left: auto; }
+  .form__status { margin-top: var(--s-3); font-weight: 600; }
+  .form__status.is-error { color: var(--fehler); }
+
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+  /* cart */
+  .cart { border-radius: var(--r-tile); background: var(--weiss); border: 2px solid var(--tinte); padding: var(--s-5); display: grid; gap: var(--s-4); }
+  .cart__title { font-weight: 800; }
+  .cart__rows { display: grid; gap: var(--s-2); }
+  .cart__rows div { display: flex; justify-content: space-between; gap: var(--s-3); font-weight: 600; }
+  .cart__rows dd { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .cart__total { border-top: 2px solid var(--tinte); padding-top: var(--s-3); align-items: baseline; }
+  .cart__total dd { font-family: var(--font-display); font-weight: var(--display-weight); font-size: 2.4rem; line-height: 1; }
+  .cart__note { color: var(--grau-700); }
+  .cart__mlabel { display: none; }
+  @media (max-width: 63.99rem) { .cart__mlabel { display: inline; font-size: var(--fs-small); } }
+  .cart__trust { display: grid; gap: var(--s-2); font-size: var(--fs-small); font-weight: 600; border-top: 1.5px solid var(--grau-300); padding-top: var(--s-4); }
+  .cart__trust li { display: flex; gap: var(--s-2); align-items: center; }
+  @media (max-width: 63.99rem) {
+    .cart { order: -1; padding: var(--s-4); }
+    .cart__trust, .cart__note, .cart__title, .cart__rows > div:not(.cart__total), .cart__dlabel { display: none; }
+    .cart__total { border-top: 0; padding-top: 0; }
+    .cart__total dd { font-size: 1.8rem; }
+  }
+
+  /* success */
+  .success { border-radius: var(--r-box); overflow: hidden; position: relative; background: var(--tinte); color: var(--kreide); padding: clamp(2rem, 5vw, 4rem); display: grid; gap: var(--s-5); overflow: hidden; }
+  .success:focus { outline: none; }
+  .success__title { display: inline-flex; align-items: flex-end; font-size: clamp(4rem, 12vw, 9rem); }
+  .success__bang { width: 0.33em; height: 0.72em; margin-left: 0.04em; margin-bottom: 0.035em; transform-origin: 50% 100%; }
+  .success__id { color: var(--grau-on-dark); }
+  .success__id strong { color: var(--sonne); }
+  .success__next { display: grid; gap: var(--s-3); max-width: 36rem; padding-left: 1.2rem; list-style: decimal; }
+  .success :global(.btn) { justify-self: start; }
+  @media (prefers-reduced-motion: no-preference) {
+    .success:not([hidden]) .success__bang { animation: success-drop 900ms var(--ease-pop) both 150ms; }
+  }
+  @keyframes success-drop { from { transform: translateY(-160%) rotate(-35deg); opacity: 0; } 60% { opacity: 1; } to { transform: none; } }
+</style>
+
+<script>
+  import { initOrderForm } from '../scripts/order-form';
+  initOrderForm();
+</script>

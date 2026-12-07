@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Process from '../components/Process.astro';
+import Compare from '../components/Compare.astro';
+import FinalCta from '../components/FinalCta.astro';
+---
+<Base title="Ablauf" description="So entsteht deine Website bei tadaa!: Paket wählen, Formular ausfüllen, wir gestalten und bauen, du gibst frei. Kein Beratungstermin nötig.">
+  <PageHeader title="Bestellt. Gebaut. Tadaa" bang tone="flieder" lead="Fünf Schritte, und nur zwei davon machst du. Kein Pflicht-Beratungstermin, keine Offerte, kein Meeting-Marathon." />
+  <Process head={false} />
+  <Compare />
+  <FinalCta />
+</Base>

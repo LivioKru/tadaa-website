@@ -1,0 +1,15 @@
+---
+/** The standalone tadaa! bang ("!") – used as mark, separator and mascot. */
+import logo from '../data/logo.json';
+interface Props { class?: string; dot?: string; stem?: string; label?: string }
+const { class: cls = '', dot = 'var(--sonne)', stem = 'currentColor', label } = Astro.props;
+const m = logo.mark;
+---
+<svg class:list={['bang', cls]} viewBox="-46 -337 168 342" aria-hidden={label ? undefined : 'true'} role={label ? 'img' : undefined} aria-label={label} focusable="false">
+  <path class="bang__stem" fill={stem} d={m.stem} />
+  <circle class="bang__dot" fill={dot} cx={m.dot.cx} cy={m.dot.cy} r={m.dot.r} />
+</svg>
+<style>
+  .bang { overflow: visible; }
+  .bang__stem, .bang__dot { transform-box: fill-box; }
+</style>

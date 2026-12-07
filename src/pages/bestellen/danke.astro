@@ -1,0 +1,16 @@
+---
+// Confirmation page for the no-JS form fallback.
+import Base from '../../layouts/Base.astro';
+import Button from '../../components/Button.astro';
+---
+<Base title="Anfrage erhalten" noindex>
+  <section class="wrap thanks">
+    <h1 class="display">Tadaa! Deine Anfrage ist da.</h1>
+    <p class="lead">Danke! Wir lesen deine Angaben und melden uns persönlich bei dir, mit Auftragsbestätigung und Rechnung. Bezahlt wird erst danach.</p>
+    <Button href="/" variant="tinte" arrow>Zur Startseite</Button>
+  </section>
+</Base>
+<style>
+  .thanks { display: grid; gap: var(--s-6); justify-items: start; padding-block: var(--section); }
+  .thanks .display { max-width: 12ch; }
+</style>

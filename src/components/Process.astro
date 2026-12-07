@@ -1,0 +1,87 @@
+---
+import Bang from './Bang.astro';
+import Button from './Button.astro';
+interface Props { head?: boolean }
+const { head = true } = Astro.props;
+const steps = [
+  { t: 'Paket wählen', d: 'one oder plus. Du weisst von Anfang an, was es kostet.' },
+  { t: 'Von dir erzählen', d: 'Ein Formular statt drei Meetings: dein Business, deine Wünsche, dein Material.' },
+  { t: 'Wir gestalten und bauen', d: 'Design, Texte, Technik. Bei Fragen meldet sich deine Ansprechperson direkt.' },
+  { t: 'Prüfen und freigeben', d: 'Du siehst deine Website, bevor sie online geht. Korrekturrunde inklusive.' },
+];
+---
+<section class="process section" aria-labelledby={head ? 'process-title' : undefined} aria-label={head ? undefined : 'Ablauf in fünf Schritten'}>
+  <div class="wrap">
+    {head && <div class="section-head">
+      <h2 class="h2" id="process-title">Bestellt. Gebaut. Tadaa!</h2>
+      <p class="lead muted">Fünf Schritte, und nur zwei davon machst du. Wann deine Website online geht, hängt vor allem davon ab, wie schnell Inhalte und Feedback bei uns sind. Einen konkreten Termin nennen wir dir, sobald wir deine Angaben haben.</p>
+    </div>}
+
+    <ol class="steps" role="list">
+      {steps.map((s, i) => (
+        <li class="step" data-reveal style={`transition-delay:${i * 80}ms`}>
+          <span class="step__n" aria-hidden="true">{i + 1}</span>
+          <h3 class="step__t"><span class="sr-only">Schritt {i + 1}: </span>{s.t}</h3>
+          <p class="step__d">{s.d}</p>
+          {(i === 0 || i === 3) && <span class="step__you">Das machst du</span>}
+        </li>
+      ))}
+      <li class="step step--final" data-reveal style="transition-delay:320ms">
+        <span class="step__n" aria-hidden="true">5</span>
+        <h3 class="step__t step__t--final"><span class="sr-only">Schritt 5: </span>Tadaa<Bang class="step__bang" stem="var(--tinte)" dot="var(--weiss)" /></h3>
+        <p class="step__d">Deine Website ist online. Du schickst den Link herum, wir stossen virtuell an.</p>
+      </li>
+    </ol>
+
+    <div class="process__cta">
+      <Button href="/bestellen" variant="tinte" size="lg" arrow>Schritt 1 machen</Button>
+    </div>
+  </div>
+</section>
+
+<style>
+  .steps { display: grid; border-top: 2px solid var(--tinte); }
+  .step {
+    position: relative;
+    display: grid; grid-template-columns: 3.5rem 1fr; column-gap: var(--s-4); row-gap: var(--s-2);
+    padding: var(--s-5) 0;
+    border-bottom: 2px solid var(--tinte);
+  }
+  .step__n {
+    grid-row: span 3;
+    font-family: var(--font-display); font-weight: var(--display-weight);
+    font-size: 3.5rem; line-height: 0.8;
+  }
+  .step__t { font-weight: 800; font-size: var(--fs-h4); line-height: 1.15; }
+  .step__d { color: var(--grau-700); max-width: 26rem; }
+  .step__you {
+    justify-self: start;
+    padding: 0.2rem 0.65rem; border-radius: var(--r-pill);
+    background: var(--flieder); font-size: var(--fs-micro); font-weight: 700;
+  }
+  .step--final { background: var(--sonne); padding-inline: var(--s-5); border-bottom: 0; border-radius: var(--r-tile); margin-top: var(--s-4); }
+  .step--final .step__d { color: var(--tinte); }
+  .step__t--final {
+    display: inline-flex; align-items: flex-end;
+    font-family: var(--font-display); font-weight: var(--display-weight);
+    font-size: clamp(2.6rem, 5vw, 4.25rem); line-height: 0.9;
+  }
+  .step__bang { width: 0.33em; height: 0.72em; margin-left: 0.04em; margin-bottom: 0.06em; }
+  .process__cta { margin-top: var(--s-7); }
+
+  @media (min-width: 64rem) {
+    .steps {
+      grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, 1.35fr);
+      border: 2px solid var(--tinte); border-radius: var(--r-box); overflow: hidden;
+      background: var(--weiss);
+    }
+    .step {
+      grid-template-columns: 1fr; align-content: start;
+      padding: var(--s-5) var(--s-5) var(--s-6);
+      border: 0; border-left: 2px solid var(--tinte);
+    }
+    .step:first-child { border-left: 0; }
+    .step__n { grid-row: auto; font-size: clamp(5rem, 7vw, 7.5rem); margin-bottom: var(--s-5); }
+    .step--final { border-radius: 0; margin-top: 0; padding: var(--s-5) var(--s-5) var(--s-6); }
+  }
+</style>

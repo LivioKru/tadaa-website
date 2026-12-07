@@ -1,0 +1,272 @@
+---
+/**
+ * tadaa! brand guidelines (internal, noindex). The written version lives in docs/BRAND.md.
+ */
+import Base from '../layouts/Base.astro';
+import Logo from '../components/Logo.astro';
+import Bang from '../components/Bang.astro';
+import Ring from '../components/Ring.astro';
+import Icon, { type IconName } from '../components/Icon.astro';
+import Button from '../components/Button.astro';
+import { TEMPLATES, type Kind } from '../components/SocialTemplate.astro';
+
+const colors = [
+  { name: 'Tinte', v: '--tinte', hex: '#1C1C1C', rgb: '28 28 28', use: 'Text, Rahmen, die Bühne', fg: '#F2F2EF' },
+  { name: 'Kreide', v: '--kreide', hex: '#F2F2EF', rgb: '242 242 239', use: 'Seitenhintergrund', fg: '#1C1C1C' },
+  { name: 'Sonne', v: '--sonne', hex: '#F5C84C', rgb: '245 200 76', use: 'Der Punkt im !, primärer CTA', fg: '#1C1C1C' },
+  { name: 'Flieder', v: '--flieder', hex: '#ABA3F2', rgb: '171 163 242', use: 'Ruhige Fläche, Rechner, Sticker', fg: '#1C1C1C' },
+  { name: 'Veilchen', v: '--veilchen', hex: '#5B3FE4', rgb: '91 63 228', use: 'Konfetti, Fokus-Ring', fg: '#FFFFFF' },
+  { name: 'Paprika', v: '--paprika', hex: '#EB5F62', rgb: '235 95 98', use: 'Konfetti, Streichungen', fg: '#1C1C1C' },
+  { name: 'Gletscher', v: '--gletscher', hex: '#B6D8F6', rgb: '182 216 246', use: 'Konfetti, Hinweise', fg: '#1C1C1C' },
+  { name: 'Limette', v: '--limette', hex: '#CCDD7E', rgb: '204 221 126', use: 'Konfetti', fg: '#1C1C1C' },
+];
+const pairs = [
+  ['Tinte auf Kreide', '15.2:1'], ['Tinte auf Sonne', '10.8:1'], ['Tinte auf Flieder', '7.5:1'],
+  ['Weiss auf Veilchen', '6.4:1'], ['Tinte auf Paprika', '5.2:1'], ['Grau 700 auf Kreide', '7.9:1'],
+];
+const icons: IconName[] = ['arrow', 'check', 'plus', 'server', 'lock', 'backup', 'wrench', 'chat', 'pulse', 'tag', 'person', 'pen', 'mail', 'phone', 'eye', 'pin', 'clock', 'menu'];
+const logos = [
+  { f: 'tadaa-sticker.svg', l: 'Sticker, hell', bg: 'var(--weiss)' },
+  { f: 'tadaa-sticker-dunkel.svg', l: 'Sticker, dunkel', bg: 'var(--tinte)' },
+  { f: 'tadaa-sticker-webdesign.svg', l: 'Mit Zusatz', bg: 'var(--kreide)' },
+  { f: 'tadaa-sticker-webdesign-dunkel.svg', l: 'Mit Zusatz, dunkel', bg: 'var(--tinte)' },
+  { f: 'tadaa-sticker-icon.svg', l: 'Icon (Favicon, Profilbild)', bg: 'var(--kreide)' },
+];
+const kinds = Object.keys(TEMPLATES) as Kind[];
+---
+<Base title="Brand Guidelines" noindex>
+  <div class="bg wrap">
+    <header class="bg-head">
+      <Logo webdesign class="bg-head__logo" />
+      <h1 class="display">Brand Guidelines</h1>
+      <p class="lead muted">Wie tadaa! aussieht, klingt und sich bewegt. Für alle, die Websites, Posts oder Drucksachen für uns gestalten.</p>
+      <nav class="bg-toc" aria-label="Kapitel">
+        {['Idee', 'Logo', 'Farbe', 'Typografie', 'Elemente', 'Icons', 'Buttons', 'Social', 'Sprache'].map((x) => <a href={`#${x.toLowerCase()}`}>{x}</a>)}
+      </nav>
+    </header>
+
+    <section id="idee" class="bg-sec">
+      <h2 class="h2">Die Idee</h2>
+      <div class="bg-two">
+        <p class="lead">«Tadaa!» ist der Moment, in dem etwas fertig ist und gezeigt wird. Genau das verkaufen wir: nicht den Prozess, sondern das Ergebnis. Das Ausrufezeichen ist deshalb unser wichtigstes Zeichen. Es steht schräg, als wäre es gerade auf die Bühne gesprungen, und sein Punkt leuchtet in Sonne-Gelb.</p>
+        <ul class="bg-list">
+          <li><strong>Jung, aber erwachsen.</strong> Witz in der Sprache, Disziplin in der Gestaltung.</li>
+          <li><strong>Preiswert, nie billig.</strong> Keine Rabatt-Ästhetik, keine Sternchen, keine Ausrufezeichen-Kaskaden. Es gibt genau eines.</li>
+          <li><strong>Swiss, nicht steif.</strong> Klares Raster, grosse Typografie, flache Farbflächen.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="logo" class="bg-sec">
+      <h2 class="h2">Logo</h2>
+      <div class="bg-logos">
+        {logos.map((l) => (
+          <figure style={`--bgc:${l.bg}`}>
+            <div class="bg-logos__stage"><img src={`/brand-kit/logo/${l.f}`} alt={l.l} loading="lazy" /></div>
+            <figcaption><span>{l.l}</span><a href={`/brand-kit/logo/${l.f}`} download>SVG</a></figcaption>
+          </figure>
+        ))}
+      </div>
+      <div class="bg-rules">
+        <div>
+          <h3 class="h4">Schutzraum</h3>
+          <p>Rund um den Sticker bleibt mindestens die halbe Höhe der Buchstaben frei. Nichts ragt in die gelbe Kontur.</p>
+        </div>
+        <div>
+          <h3 class="h4">Mindestgrösse</h3>
+          <p>Sticker: 96 px bzw. 24 mm breit. Darunter wird das Icon verwendet (ab 16 px).</p>
+        </div>
+        <div>
+          <h3 class="h4">Nicht erlaubt</h3>
+          <p>Verzerren, die Schräglage ändern, zusätzliche Schatten oder Verläufe, andere Konturfarben als Sonne. Den Sticker nicht ohne Kontur verwenden.</p>
+        </div>
+      </div>
+      <p class="bg-dl">Alle Dateien: <a href="/brand-kit/logo/png/tadaa-sticker.png" download>PNG hell</a>, <a href="/brand-kit/logo/png/tadaa-sticker-dunkel.png" download>PNG dunkel</a>, <a href="/brand-kit/logo/png/tadaa-sticker-icon.png" download>Icon PNG</a>. Quelle: <code>brand/logo/</code>, Ableitungen mit <code>npm run brand</code>.</p>
+    </section>
+
+    <section id="farbe" class="bg-sec">
+      <h2 class="h2">Farbe</h2>
+      <p class="lead muted">Abgeleitet aus der Referenz: eine dunkle Bühne, flache, kräftige Farbfelder, keine Verläufe. Tinte, Kreide und Sonne tragen die Marke. Die Konfetti-Farben sind Akzente für Kategorien und Beispiele, nie für Fliesstext.</p>
+      <div class="bg-swatches">
+        {colors.map((c, i) => (
+          <div class:list={['bg-sw', { 'bg-sw--core': i < 3 }]} style={`background:var(${c.v});color:${c.fg}`}>
+            <strong>{c.name}</strong>
+            <span>{c.hex}<br />RGB {c.rgb}</span>
+            <small>{c.use}</small>
+          </div>
+        ))}
+      </div>
+      <h3 class="h4 bg-mt">Geprüfte Kontraste (WCAG)</h3>
+      <ul class="bg-pairs">{pairs.map(([p, r]) => <li><span>{p}</span><strong>{r}</strong></li>)}</ul>
+      <p class="small muted">Nicht für Text: Weiss auf Paprika (3.3:1), Sonne auf Kreide.</p>
+    </section>
+
+    <section id="typografie" class="bg-sec">
+      <h2 class="h2">Typografie</h2>
+      <p class="lead muted">Funnel Display für Titel, Funnel Sans für Text. Beide von NORD ID, SIL Open Font License, lokal eingebunden. Die Kerben in den Buchstaben (Ink Traps) geben der Marke ihren eigenen Ton.</p>
+      <div class="bg-type">
+        <div>
+          <p class="bg-type__spec">Titel: Funnel Display, 700, normale Schreibweise, Zeilenabstand 1</p>
+          <p class="display bg-type__d">Den Agentur-Teil lassen wir weg</p>
+        </div>
+        <div>
+          <p class="bg-type__spec">Text: Funnel Sans, 400/600/700, 17 px, Zeilenabstand 1.55</p>
+          <p class="lead">Professionelle Websites für Selbstständige und kleine Betriebe in der Schweiz. Zum Fixpreis, ohne Offerten-Pingpong.</p>
+        </div>
+      </div>
+      <ul class="bg-list">
+        <li>Keine Versalien, weder in Titeln noch in Labels. Titel in normaler Schreibweise.</li>
+        <li>Der Markenname wird immer klein geschrieben: tadaa!, tadaa! one, tadaa! plus, tadaa! care.</li>
+        <li>Schweizer Rechtschreibung: ss statt ß, «Guillemets» als Anführungszeichen.</li>
+      </ul>
+    </section>
+
+    <section id="elemente" class="bg-sec">
+      <h2 class="h2">Gestaltungselemente</h2>
+      <div class="bg-els">
+        <figure><div class="bg-el bg-el--dark"><Bang class="bg-el__bang" stem="var(--kreide)" /></div><figcaption><strong>Das Ausrufezeichen.</strong> Abschluss von Headlines, Trenner in Laufschriften, Maskottchen. Immer 12° geneigt.</figcaption></figure>
+        <figure><div class="bg-el"><span class="bg-el__ring">CHF <Ring>499</Ring></span></div><figcaption><strong>Der Marker-Kreis.</strong> Handgezeichnet, hebt genau eine Zahl oder ein Wort pro Ansicht hervor.</figcaption></figure>
+        <figure><div class="bg-el"><span class="bg-el__strike">Offerte abwarten<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M2 12C60 6 120 15 180 9s90-2 116 1" /></svg></span></div><figcaption><strong>Die Streichung.</strong> Paprika-Strich für alles, was wir weglassen.</figcaption></figure>
+        <figure><div class="bg-el bg-el--tiles"><span style="background:var(--sonne)"></span><span style="background:var(--veilchen)"></span><span style="background:var(--paprika)"></span><span style="background:var(--gletscher)"></span><span style="background:var(--limette)"></span></div><figcaption><strong>Die Bühne.</strong> Flache Farbkacheln auf Tinte. Rundungen (20 px) nur hier, bei Buttons und Stickern. Alles andere bleibt eckig.</figcaption></figure>
+      </div>
+    </section>
+
+    <section id="icons" class="bg-sec">
+      <h2 class="h2">Icons: Strich & Punkt</h2>
+      <p class="lead muted">24-px-Raster, 2 px Strich, runde Enden. Jedes Icon trägt höchstens einen gefüllten Punkt in Sonne, das Echo des Ausrufezeichens.</p>
+      <ul class="bg-icons" role="list">
+        {icons.map((n) => <li><Icon name={n} size={32} /><span>{n}</span></li>)}
+      </ul>
+    </section>
+
+    <section id="buttons" class="bg-sec">
+      <h2 class="h2">Buttons</h2>
+      <div class="bg-btns">
+        <div><Button href="#buttons" variant="sonne" size="lg" arrow>Website bestellen</Button><p class="small muted">Sonne + Pfeilscheibe: die eine Hauptaktion pro Ansicht.</p></div>
+        <div><Button href="#buttons" variant="tinte" arrow>Weiter</Button><p class="small muted">Tinte: starke Sekundäraktion, Formularschritte.</p></div>
+        <div><Button href="#buttons" variant="line">Zurück</Button><p class="small muted">Linie: Alternativen, Zurück.</p></div>
+        <div class="bg-btns__dark on-dark"><Button href="#buttons" variant="light" arrow>Zur Startseite</Button><p class="small">Kreide: auf dunklem Grund.</p></div>
+      </div>
+      <p class="small muted bg-mt">Beschriftung sagt, was passiert («Website bestellen», «Anfrage senden»), nicht «Absenden» oder «Mehr». Hover: hebt 2 px, Pfeilscheibe kippt um 12°.</p>
+    </section>
+
+    <section id="social" class="bg-sec">
+      <h2 class="h2">Social Media</h2>
+      <p class="lead muted">Ein Gedanke pro Post. Grosse Headline, Logo unten, sonst nichts. Vorlagen liegen als Code in <code>src/components/SocialTemplate.astro</code> und als PNG im Brand-Kit (<code>npm run social</code>).</p>
+      <div class="bg-social">
+        <figure>
+          <div class="bg-social__frame bg-social__frame--round"><img src="/brand-kit/social/tadaa-profilbild.png" alt="Profilbild: t!-Sticker auf Veilchen" loading="lazy" /></div>
+          <figcaption>Profilbild <a href="/brand-kit/social/tadaa-profilbild.png" download>PNG</a></figcaption>
+        </figure>
+        {kinds.map((k) => {
+          const src = k === 'og' ? '/og/tadaa-og.png' : `/brand-kit/social/tadaa-${k}.png`;
+          return (
+            <figure>
+              <div class="bg-social__frame" style={`aspect-ratio:${TEMPLATES[k].w}/${TEMPLATES[k].h}`}><img src={src} alt={TEMPLATES[k].label} loading="lazy" /></div>
+              <figcaption>{TEMPLATES[k].label} <a href={src} download>PNG</a></figcaption>
+            </figure>
+          );
+        })}
+      </div>
+    </section>
+
+    <section id="sprache" class="bg-sec">
+      <h2 class="h2">Sprache</h2>
+      <div class="bg-voice">
+        <div>
+          <h3 class="h4">So klingen wir</h3>
+          <ul class="bg-list">
+            <li>Wir duzen. Direkt, freundlich, kurz.</li>
+            <li>Konkret statt blumig: «Onepager ab CHF 499» statt «Lösungen ab attraktiven Preisen».</li>
+            <li>Humor mit Augenzwinkern, nie auf Kosten der Kundschaft.</li>
+            <li>Wir verkaufen das Ergebnis. Werkzeuge und Technik erwähnen wir nicht.</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="h4">Claims</h3>
+          <ul class="bg-claims" role="list">
+            <li>Deine Website. Kein Drama.</li>
+            <li>Weniger Blabla. Mehr Website.</li>
+            <li>Kleine Preise. Grosser Auftritt.</li>
+            <li>Bestellt. Gebaut. Tadaa!</li>
+            <li>Dein Business verdient mehr als eine Instagram-Bio.</li>
+            <li>Sieht nicht nach Baukasten aus. Ist es auch nicht.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .bg { padding-block: var(--s-7) var(--section); }
+  .bg-head { display: grid; gap: var(--s-5); padding-bottom: var(--s-7); border-bottom: 2px solid var(--tinte); }
+  .bg-head__logo { width: 12rem; }
+  .bg-toc { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+  .bg-toc a { padding: 0.4rem 0.9rem; border: 2px solid var(--tinte); border-radius: var(--r-pill); font-weight: 600; text-decoration: none; font-size: var(--fs-small); }
+  .bg-toc a:hover { background: var(--sonne); }
+  .bg-sec { padding-block: var(--s-8); border-bottom: 2px solid var(--tinte); display: grid; gap: var(--s-6); }
+  .bg-two { display: grid; gap: var(--s-6); }
+  @media (min-width: 60rem) { .bg-two { grid-template-columns: 1.3fr 1fr; } }
+  .bg-list { display: grid; gap: var(--s-3); padding-left: 1.2rem; max-width: 40rem; }
+  .bg-mt { margin-top: var(--s-4); }
+
+  .bg-logos { display: grid; gap: var(--s-4); grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); }
+  .bg-logos figure { display: grid; gap: var(--s-2); }
+  .bg-logos__stage { background: var(--bgc); display: grid; place-items: center; aspect-ratio: 16 / 10; padding: 12%; border: 2px solid var(--tinte); }
+  .bg-logos__stage img { max-height: 100%; width: auto; max-width: 100%; }
+  .bg-logos figcaption { display: flex; justify-content: space-between; font-size: var(--fs-small); font-weight: 600; }
+  .bg-rules { display: grid; gap: var(--s-5); }
+  @media (min-width: 60rem) { .bg-rules { grid-template-columns: repeat(3, 1fr); } }
+  .bg-rules div { border-top: 2px solid var(--tinte); padding-top: var(--s-3); display: grid; gap: var(--s-2); }
+  .bg-dl { font-size: var(--fs-small); }
+  .bg-dl a { font-weight: 700; }
+
+  .bg-swatches { display: grid; gap: var(--s-2); grid-template-columns: repeat(2, 1fr); }
+  @media (min-width: 48rem) { .bg-swatches { grid-template-columns: repeat(4, 1fr); } }
+  .bg-sw { display: grid; gap: var(--s-2); align-content: end; min-height: 11rem; padding: var(--s-4); border: 2px solid var(--tinte); font-size: var(--fs-small); }
+  .bg-sw strong { font-family: var(--font-display); font-weight: var(--display-weight); font-size: 1.8rem; text-transform: uppercase; line-height: 1; }
+  .bg-sw--core { min-height: 15rem; }
+  .bg-pairs { display: grid; gap: var(--s-2); max-width: 32rem; list-style: none; padding: 0; }
+  .bg-pairs li { display: flex; justify-content: space-between; border-bottom: 1.5px solid var(--grau-300); padding-bottom: var(--s-2); }
+
+  .bg-type { display: grid; gap: var(--s-6); }
+  .bg-type > div { border-top: 2px solid var(--tinte); padding-top: var(--s-3); }
+  .bg-type__spec { font-size: var(--fs-small); color: var(--grau-700); margin-bottom: var(--s-3); }
+  .bg-type__d { font-size: clamp(3rem, 9vw, 8rem); }
+  .bg-type__w { font-stretch: 125%; font-weight: 600; font-size: 3rem; }
+
+  .bg-els { display: grid; gap: var(--s-5); }
+  @media (min-width: 48rem) { .bg-els { grid-template-columns: 1fr 1fr; } }
+  .bg-els figure { display: grid; gap: var(--s-3); }
+  .bg-el { display: grid; place-items: center; min-height: 13rem; background: var(--weiss); border: 2px solid var(--tinte); }
+  .bg-el--dark { background: var(--tinte); }
+  .bg-el__bang { width: 4.5rem; height: auto; }
+  .bg-el__ring { font-family: var(--font-display); font-weight: var(--display-weight); font-size: 4rem; }
+  .bg-el__strike { position: relative; font-size: 1.8rem; color: var(--grau-700); }
+  .bg-el__strike svg { position: absolute; left: -4%; top: 50%; width: 108%; height: 0.7em; transform: translateY(-50%); overflow: visible; }
+  .bg-el__strike path { fill: none; stroke: var(--paprika); stroke-width: 4; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+  .bg-el--tiles { background: var(--tinte); grid-template-columns: repeat(5, 3rem); gap: 0.5rem; place-content: center; }
+  .bg-el--tiles span { height: 4.5rem; border-radius: 0.6rem; }
+
+  .bg-icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr)); gap: var(--s-2); }
+  .bg-icons li { display: grid; justify-items: center; gap: var(--s-2); padding: var(--s-5) var(--s-2); background: var(--weiss); border: 2px solid var(--tinte); font-size: var(--fs-micro); font-weight: 600; }
+
+  .bg-btns { display: grid; gap: var(--s-5); }
+  @media (min-width: 48rem) { .bg-btns { grid-template-columns: repeat(4, 1fr); } }
+  .bg-btns > div { display: grid; gap: var(--s-3); justify-items: start; align-content: start; }
+  .bg-btns__dark { background: var(--tinte); color: var(--kreide); padding: var(--s-4); }
+
+  .bg-social { display: grid; gap: var(--s-4); grid-template-columns: repeat(2, 1fr); align-items: end; }
+  @media (min-width: 60rem) { .bg-social { grid-template-columns: repeat(6, 1fr); } }
+  .bg-social figure { display: grid; gap: var(--s-2); font-size: var(--fs-small); font-weight: 600; }
+  .bg-social__frame { position: relative; overflow: hidden; border: 2px solid var(--tinte); }
+  .bg-social__frame--round { border-radius: 50%; aspect-ratio: 1; }
+  .bg-social__frame--round img { width: 100%; height: 100%; object-fit: cover; }
+  .bg-social__frame img { width: 100%; height: 100%; object-fit: cover; }
+
+  .bg-voice { display: grid; gap: var(--s-6); }
+  @media (min-width: 60rem) { .bg-voice { grid-template-columns: 1fr 1fr; } }
+  .bg-claims { display: grid; gap: var(--s-2); }
+  .bg-claims li { font-family: var(--font-display); font-weight: var(--display-weight); text-transform: uppercase; font-size: 1.6rem; line-height: 1; border-bottom: 1.5px solid var(--grau-300); padding-bottom: var(--s-2); }
+</style>

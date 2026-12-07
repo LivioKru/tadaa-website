@@ -1,0 +1,114 @@
+---
+import { demos } from '../data/demos';
+import { packages } from '../data/packages';
+import Button from './Button.astro';
+interface Props { head?: boolean; tone?: 'weiss' | 'flieder' | 'gletscher' | 'sonne' }
+const { head = true, tone } = Astro.props;
+---
+<section class:list={['work section', tone && `band band--${tone}`]} aria-labelledby={head ? 'work-title' : undefined} aria-label={head ? undefined : 'Designbeispiele'}>
+  <div class="wrap">
+    {head && <div class="section-head">
+      <h2 class="h2" id="work-title">Sieht nicht nach Baukasten aus</h2>
+      <p class="lead muted">
+        Jede tadaa!-Website wird für ein Business gestaltet, nicht aus einem Template gezogen. Das Beispiel zeigt einen erfundenen Coiffeursalon. Klick rein, es funktioniert.
+      </p>
+    </div>}
+
+    <ul class="work__list" role="list">
+      {demos.map((d) => (
+        <li class="work__item" data-reveal>
+          <a class="work__panel" href={d.href} aria-label={`${d.name} ansehen, Designbeispiel`}>
+            <span class="browser" aria-hidden="true">
+              <span class="browser__bar"><i></i><i></i><i></i></span>
+              <span class="browser__view">
+                <img src={`/work/${d.slug}-desktop.webp`} alt="" width="960" height="2400" loading="lazy" decoding="async" />
+              </span>
+            </span>
+            <span class="phone" aria-hidden="true">
+              <img src={`/work/${d.slug}-mobile.webp`} alt="" width="390" height="844" loading="lazy" decoding="async" />
+            </span>
+          </a>
+          <div class="work__caption">
+            <span class="work__tag">Designbeispiel, fiktives Unternehmen</span>
+            <h3 class="work__name">{d.name}</h3>
+            <p class="work__meta">{d.industry}, umgesetzt als {packages[d.pkg].name}</p>
+            <p class="work__idea muted">{d.idea}</p>
+            <Button href={d.href} variant="tinte" size="lg" arrow>Beispiel ansehen</Button>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .work__list { display: grid; gap: var(--section); }
+  .work__item { display: grid; gap: clamp(1.75rem, 4vw, 3.5rem); align-items: center; }
+
+  .work__panel {
+    position: relative;
+    display: block;
+    aspect-ratio: 4 / 3;
+    background: var(--flieder);
+    padding: 8% 0 0 8%;
+    border-radius: var(--r-box);
+    overflow: hidden;
+    text-decoration: none;
+  }
+  .browser {
+    height: 100%;
+    background: var(--weiss);
+    border: 2px solid var(--tinte);
+    border-right: 0; border-bottom: 0;
+    border-radius: 12px 0 0 0;
+    overflow: hidden;
+    display: flex; flex-direction: column;
+  }
+  .browser__bar { display: flex; gap: 6px; padding: 9px 12px; border-bottom: 2px solid var(--tinte); background: var(--weiss); }
+  .browser__bar i { width: 9px; height: 9px; border-radius: 50%; border: 2px solid var(--tinte); }
+  .browser__view { flex: 1; overflow: hidden; position: relative; display: block; }
+  .browser__view img {
+    position: absolute; inset: 0 0 auto 0;
+    width: 100%; height: auto;
+    transition: transform 3.2s var(--ease-in-out);
+  }
+  .phone {
+    position: absolute;
+    right: 6%; bottom: -12%;
+    width: 24%;
+    aspect-ratio: 390 / 844;
+    border-radius: 20px;
+    background: var(--tinte);
+    padding: 5px;
+    transform: rotate(4deg);
+    transition: transform var(--t-slow) var(--ease-out);
+  }
+  .phone img { width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 15px; }
+
+  .work__caption { display: grid; gap: var(--s-3); justify-items: start; }
+  .work__tag {
+    padding: 0.25rem 0.7rem;
+    border: 1.5px solid currentColor;
+    border-radius: var(--r-pill);
+    font-size: var(--fs-micro); font-weight: 600;
+  }
+  .work__name {
+    margin-top: var(--s-2);
+    font-family: var(--font-display); font-weight: var(--display-weight);
+    font-size: var(--fs-h2); line-height: 0.92;
+  }
+  .work__meta { font-weight: 700; }
+  .work__idea { max-width: 30rem; margin-bottom: var(--s-4); }
+  .work__points { display: grid; gap: var(--s-2); margin-block: var(--s-3) var(--s-4); font-weight: 600; }
+  .work__points li { display: flex; gap: var(--s-2); align-items: center; }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .work__panel:hover .browser__view img { transform: translateY(-58%); }
+    .work__panel:hover .phone { transform: rotate(0deg) translateY(-6%); }
+  }
+  .work__panel:focus-visible { outline-offset: 4px; }
+
+  @media (min-width: 60rem) {
+    .work__item { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); }
+  }
+</style>

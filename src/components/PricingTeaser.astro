@@ -1,0 +1,55 @@
+---
+/** Compact package overview for the home page; full details live on /preise. */
+import { packages } from '../data/packages';
+import Button from './Button.astro';
+import Icon from './Icon.astro';
+const cols = [packages.one, packages.plus];
+interface Props { tone?: 'weiss' | 'flieder' | 'gletscher' | 'sonne' }
+const { tone } = Astro.props;
+---
+<section class:list={['pt section', tone && `band band--${tone}`]} aria-labelledby="pt-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="h2" id="pt-title">Was es kostet</h2>
+      <p class="lead muted">Zwei Pakete zum Fixpreis. Kein Stundensatz, keine Überraschung.</p>
+    </div>
+    <div class="pt__grid">
+      {cols.map((p) => (
+        <a href={`/bestellen?paket=${p.id}`} class:list={['pt__pkg', `pt__pkg--${p.id}`]}>
+          <span class="pt__name">{p.name}</span>
+          <span class="pt__price"><small>CHF</small>{p.price}</span>
+          <span class="pt__once">einmalig</span>
+          <span class="pt__for">{p.forWhom}</span>
+          <span class="pt__cta">{p.name} bestellen <span class="pt__disc" aria-hidden="true"><Icon name="arrow" size={18} /></span></span>
+        </a>
+      ))}
+    </div>
+    <div class="pt__more">
+      <Button href="/preise" variant="line" size="lg">Alle Leistungen und care ansehen</Button>
+    </div>
+  </div>
+</section>
+<style>
+  .pt__grid { display: grid; border-top: 2px solid var(--tinte); }
+  .pt__pkg {
+    display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-1);
+    padding: var(--s-6) 0;
+    text-decoration: none;
+  }
+  .pt__pkg + .pt__pkg { border-top: 2px solid var(--tinte); }
+  .pt__name { font-weight: 800; font-size: 1.1rem; }
+  .pt__price { display: flex; align-items: flex-start; gap: 0.12em; margin-top: var(--s-3); font-family: var(--font-display); font-weight: var(--display-weight); font-size: clamp(4rem, 8vw, 6.5rem); line-height: 0.85; }
+  .pt__price small { font-size: 0.28em; margin-top: 0.12em; }
+  .pt__once { font-weight: 600; font-size: var(--fs-small); }
+  .pt__for { margin-block: var(--s-4) var(--s-5); max-width: 22rem; color: var(--grau-700); }
+  .pt__cta { margin-top: auto; display: inline-flex; align-items: center; gap: var(--s-3); font-weight: 700; }
+  .pt__disc { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: var(--tinte); color: var(--sonne); transition: transform var(--t-mid) var(--ease-pop); }
+  @media (hover: hover) { .pt__pkg:hover .pt__disc:hover .pt__disc { transform: rotate(-12deg) scale(1.08); } }
+  .pt__more { margin-top: var(--s-6); }
+  @media (min-width: 60rem) {
+    .pt__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); border-bottom: 2px solid var(--tinte); }
+    .pt__pkg { padding: var(--s-6) var(--s-6) var(--s-7); }
+    .pt__pkg:first-child { padding-left: 0; }
+    .pt__pkg + .pt__pkg { border-top: 0; border-left: 2px solid var(--tinte); }
+  }
+</style>

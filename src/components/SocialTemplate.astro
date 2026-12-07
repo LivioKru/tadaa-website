@@ -1,0 +1,93 @@
+---
+/**
+ * Social media & Open Graph templates. Rendered 1:1 at /social/<kind>
+ * and exported to PNG by `npm run social` (scripts/social-export.mjs).
+ * Edit the copy here; keep one message per post.
+ */
+import Logo from './Logo.astro';
+import Bang from './Bang.astro';
+import Ring from './Ring.astro';
+
+export const TEMPLATES = {
+  'post-claim': { w: 1080, h: 1080, label: 'Post: Claim' },
+  'post-preis': { w: 1080, h: 1080, label: 'Post: Preis' },
+  'post-beispiel': { w: 1080, h: 1350, label: 'Post: Designbeispiel (4:5)' },
+  'story-online': { w: 1080, h: 1920, label: 'Story: Online' },
+  og: { w: 1200, h: 630, label: 'Open-Graph-Bild' },
+} as const;
+export type Kind = keyof typeof TEMPLATES;
+
+interface Props { kind: Kind }
+const { kind } = Astro.props;
+const { w, h } = TEMPLATES[kind];
+---
+<div class:list={['sm', `sm--${kind}`]} style={`--w:${w}px;--h:${h}px`}>
+  {kind === 'post-claim' && (
+    <>
+      <p class="sm__big sm__big--xl">Deine Website.<br />Kein Drama<Bang class="sm__bang" stem="var(--tinte)" dot="var(--weiss)" /></p>
+      <Logo webdesign class="sm__logo" />
+    </>
+  )}
+  {kind === 'post-preis' && (
+    <>
+      <p class="sm__kicker">Professioneller Onepager</p>
+      <p class="sm__price">CHF <Ring class="sm__ring">499</Ring></p>
+      <p class="sm__sub">Fixpreis. Keine Offerte. Kein Meeting-Marathon.</p>
+      <Logo webdesign class="sm__logo" />
+    </>
+  )}
+  {kind === 'post-beispiel' && (
+    <>
+      <p class="sm__kicker">Designbeispiel, fiktives Unternehmen</p>
+      <p class="sm__big sm__big--m">Studio N°8</p>
+      <div class="sm__frame"><div class="sm__bar"><i></i><i></i><i></i></div><img src="/work/studio-n8-desktop.webp" alt="" /></div>
+      <Logo webdesign class="sm__logo" />
+    </>
+  )}
+  {kind === 'story-online' && (
+    <>
+      <Bang class="sm__hero-bang" stem="var(--kreide)" />
+      <p class="sm__big">Und tadaa,<br />du bist online.</p>
+      <p class="sm__sub">Websites für kleine Betriebe.<br />Onepager ab CHF 499.</p>
+      <Logo webdesign class="sm__logo" />
+    </>
+  )}
+  {kind === 'og' && (
+    <>
+      <p class="sm__big">Deine Website.<br />Kein Drama<Bang class="sm__bang" /></p>
+      <p class="sm__sub">Onepager ab CHF 499. Fixpreis.</p>
+      <Logo webdesign class="sm__logo" />
+    </>
+  )}
+</div>
+
+<style>
+  .sm { width: var(--w); height: var(--h); position: relative; overflow: hidden; padding: 80px; display: flex; flex-direction: column; justify-content: space-between; font-family: var(--font); }
+  .sm__big { font-family: var(--font-display); font-weight: var(--display-weight); text-transform: uppercase; line-height: 0.86; font-size: 150px; }
+  .sm__big--m { font-size: 120px; }
+  .sm__big--xl { font-size: 186px; }
+  .sm__ring { margin-left: 0.12em; }
+  .sm__bang { display: inline-block; width: 0.33em; height: 0.72em; vertical-align: -0.02em; margin-left: 0.04em; }
+  .sm__logo { width: 300px; }
+  .sm__kicker { font-weight: 700; font-size: 34px; }
+  .sm__sub { font-weight: 600; font-size: 40px; line-height: 1.25; max-width: 18em; }
+  .sm__price { font-family: var(--font-display); font-weight: var(--display-weight); font-size: 280px; line-height: 0.9; }
+  .sm__price :global(.ring path) { stroke-width: 6; }
+
+  .sm--post-claim { background: var(--sonne); color: var(--tinte); }
+  .sm--post-preis { background: var(--tinte); color: var(--kreide); }
+  .sm--post-preis .sm__price { color: var(--sonne); }
+  .sm--post-beispiel { background: var(--flieder); color: var(--tinte); gap: 36px; justify-content: flex-start; }
+  .sm--post-beispiel .sm__logo { position: absolute; left: 80px; bottom: 70px; width: 240px; }
+  .sm__frame { flex: 1; margin-right: -80px; margin-bottom: 140px; border: 4px solid var(--tinte); border-right: 0; border-radius: 18px 0 0 18px; overflow: hidden; background: var(--weiss); }
+  .sm__bar { display: flex; gap: 10px; padding: 16px 20px; border-bottom: 4px solid var(--tinte); }
+  .sm__bar i { width: 16px; height: 16px; border-radius: 50%; border: 3px solid var(--tinte); }
+  .sm__frame img { width: 100%; }
+  .sm--story-online { background: var(--tinte); color: var(--kreide); padding: 120px 80px; justify-content: flex-end; gap: 60px; }
+  .sm--story-online .sm__big { font-size: 170px; }
+  .sm__hero-bang { position: absolute; right: 60px; top: 140px; width: 420px; height: auto; }
+  .sm--og { background: var(--tinte); color: var(--kreide); padding: 64px 72px; }
+  .sm--og .sm__big { font-size: 128px; }
+  .sm--og .sm__sub { font-size: 32px; color: var(--sonne); }
+  .sm--og .sm__logo { position: absolute; right: 72px; bottom: 64px; width: 230px; }
+</style>

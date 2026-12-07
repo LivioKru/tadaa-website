@@ -1,0 +1,46 @@
+---
+/**
+ * The person behind tadaa!. Only real data is shown; everything still
+ * missing is a visible placeholder (photo, short bio).
+ */
+import { site, PLACEHOLDER } from '../data/site';
+interface Props { tone?: 'kreide' | 'weiss' }
+const { tone } = Astro.props;
+const name = site.company.owner;
+const first = name.split(' ')[0];
+---
+<section class:list={['about section', tone && `band band--${tone}`]} aria-labelledby="about-title">
+  <div class="wrap about__grid">
+    <figure class="about__photo">
+      <div class="about__ph" role="img" aria-label={PLACEHOLDER(`Porträtfoto von ${name}`)}>
+        <span>{PLACEHOLDER(`Porträtfoto von ${name}, Hochformat 4:5`)}</span>
+      </div>
+      <figcaption>{name}, tadaa! webdesign</figcaption>
+    </figure>
+    <div class="about__text">
+      <h2 class="h2" id="about-title">Du schreibst mit {first}, nicht mit einem Ticketsystem</h2>
+      <p class="lead">tadaa! ist keine Agentur mit Abteilungen und Zuständigkeiten. {name} ist von deiner Anfrage bis zum Launch deine Ansprechperson und bleibt es auch danach.</p>
+      <p class="about__bio">{PLACEHOLDER(`zwei, drei persönliche Sätze von ${first}: Hintergrund, Erfahrung, warum tadaa!`)}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about__grid { display: grid; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+  .about__photo { display: grid; gap: var(--s-3); max-width: 26rem; }
+  .about__ph {
+    aspect-ratio: 4 / 5;
+    display: grid; place-items: center;
+    padding: var(--s-6);
+    border-radius: var(--r-tile);
+    background: repeating-linear-gradient(-45deg, var(--grau-300) 0 1px, transparent 1px 14px), var(--weiss);
+    border: 2px dashed var(--grau-500);
+    text-align: center; font-size: var(--fs-small); font-style: italic; color: var(--grau-700);
+  }
+  .about__photo figcaption { font-size: var(--fs-small); font-weight: 600; }
+  .about__text { display: grid; gap: var(--s-5); max-width: 40rem; }
+  .about__bio { background: #fff3c4; padding: 0.1em 0.3em; font-style: italic; justify-self: start; }
+  @media (min-width: 60rem) {
+    .about__grid { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); }
+  }
+</style>

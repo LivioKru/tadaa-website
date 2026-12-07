@@ -1,0 +1,89 @@
+---
+/**
+ * tadaa! button system
+ *  variant: sonne (primary CTA) · tinte (strong secondary) · line (outline) · light (on dark)
+ *  size:    md · lg
+ *  arrow:   adds the round arrow disc (primary actions only)
+ * Renders <a> when href is set, otherwise <button>.
+ */
+import Icon from './Icon.astro';
+interface Props {
+  href?: string;
+  variant?: 'sonne' | 'tinte' | 'line' | 'light';
+  size?: 'md' | 'lg';
+  arrow?: boolean;
+  type?: 'button' | 'submit';
+  class?: string;
+  [key: string]: unknown;
+}
+const { href, variant = 'tinte', size = 'md', arrow = false, type = 'button', class: cls = '', ...rest } = Astro.props;
+const Tag = href ? 'a' : 'button';
+---
+<Tag
+  href={href}
+  type={href ? undefined : type}
+  class:list={['btn', `btn--${variant}`, `btn--${size}`, { 'btn--arrow': arrow }, cls]}
+  {...rest}
+>
+  <span class="btn__label"><slot /></span>
+  {arrow && <span class="btn__disc" aria-hidden="true"><Icon name="arrow" size={20} /></span>}
+</Tag>
+
+<style is:global>
+  .btn {
+    --btn-bg: var(--tinte);
+    --btn-fg: var(--kreide);
+    --btn-disc: var(--sonne);
+    --btn-disc-fg: var(--tinte);
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-3);
+    min-height: 3rem;
+    padding: 0.4rem 1.5rem;
+    border-radius: var(--r-pill);
+    background: var(--btn-bg);
+    color: var(--btn-fg);
+    border: 2px solid var(--btn-border, var(--btn-bg));
+    font-weight: 700;
+    font-size: 1rem;
+    line-height: 1.1;
+    letter-spacing: 0.005em;
+    text-decoration: none;
+    white-space: nowrap;
+    isolation: isolate;
+    overflow: hidden;
+    transition: transform var(--t-fast) var(--ease-out), background-color var(--t-mid), color var(--t-mid), border-color var(--t-mid);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .btn--lg { min-height: 3.75rem; font-size: 1.125rem; padding-inline: 1.75rem; }
+  .btn--arrow { padding-right: 0.4rem; }
+  .btn--arrow.btn--lg { padding-right: 0.45rem; }
+
+  .btn--sonne { --btn-bg: var(--sonne); --btn-fg: var(--tinte); --btn-disc: var(--tinte); --btn-disc-fg: var(--sonne); }
+  .btn--tinte { --btn-bg: var(--tinte); --btn-fg: var(--kreide); }
+  .btn--line { --btn-bg: transparent; --btn-fg: var(--tinte); --btn-border: var(--tinte); --btn-disc: var(--tinte); --btn-disc-fg: var(--kreide); }
+  .btn--light { --btn-bg: var(--kreide); --btn-fg: var(--tinte); --btn-disc: var(--tinte); --btn-disc-fg: var(--sonne); }
+
+  .btn__disc {
+    display: grid;
+    place-items: center;
+    width: 2.25rem; height: 2.25rem;
+    border-radius: 50%;
+    background: var(--btn-disc);
+    color: var(--btn-disc-fg);
+    transition: transform var(--t-mid) var(--ease-pop);
+  }
+  .btn--lg .btn__disc { width: 2.75rem; height: 2.75rem; }
+  .btn__disc .icon { transition: transform var(--t-mid) var(--ease-out); }
+
+  @media (hover: hover) {
+    .btn:hover { transform: translateY(-2px); }
+    .btn--line:hover { --btn-bg: var(--tinte); --btn-fg: var(--kreide); --btn-disc: var(--sonne); --btn-disc-fg: var(--tinte); }
+    .btn--tinte:hover { --btn-bg: #000; }
+    .btn--arrow:hover .btn__disc { transform: rotate(-12deg) scale(1.06); }
+    .btn--arrow:hover .btn__disc .icon { transform: translateX(2px); }
+  }
+  .btn:active { transform: translateY(0) scale(0.98); }
+  .btn[disabled], .btn[aria-disabled='true'] { opacity: 0.45; pointer-events: none; }
+</style>

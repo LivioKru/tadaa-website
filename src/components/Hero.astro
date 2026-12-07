@@ -1,0 +1,169 @@
+---
+import Bang from './Bang.astro';
+import Button from './Button.astro';
+import Icon from './Icon.astro';
+import { demos } from '../data/demos';
+const d = demos[0];
+---
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap wrap--full">
+    <div class="stage on-dark">
+      <h1 class="hero__title display" id="hero-title">
+        <span class="line"><span>Deine Website.</span></span>
+        <span class="line"><span>Kein Drama<Bang class="hero__bang" /></span></span>
+      </h1>
+
+      <div class="bento">
+        <div class="offer">
+          <p class="offer__intro">Wir gestalten und bauen Websites für Selbstständige und kleine Betriebe in der Schweiz. Du füllst ein Formular aus, statt drei Meetings zu besuchen, und gibst frei, bevor etwas online geht.</p>
+          <p class="offer__price">
+            <span class="offer__from">Onepager ab</span>
+            <span class="offer__amount">CHF 499</span>
+            <span class="offer__once">einmalig, Fixpreis</span>
+          </p>
+          <div class="offer__actions">
+            <Button href="/bestellen" variant="tinte" size="lg" arrow>Website bestellen</Button>
+            <a class="offer__link" href="/preise">Pakete vergleichen</a>
+          </div>
+        </div>
+
+        <a class="feature" href={d.href}>
+          <span class="feature__top">
+            <span class="feature__kicker">Designbeispiel</span>
+            <span class="feature__name">{d.name}</span>
+            <span class="feature__meta">{d.industry}, fiktiv. So kann deine Website aussehen.</span>
+          </span>
+          <span class="feature__go" aria-hidden="true"><Icon name="arrow" size={20} /></span>
+          <span class="feature__shot" aria-hidden="true">
+            <img src={`/work/${d.slug}-tile.webp`} alt="" width="640" height="480" loading="eager" decoding="async" />
+          </span>
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero { padding-top: 0; }
+  .stage {
+    background: var(--tinte);
+    color: var(--kreide);
+    border-radius: var(--r-box);
+    padding: clamp(1.75rem, 4.5vw, 3.75rem) clamp(0.75rem, 2vw, 1.25rem) clamp(0.75rem, 2vw, 1.25rem);
+    overflow: hidden;
+  }
+
+  /* ----- headline ----- */
+  .hero__title {
+    font-size: var(--fs-mega);
+    padding-inline: clamp(0.5rem, 2vw, 1.5rem);
+    margin-bottom: clamp(1.75rem, 4vw, 3rem);
+  }
+  .line { display: block; overflow: hidden; padding-bottom: 0.04em; margin-bottom: -0.04em; }
+  .line > span { display: inline-flex; align-items: flex-end; }
+  .hero__bang {
+    width: 0.33em; height: 0.72em;
+    margin-left: 0.04em;
+    margin-bottom: 0.035em;
+  }
+
+  /* ----- bento ----- */
+  .bento { display: grid; gap: 0.75rem; }
+  .offer {
+    display: grid;
+    align-content: start;
+    gap: var(--s-5);
+    background: var(--sonne);
+    color: var(--tinte);
+    border-radius: var(--r-tile);
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+  }
+  .offer__intro { font-size: var(--fs-lead); line-height: 1.35; font-weight: 500; max-width: 30rem; }
+  .offer__price { display: grid; gap: 0.15rem; }
+  .offer__from, .offer__once { font-weight: 600; font-size: var(--fs-small); }
+  .offer__amount {
+    font-family: var(--font-display); font-weight: var(--display-weight);
+    font-size: clamp(4rem, 9vw, 7.5rem); line-height: 0.9;
+    display: flex; align-items: baseline; gap: 0.18em;
+  }
+  .offer__facts { display: grid; gap: var(--s-2); font-weight: 600; }
+  .offer__facts li { display: flex; gap: var(--s-2); align-items: center; }
+  .offer__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-4) var(--s-5); margin-top: var(--s-2); }
+  .offer__link { font-weight: 700; text-underline-offset: 4px; text-decoration-thickness: 2px; }
+  .offer :focus-visible { outline-color: var(--tinte); }
+
+  .feature {
+    position: relative;
+    display: flex; flex-direction: column;
+    min-height: 22rem;
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+    border-radius: var(--r-tile);
+    background: var(--flieder); color: var(--tinte);
+    text-decoration: none;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .feature__top { display: grid; gap: 0.35rem; position: relative; z-index: 2; max-width: 22rem; }
+  .feature__kicker { justify-self: start; padding: 0.2rem 0.7rem; border: 1.5px solid currentColor; border-radius: var(--r-pill); font-size: var(--fs-micro); font-weight: 700; }
+  .feature__name {
+    margin-top: var(--s-2);
+    font-family: var(--font-display); font-weight: var(--display-weight);
+    line-height: 0.9;
+    font-size: clamp(2.4rem, 5vw, 4rem);
+  }
+  .feature__meta { font-weight: 600; font-size: var(--fs-small); }
+  .feature__go {
+    position: absolute; left: clamp(1.5rem, 3vw, 2.5rem); bottom: clamp(1.5rem, 3vw, 2.5rem); z-index: 2;
+    display: grid; place-items: center;
+    width: 3rem; height: 3rem; border-radius: 50%;
+    background: var(--tinte); color: var(--kreide);
+    transition: transform var(--t-mid) var(--ease-pop), background-color var(--t-mid), color var(--t-mid);
+  }
+  .feature__shot {
+    position: absolute;
+    right: -6%; bottom: -10%;
+    width: 74%;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 0 0 2px var(--tinte);
+    transform: rotate(-5deg);
+    transition: transform var(--t-slow) var(--ease-out);
+    z-index: 1;
+    background: var(--tinte);
+  }
+  .feature__shot img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: top; }
+  @media (hover: hover) {
+    .feature:hover .feature__shot { transform: rotate(-2deg) translate(-3%, -5%); }
+    .feature:hover .feature__go { transform: rotate(-12deg) scale(1.08); background: var(--kreide); color: var(--tinte); }
+  }
+  .feature:focus-visible { outline-color: var(--sonne); outline-offset: 3px; }
+
+  @media (min-width: 48rem) {
+    .feature { min-height: 28rem; }
+    .feature__shot { width: 62%; }
+  }
+  @media (min-width: 64rem) {
+    .bento { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+    .offer { padding: 2.5rem; }
+    .feature { min-height: 0; }
+    .feature__shot { width: 58%; bottom: -16%; }
+  }
+
+  /* ----- the one orchestrated moment ----- */
+  @media (prefers-reduced-motion: no-preference) {
+    .line > span { animation: rise 900ms var(--ease-out) both; }
+    .line:nth-child(2) > span { animation-delay: 110ms; }
+    .hero__bang { animation: drop 900ms var(--ease-pop) 620ms both; transform-origin: 50% 100%; }
+    .offer { animation: pop 700ms var(--ease-out) 250ms both; }
+    .feature { animation: pop 700ms var(--ease-out) 360ms both; }
+  }
+  @keyframes rise { from { transform: translateY(105%); } to { transform: none; } }
+  @keyframes drop {
+    0% { transform: translateY(-140%) rotate(-30deg); opacity: 0; }
+    55% { transform: translateY(6%) rotate(8deg); opacity: 1; }
+    75% { transform: translateY(-4%) rotate(-4deg); }
+    100% { transform: none; }
+  }
+  @keyframes pop { from { opacity: 0; transform: translateY(28px) scale(0.98); } to { opacity: 1; transform: none; } }
+</style>

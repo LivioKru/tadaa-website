@@ -1,0 +1,179 @@
+---
+import Logo from './Logo.astro';
+import Button from './Button.astro';
+import Bang from './Bang.astro';
+import { nav } from '../data/site';
+const path = Astro.url.pathname;
+---
+<header class="nav" data-nav>
+  <div class="nav__bar">
+    <a class="nav__home" href="/" aria-label="tadaa! webdesign, zur Startseite">
+      <Logo class="nav__logo" animate title="tadaa!" />
+    </a>
+    <nav class="nav__links" aria-label="Hauptnavigation">
+      <ul role="list">
+        {nav.map((item) => <li><a href={item.href} aria-current={path === item.href ? 'page' : undefined}>{item.label}</a></li>)}
+      </ul>
+    </nav>
+    <div class="nav__actions">
+      {path !== '/bestellen' && (
+        <Button href="/bestellen" variant="sonne" class="nav__cta">Website bestellen</Button>
+      )}
+      <button class="nav__toggle" type="button" aria-haspopup="dialog" aria-controls="menu" data-menu-open>
+        <span>Menü</span>
+        <span class="nav__burger" aria-hidden="true"><i></i><i></i></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<dialog class="menu on-dark" id="menu" aria-label="Menü" data-menu>
+  <div class="menu__top">
+    <Logo class="menu__logo" dark title="tadaa!" />
+    <button class="menu__close" type="button" data-menu-close>
+      Schliessen
+    </button>
+  </div>
+  <nav aria-label="Hauptnavigation mobil">
+    <ul role="list" class="menu__list">
+      {nav.map((item, i) => (
+        <li style={`--i:${i}`}><a href={item.href} data-menu-link aria-current={path === item.href ? 'page' : undefined}>{item.label}</a></li>
+      ))}
+      <li style={`--i:${nav.length}`}>
+        <a href="/bestellen" class="menu__order" data-menu-link>Bestellen<Bang class="menu__bang" /></a>
+      </li>
+    </ul>
+  </nav>
+  <p class="menu__foot">Onepager ab CHF 499. Fixpreis, keine versteckten Kosten.</p>
+</dialog>
+
+<style>
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    padding: var(--s-2) var(--edge);
+    pointer-events: none;
+  }
+  .nav__bar {
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-5);
+    padding: 0.4rem 0.4rem 0.4rem 1.25rem;
+    background: var(--weiss);
+    border-radius: var(--r-pill);
+    box-shadow: 0 0 0 2px var(--tinte);
+    transition: box-shadow var(--t-mid), transform var(--t-mid) var(--ease-out);
+  }
+  .nav.is-scrolled .nav__bar { box-shadow: 0 0 0 2px var(--tinte), 0 10px 0 -4px var(--tinte); }
+  .nav.is-hidden .nav__bar { transform: translateY(-140%); }
+
+  .nav__home { display: block; padding: 0.35rem 0; border-radius: 6px; }
+  .nav__logo { width: 7rem; }
+
+  .nav__links { display: none; }
+  .nav__links ul { display: flex; gap: var(--s-1); }
+  .nav__links a {
+    display: block;
+    padding: 0.55rem 0.9rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    border-radius: var(--r-pill);
+    transition: background-color var(--t-fast);
+  }
+  .nav__links a:hover { background: var(--kreide); }
+  .nav__links a[aria-current='page'] { background: var(--tinte); color: var(--kreide); }
+
+  .nav__actions { display: flex; align-items: center; gap: var(--s-2); }
+  .nav__cta { display: none; }
+
+  .nav__toggle {
+    display: inline-flex; align-items: center; gap: 0.65rem;
+    min-height: 2.75rem;
+    padding: 0 0.9rem 0 1.1rem;
+    border-radius: var(--r-pill);
+    background: var(--tinte); color: var(--kreide);
+    font-weight: 700; font-size: 0.95rem;
+  }
+  .nav__burger { display: grid; gap: 5px; width: 18px; }
+  .nav__burger i { display: block; height: 2px; background: currentColor; border-radius: 2px; }
+  .nav__burger i:last-child { width: 65%; }
+
+  @media (min-width: 48rem) {
+    .nav__cta { display: inline-flex; }
+  }
+  @media (min-width: 62rem) {
+    .nav__links { display: block; }
+    .nav__toggle { display: none; }
+    .nav__logo { width: 7.5rem; }
+  }
+
+  /* ----- full-screen menu ----- */
+  .menu {
+    width: 100%; height: 100%;
+    max-width: none; max-height: none;
+    margin: 0; padding: var(--s-4) var(--gutter) var(--s-6);
+    border: 0;
+    background: var(--tinte); color: var(--kreide);
+    display: none;
+    flex-direction: column;
+  }
+  .menu[open] { display: flex; }
+  .menu::backdrop { background: transparent; }
+  .menu__top { display: flex; justify-content: space-between; align-items: center; padding: 0.55rem 0 0.55rem 1.25rem; }
+  .menu__logo { width: 6.25rem; }
+  .menu__close {
+    min-height: 2.75rem; padding: 0 1.2rem;
+    border-radius: var(--r-pill); background: var(--kreide); color: var(--tinte);
+    font-weight: 700; font-size: 0.95rem;
+  }
+  .menu nav { flex: 1; display: flex; align-items: center; }
+  .menu__list { display: grid; gap: 0.1em; font-size: clamp(3.4rem, 17vw, 6rem); }
+  .menu__list a {
+    display: inline-flex; align-items: flex-end; gap: 0.08em;
+    text-decoration: none;
+    font-family: var(--font-display); font-weight: var(--display-weight);
+    line-height: 0.95;
+  }
+  .menu__order { color: var(--sonne); }
+  .menu__bang { width: 0.32em; height: 0.75em; }
+  .menu__foot { color: var(--grau-on-dark); font-size: var(--fs-small); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .menu[open] { animation: menu-in 420ms var(--ease-out); }
+    .menu[open] .menu__list li { animation: menu-item 520ms var(--ease-out) both; animation-delay: calc(80ms + var(--i) * 55ms); }
+  }
+  @keyframes menu-in { from { clip-path: inset(0 0 100% 0 round 0 0 40px 40px); } to { clip-path: inset(0 0 0 0); } }
+  @keyframes menu-item { from { opacity: 0; transform: translateY(0.4em) rotate(2deg); } to { opacity: 1; transform: none; } }
+</style>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-nav]');
+  const menu = document.querySelector<HTMLDialogElement>('[data-menu]');
+  const opener = document.querySelector<HTMLButtonElement>('[data-menu-open]');
+
+  // scrolled state + hide on scroll down, show on scroll up
+  let lastY = window.scrollY;
+  let ticking = false;
+  const onScroll = () => {
+    const y = window.scrollY;
+    header?.classList.toggle('is-scrolled', y > 24);
+    const hide = y > 480 && y > lastY && !header?.contains(document.activeElement);
+    header?.classList.toggle('is-hidden', hide);
+    lastY = y;
+    ticking = false;
+  };
+  window.addEventListener('scroll', () => { if (!ticking) { requestAnimationFrame(onScroll); ticking = true; } }, { passive: true });
+  header?.addEventListener('focusin', () => header.classList.remove('is-hidden'));
+
+  opener?.addEventListener('click', () => { menu?.showModal(); opener.setAttribute('aria-expanded', 'true'); });
+  const close = () => { menu?.close(); };
+  menu?.addEventListener('close', () => opener?.setAttribute('aria-expanded', 'false'));
+  menu?.querySelector('[data-menu-close]')?.addEventListener('click', close);
+  menu?.querySelectorAll('[data-menu-link]').forEach((a) => a.addEventListener('click', close));
+  // close the menu when the viewport grows into desktop layout
+  window.matchMedia('(min-width: 62rem)').addEventListener('change', (e) => { if (e.matches) close(); });
+</script>

@@ -1,0 +1,31 @@
+---
+import Legal from '../layouts/Legal.astro';
+import { site } from '../data/site';
+---
+<Legal title="Datenschutz" description="Datenschutzerklärung von tadaa! webdesign.">
+  <p>Wir behandeln deine Daten so, wie wir unsere eigenen behandelt haben möchten: sparsam und nur für das, wofür du sie uns gibst. Diese Erklärung richtet sich nach dem Schweizer Datenschutzgesetz (DSG).</p>
+
+  <h2>Verantwortliche Stelle</h2>
+  <p><span class="ph">{site.company.legalName}</span>, <span class="ph">{site.company.street}</span>, <span class="ph">{site.company.city}</span>, <span class="ph">{site.email}</span></p>
+
+  <h2>Welche Daten wir bearbeiten</h2>
+  <ul>
+    <li><strong>Bestell- und Anfrageformular:</strong> Angaben zu deinem Unternehmen, deinen Wünschen und deine Kontaktdaten (Name, E-Mail, optional Telefon). Wir verwenden sie, um deine Anfrage zu bearbeiten, dich zu kontaktieren und einen allfälligen Auftrag abzuwickeln.</li>
+    <li><strong>Server-Logs:</strong> Beim Aufruf der Website speichert der Hosting-Anbieter technisch notwendige Daten wie IP-Adresse, Zeitpunkt und aufgerufene Seite, um den sicheren Betrieb zu gewährleisten. <span class="ph">[PLATZHALTER: Hosting-Anbieter, Serverstandort und Aufbewahrungsdauer der Logs]</span></li>
+  </ul>
+
+  <h2>Keine Tracker, keine Werbe-Cookies</h2>
+  <p>Wir setzen keine Analyse- oder Werbe-Tools ein und laden keine Schriften oder Skripte von Drittanbietern. Damit dein Formular-Entwurf beim Neuladen nicht verloren geht, speichert dein Browser ihn vorübergehend im Sitzungsspeicher (sessionStorage). Er wird beim Schliessen des Tabs gelöscht und nicht an uns übertragen, bevor du die Anfrage absendest.</p>
+
+  <h2>Weitergabe</h2>
+  <p>Wir geben deine Daten nicht an Dritte weiter, ausser an Dienstleister, die wir für den Betrieb brauchen (z. B. Hosting, E-Mail). <span class="ph">[PLATZHALTER: Liste der Auftragsbearbeiter, inkl. allfälliger Bekanntgabe ins Ausland]</span></p>
+
+  <h2>Aufbewahrung</h2>
+  <p><span class="ph">[PLATZHALTER: Aufbewahrungsdauer für Anfragen ohne Auftrag und für Kundendaten (gesetzliche Aufbewahrungspflichten)]</span></p>
+
+  <h2>Deine Rechte</h2>
+  <p>Du kannst jederzeit Auskunft über deine bei uns gespeicherten Daten verlangen und sie berichtigen oder löschen lassen. Schreib uns dazu an <span class="ph">{site.email}</span>.</p>
+
+  <h2>Stand</h2>
+  <p><span class="ph">[PLATZHALTER: Datum]</span></p>
+</Legal>

@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Faq from '../components/Faq.astro';
+import FinalCta from '../components/FinalCta.astro';
+import { faqPage } from '../data/schema';
+---
+<Base title="Fragen" description="Antworten zu Preisen, Lieferzeit, Hosting, Domain, Änderungen, Texten, Bildern, Bezahlung und Support bei tadaa! webdesign." jsonLd={faqPage()}>
+  <PageHeader title="Fragen? Antworten" bang lead="Alles, was du vor der Bestellung wissen willst. Fehlt etwas, schreib uns. Wir antworten persönlich." />
+  <Faq head={false} />
+  <FinalCta />
+</Base>

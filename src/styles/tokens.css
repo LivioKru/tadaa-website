@@ -1,0 +1,92 @@
+/* ==========================================================
+   tadaa! design tokens
+   One source of truth for colour, type, space, motion.
+   Documented in docs/BRAND.md and on /brand.
+   ========================================================== */
+:root {
+  /* ---- Colour: core ---- */
+  --tinte: #1c1c1c;      /* ink – text, frames, the stage */
+  --kreide: #f2f2ef;     /* chalk – the neutral page */
+  --weiss: #ffffff;
+  --sonne: #f5c84c;      /* signature – the dot of the bang, primary CTA */
+
+  /* ---- Colour: konfetti (categories, demos, accents – never for body text) ---- */
+  --flieder: #aba3f2;
+  --veilchen: #5b3fe4;
+  --paprika: #eb5f62;
+  --gletscher: #b6d8f6;
+  --limette: #ccdd7e;
+
+  /* ---- Colour: functional ---- */
+  --grau-700: #4a4a47;   /* secondary text on light – 8.5:1 on kreide */
+  --grau-500: #6c6c68;   /* tertiary text on light – 4.9:1 on kreide */
+  --grau-300: #c9c9c4;   /* rules, inactive borders */
+  --grau-on-dark: #b5b5ae; /* secondary text on tinte – 8.4:1 */
+  --fehler: #b3261e;     /* error text – 6.3:1 on weiss */
+  --fehler-bg: #fde8e7;
+  --ok: #2f6b2a;
+
+  --fg: var(--tinte);
+  --bg: var(--kreide);
+  --focus: var(--veilchen);
+
+  /* ---- Type ---- */
+  --font: 'Funnel Sans Variable', 'Helvetica Neue', Arial, sans-serif;
+  --font-display: 'Funnel Display Variable', 'Funnel Sans Variable', 'Helvetica Neue', Arial, sans-serif;
+  --display-weight: 700;
+
+  --fs-mega: clamp(3.2rem, 9.4vw, 9.5rem);
+  --fs-display: clamp(2.9rem, 7.6vw, 7.5rem);
+  --fs-h2: clamp(2.3rem, 4.6vw, 4.2rem);
+  --fs-h3: clamp(1.6rem, 2.4vw, 2.2rem);
+  --fs-h4: clamp(1.25rem, 1.6vw, 1.5rem);
+  --fs-lead: clamp(1.15rem, 1.5vw, 1.375rem);
+  --fs-body: 1.0625rem;
+  --fs-small: 0.9375rem;
+  --fs-micro: 0.8125rem;
+
+  --lh-display: 1;
+  --lh-tight: 1.1;
+  --lh-body: 1.55;
+
+  /* ---- Space (4px base, roughly fibonacci above 24) ---- */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.5rem;
+  --s-6: 2rem;
+  --s-7: 3rem;
+  --s-8: 5rem;
+  --s-9: 8rem;
+  --section: clamp(4.5rem, 9vw, 8rem);  /* the one vertical rhythm between all blocks */
+  --edge: clamp(0.5rem, 1.1vw, 1rem);     /* small edge for full-width nav + hero */
+  --gutter: clamp(1.25rem, 4.5vw, 3.5rem);   /* side padding of boxed content */
+  --max: 74rem;                            /* boxed content width */
+  --measure: 38rem;
+
+  /* ---- Shape: radius is reserved, not default ---- */
+  --r-pill: 999px;   /* buttons, chips, the sticker */
+  --r-tile: 1.25rem; /* cards, tiles, inner boxes */
+  --r-box: 1.75rem;  /* stages and large panels (hero, page headers, CTA, footer) */
+  --pad-box: clamp(1.5rem, 4vw, 3.5rem); /* inner padding of every panel */
+  --r-ui: 0.5rem;    /* form controls */
+
+  --line: 2px solid var(--tinte);
+
+  /* ---- Motion ---- */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --t-fast: 160ms;
+  --t-mid: 320ms;
+  --t-slow: 640ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --t-fast: 0ms;
+    --t-mid: 0ms;
+    --t-slow: 0ms;
+  }
+}

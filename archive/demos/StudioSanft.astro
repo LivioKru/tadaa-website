@@ -1,0 +1,90 @@
+---
+// FICTIONAL design example – beauty studio. All names, prices and data are invented.
+import '@fontsource/dm-serif-display/400.css';
+import '@fontsource/dm-serif-display/400-italic.css';
+const treatments = [
+  { t: 'Gesichtsbehandlung Klassik', m: '75 Min.', p: '120' },
+  { t: 'Hydra Facial', m: '60 Min.', p: '160' },
+  { t: 'Wimpernlifting', m: '45 Min.', p: '85' },
+  { t: 'Brow Styling', m: '30 Min.', p: '45' },
+  { t: 'Maniküre mit Lack', m: '50 Min.', p: '60' },
+];
+---
+<div class="ss">
+  <header class="ss-nav">
+    <a href="#" class="ss-logo">Studio <i>Sanft</i></a>
+    <a href="#termin" class="ss-link">Termin vereinbaren</a>
+  </header>
+
+  <section class="ss-hero">
+    <div class="ss-arch" aria-hidden="true">
+      <div class="ss-arch__glow"></div>
+      <svg viewBox="0 0 200 260"><circle cx="100" cy="118" r="34" fill="#f6d4c8"/><path d="M30 260V120a70 70 0 01140 0v140" fill="none" stroke="#3b2a26" stroke-width="1"/><path d="M55 260V128a45 45 0 0190 0v132" fill="none" stroke="#3b2a26" stroke-width="1" opacity=".55"/><path d="M80 260V138a20 20 0 0140 0v122" fill="none" stroke="#3b2a26" stroke-width="1" opacity=".3"/></svg>
+    </div>
+    <div class="ss-hero__txt">
+      <h1>Zeit für <i>dich.</i></h1>
+      <p>Kosmetikstudio in Bern. Gesichtsbehandlungen, Wimpern und Brauen in ruhiger Atmosphäre. Mit Produkten, die wir selbst lieben.</p>
+      <a href="#termin" class="ss-btn">Termin vereinbaren</a>
+    </div>
+  </section>
+
+  <section class="ss-treat" aria-labelledby="ss-t">
+    <h2 id="ss-t">Behandlungen</h2>
+    <ul>
+      {treatments.map((x) => (
+        <li><span class="ss-t__n">{x.t}</span><span class="ss-t__m">{x.m}</span><span class="ss-t__p">CHF {x.p}</span></li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="ss-trio">
+    <div><span class="ss-arch-sm"></span><h3>Ruhig</h3><p>Ein Raum, eine Kundin, keine Hektik.</p></div>
+    <div><span class="ss-arch-sm"></span><h3>Ehrlich</h3><p>Wir empfehlen nur, was deine Haut braucht.</p></div>
+    <div><span class="ss-arch-sm"></span><h3>Gründlich</h3><p>Jede Behandlung beginnt mit einer Hautanalyse.</p></div>
+  </section>
+
+  <section class="ss-book" id="termin">
+    <h2>Wir freuen uns<br /><i>auf dich.</i></h2>
+    <p>Musterplatz 2, 3011 Bern<br />Di–Sa nach Vereinbarung</p>
+    <a href="#" class="ss-btn ss-btn--dark">Online buchen</a>
+  </section>
+  <footer class="ss-foot">Studio Sanft, fiktives Designbeispiel</footer>
+</div>
+
+<style>
+  .ss { --nude: #efe3da; --rose: #c98f86; --deep: #3b2a26; --soft: #f8f1ec; background: var(--soft); color: var(--deep); font-family: var(--font); min-height: 100vh; }
+  .ss h1, .ss h2, .ss h3, .ss-logo { font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; }
+  .ss i { font-style: italic; color: var(--rose); }
+  .ss-nav { display: flex; justify-content: space-between; align-items: center; padding: 1.5rem clamp(1.25rem, 5vw, 4rem); }
+  .ss-logo { font-size: 1.6rem; color: inherit; text-decoration: none; }
+  .ss-link { color: inherit; font-size: 0.95rem; text-underline-offset: 4px; }
+
+  .ss-hero { display: grid; gap: 3rem; padding: clamp(2rem, 6vw, 5rem) clamp(1.25rem, 5vw, 4rem) clamp(4rem, 8vw, 7rem); align-items: center; }
+  .ss-arch { position: relative; aspect-ratio: 3 / 4; max-width: 26rem; width: 100%; border-radius: 999px 999px 0 0; background: var(--nude); overflow: hidden; justify-self: center; }
+  .ss-arch__glow { position: absolute; inset: 20% 10% -10%; border-radius: 50%; background: radial-gradient(circle at 50% 40%, #f4c7bc, #e8b4a9 40%, transparent 70%); filter: blur(10px); }
+  .ss-arch svg { position: absolute; left: 10%; bottom: 0; width: 80%; height: auto; }
+  .ss-hero h1 { font-size: clamp(3.4rem, 9vw, 8rem); line-height: 0.95; }
+  .ss-hero__txt p { font-size: 1.15rem; max-width: 28rem; margin: 1.5rem 0 2.25rem; line-height: 1.6; }
+  .ss-btn { display: inline-block; padding: 1rem 1.75rem; border: 1px solid var(--deep); border-radius: 999px; color: var(--deep); text-decoration: none; font-size: 0.95rem; transition: background 250ms, color 250ms; }
+  .ss-btn:hover { background: var(--deep); color: var(--soft); }
+  .ss-btn--dark { background: var(--deep); color: var(--soft); }
+  @media (min-width: 56rem) { .ss-hero { grid-template-columns: 1fr 1.2fr; } .ss-arch { justify-self: start; } }
+
+  .ss-treat { padding: clamp(3rem, 8vw, 6rem) clamp(1.25rem, 5vw, 4rem); background: var(--nude); }
+  .ss-treat h2 { font-size: clamp(2.4rem, 5vw, 4rem); margin-bottom: 2rem; }
+  .ss-treat ul { list-style: none; padding: 0; max-width: 56rem; }
+  .ss-treat li { display: grid; grid-template-columns: 1fr auto; gap: 0.2rem 1.5rem; padding: 1.25rem 0; border-bottom: 1px solid #3b2a2630; }
+  .ss-t__n { font-family: 'DM Serif Display', serif; font-size: 1.5rem; }
+  .ss-t__m { grid-row: 2; color: #7d6660; font-size: 0.9rem; }
+  .ss-t__p { grid-row: span 2; align-self: center; font-size: 1.05rem; }
+
+  .ss-trio { display: grid; gap: 2.5rem; padding: clamp(3rem, 8vw, 6rem) clamp(1.25rem, 5vw, 4rem); }
+  @media (min-width: 48rem) { .ss-trio { grid-template-columns: repeat(3, 1fr); } }
+  .ss-arch-sm { display: block; width: 3rem; height: 4rem; border: 1px solid var(--rose); border-radius: 999px 999px 0 0; margin-bottom: 1rem; }
+  .ss-trio h3 { font-size: 1.8rem; }
+  .ss-trio p { color: #7d6660; margin-top: 0.4rem; }
+
+  .ss-book { padding: clamp(4rem, 9vw, 8rem) clamp(1.25rem, 5vw, 4rem); text-align: center; display: grid; gap: 1.5rem; justify-items: center; background: var(--nude); }
+  .ss-book h2 { font-size: clamp(2.6rem, 7vw, 5.5rem); line-height: 1; }
+  .ss-foot { padding: 1.25rem clamp(1.25rem, 5vw, 4rem); font-size: 0.8rem; color: #7d6660; }
+</style>

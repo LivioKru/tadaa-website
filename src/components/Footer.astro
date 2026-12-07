@@ -1,0 +1,78 @@
+---
+import Logo from './Logo.astro';
+import { site, nav } from '../data/site';
+const year = new Date().getFullYear();
+const isPlaceholder = (v: string) => v.startsWith('[PLATZHALTER');
+---
+<footer class="footer">
+ <div class="footer__box on-dark">
+  <div class="wrap footer__grid">
+    <div class="footer__brand">
+      <Logo webdesign dark class="footer__logo" />
+      <p class="muted">Professionelle Websites zum Fixpreis. Für Selbstständige und kleine Betriebe in der Schweiz.</p>
+    </div>
+
+    <nav class="footer__col" aria-label="Footer">
+      <h2 class="footer__h">Website</h2>
+      <ul role="list">
+        {nav.map((i) => <li><a href={i.href}>{i.label}</a></li>)}
+        <li><a href="/bestellen">Bestellen</a></li>
+      </ul>
+    </nav>
+
+    <div class="footer__col">
+      <h2 class="footer__h">Kontakt</h2>
+      <ul role="list">
+        <li>{isPlaceholder(site.email) ? <span class="ph">{site.email}</span> : <a href={`mailto:${site.email}`}>{site.email}</a>}</li>
+        <li>{isPlaceholder(site.phone) ? <span class="ph">{site.phone}</span> : <a href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phone}</a>}</li>
+        <li><span class="ph">{site.company.city}</span></li>
+      </ul>
+    </div>
+
+    <nav class="footer__col" aria-label="Rechtliches">
+      <h2 class="footer__h">Rechtliches</h2>
+      <ul role="list">
+        <li><a href="/impressum">Impressum</a></li>
+        <li><a href="/datenschutz">Datenschutz</a></li>
+        <li><a href="/agb">AGB</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <div class="wrap footer__base">
+    <p>© {year} tadaa! webdesign. Alle Designbeispiele zeigen fiktive Unternehmen.</p>
+    <a href="#inhalt" class="footer__top">Nach oben</a>
+  </div>
+ </div>
+</footer>
+
+<style>
+  .footer { font-size: var(--fs-small); }
+  .footer__box {
+    background: var(--tinte); color: var(--kreide);
+    padding-top: clamp(3rem, 7vw, 5rem);
+  }
+  .footer__grid {
+    display: grid;
+    gap: var(--s-7) var(--s-6);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding-bottom: var(--s-8);
+  }
+  .footer__brand { grid-column: 1 / -1; display: grid; gap: var(--s-5); max-width: 24rem; }
+  .footer__logo { width: 11rem; color: var(--kreide); }
+  .footer__h { font-size: var(--fs-small); font-weight: 700; margin-bottom: var(--s-4); color: var(--sonne); }
+  .footer ul { display: grid; gap: var(--s-2); }
+  .footer a { text-decoration: none; }
+  .footer a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .ph { color: var(--grau-on-dark); font-style: italic; overflow-wrap: anywhere; }
+  .footer__base {
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-4);
+    padding-block: var(--s-5) var(--s-6);
+    border-top: 1px solid #3a3a37;
+    color: var(--grau-on-dark);
+  }
+  @media (min-width: 48rem) {
+    .footer__grid { grid-template-columns: 1.6fr repeat(3, minmax(0, 1fr)); }
+    .footer__brand { grid-column: auto; }
+  }
+</style>

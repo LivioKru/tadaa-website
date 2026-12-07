@@ -1,0 +1,11 @@
+---
+/** Hand-drawn marker ring around inline content (from the reference's "500+" scribble). */
+interface Props { class?: string }
+const { class: cls = '' } = Astro.props;
+---
+<span class:list={['ring', cls]}>
+  <slot />
+  <svg viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <path pathLength="1" d="M128 9C88 2 30 8 12 32-4 54 14 84 62 92c48 8 112 2 128-26 14-26-14-52-66-58C88 4 54 10 40 16" />
+  </svg>
+</span>

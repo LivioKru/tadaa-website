@@ -1,0 +1,28 @@
+---
+import DemoLayout from '../../layouts/DemoLayout.astro';
+import { demos } from '../../data/demos';
+import KantigBarbers from '../../demos/KantigBarbers.astro';
+import AtelierLaerche from '../../demos/AtelierLaerche.astro';
+import Spiegelglanz from '../../demos/Spiegelglanz.astro';
+import SchreinereiAst from '../../demos/SchreinereiAst.astro';
+import CafeMittag from '../../demos/CafeMittag.astro';
+import StudioSanft from '../../demos/StudioSanft.astro';
+
+const components = {
+  'kantig-barbers': KantigBarbers,
+  'atelier-laerche': AtelierLaerche,
+  spiegelglanz: Spiegelglanz,
+  'schreinerei-ast': SchreinereiAst,
+  'cafe-mittag': CafeMittag,
+  'studio-sanft': StudioSanft,
+} as const;
+
+export function getStaticPaths() {
+  return demos.map((d) => ({ params: { slug: d.slug } }));
+}
+const { slug } = Astro.params as { slug: keyof typeof components };
+const Demo = components[slug];
+---
+<DemoLayout slug={slug}>
+  <Demo />
+</DemoLayout>

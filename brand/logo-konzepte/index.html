@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tadaa! webdesign – Logo-Konzepte</title>
+<style>
+  @font-face { font-family: "Funnel Display"; src: url("../../node_modules/@fontsource-variable/funnel-display/files/funnel-display-latin-wght-normal.woff2") format("woff2"); font-weight: 300 800; }
+  @font-face { font-family: "Funnel Sans"; src: url("../../node_modules/@fontsource-variable/funnel-sans/files/funnel-sans-latin-wght-normal.woff2") format("woff2"); font-weight: 300 800; }
+  :root {
+    --tinte: #1c1c1c; --kreide: #f2f2ef; --weiss: #fff; --sonne: #f5c84c;
+    --flieder: #aba3f2; --veilchen: #5b3fe4; --paprika: #eb5f62; --gletscher: #b6d8f6; --limette: #ccdd7e;
+    --linie: #dcdcd6;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { font-family: "Funnel Sans", system-ui, sans-serif; background: var(--weiss); color: var(--tinte); -webkit-font-smoothing: antialiased; }
+  .wrap { width: 1280px; margin: 0 auto; padding: 72px 0 96px; }
+
+  header { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: end; padding-bottom: 40px; border-bottom: 2px solid var(--tinte); }
+  header .kicker { font-size: 14px; letter-spacing: .08em; text-transform: uppercase; color: #6b6b66; margin-bottom: 14px; }
+  header h1 { font-family: "Funnel Display"; font-weight: 700; font-size: 64px; line-height: .95; letter-spacing: -.02em; }
+  header p { font-size: 17px; line-height: 1.5; color: #3a3a37; max-width: 56ch; }
+  .legend { display: flex; gap: 10px; margin-top: 18px; }
+  .legend span { width: 22px; height: 22px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0,0,0,.08); }
+
+  section.k { display: grid; grid-template-columns: 300px 1fr; gap: 48px; padding: 56px 0; border-bottom: 1px solid var(--linie); }
+  .meta .nr { font-family: "Funnel Display"; font-weight: 700; font-size: 15px; color: #6b6b66; letter-spacing: .04em; }
+  .meta h2 { font-family: "Funnel Display"; font-weight: 700; font-size: 38px; letter-spacing: -.015em; margin: 4px 0 16px; line-height: 1; }
+  .meta p { font-size: 15.5px; line-height: 1.55; color: #33332f; }
+  .meta dl { margin-top: 20px; font-size: 14px; line-height: 1.45; display: grid; grid-template-columns: 18px 1fr; row-gap: 6px; }
+  .meta dt { font-weight: 700; }
+  .meta dd { color: #4a4a46; }
+  .meta .files { margin-top: 18px; font-size: 12px; color: #6b6b66; font-family: ui-monospace, Menlo, monospace; word-break: break-all; }
+
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .panel { border-radius: 14px; display: flex; align-items: center; justify-content: center; position: relative; }
+  .panel.hell { background: var(--kreide); }
+  .panel.dunkel { background: var(--tinte); }
+  .panel.gross { height: 230px; }
+  .panel.gross img { max-width: 78%; max-height: 112px; }
+  .panel.mittel { height: 150px; }
+  .panel.mittel img { max-width: 80%; max-height: 82px; }
+  .panel .tag { position: absolute; left: 14px; top: 12px; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: #6b6b66; }
+  .panel.dunkel .tag { color: #a3a39b; }
+
+  .row3 { display: grid; grid-template-columns: 250px 1fr; gap: 16px; margin-top: 16px; }
+  .fav { background: var(--weiss); border: 1px solid var(--linie); border-radius: 14px; padding: 16px; gap: 14px; display: flex; flex-direction: column; justify-content: space-between; }
+  .fav .sizes { display: flex; align-items: flex-end; gap: 18px; }
+  .fav figure { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 11px; color: #6b6b66; }
+  .fav .on-dark { display: flex; align-items: flex-end; gap: 18px; background: var(--tinte); border-radius: 8px; padding: 10px 12px; margin-top: 10px; }
+  .fav .lbl { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: #6b6b66; }
+
+  /* Browser-Tab-Leiste */
+  .browser { border-radius: 14px; overflow: hidden; border: 1px solid var(--linie); background: #f7f7f5; display: flex; flex-direction: column; }
+  .tabs { background: #dfe1e5; height: 44px; display: flex; align-items: flex-end; padding: 0 10px; gap: 2px; }
+  .tab { height: 34px; display: flex; align-items: center; gap: 8px; padding: 0 14px; font-size: 12.5px; color: #3c4043; width: 200px; white-space: nowrap; overflow: hidden; }
+  .tab.aktiv { background: #fff; border-radius: 9px 9px 0 0; }
+  .tab.aus { color: #5f6368; }
+  .tab img { width: 16px; height: 16px; flex: none; }
+  .tab .ph { width: 16px; height: 16px; border-radius: 4px; background: #9aa0a6; flex: none; }
+  .tab span { overflow: hidden; text-overflow: ellipsis; }
+  .addr { background: #fff; height: 38px; display: flex; align-items: center; padding: 0 12px; border-bottom: 1px solid #e8e8e4; }
+  .addr div { background: #f1f3f4; border-radius: 16px; height: 26px; flex: 1; display: flex; align-items: center; padding: 0 12px; font-size: 12px; color: #5f6368; }
+  .page { flex: 1; background: #fff; display: flex; align-items: center; padding: 0 22px; gap: 18px; min-height: 92px; }
+  .page img { height: 34px; }
+  .page .nav { margin-left: auto; display: flex; gap: 16px; font-size: 12.5px; color: #55554f; }
+  .page .cta { background: var(--tinte); color: var(--kreide); border-radius: 999px; padding: 7px 14px; font-weight: 600; }
+
+  /* Visitenkarte + Schaufenster */
+  .mocks { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+  .card-scene { border-radius: 14px; background: #d9d6cf; height: 100%; min-height: 200px; display: flex; align-items: center; justify-content: center; gap: 14px; padding: 18px; }
+  .vk { width: 170px; height: 104px; border-radius: 6px; box-shadow: 0 10px 22px -8px rgba(0,0,0,.35), 0 2px 4px rgba(0,0,0,.12); padding: 13px 14px; display: flex; flex-direction: column; justify-content: space-between; }
+  .vk.v { background: var(--weiss); }
+  .vk.r { background: var(--tinte); color: var(--kreide); align-items: center; justify-content: center; transform: rotate(-6deg) translateY(6px); }
+  .vk img.l { max-height: 30px; max-width: 128px; align-self: flex-start; }
+  .vk.r img { max-height: 46px; max-width: 120px; }
+  .vk .t { font-size: 8px; line-height: 1.4; color: #55554f; }
+  .vk .t b { color: var(--tinte); font-weight: 700; }
+  .glas { border-radius: 14px; min-height: 200px; position: relative; overflow: hidden;
+    background: linear-gradient(115deg, #3a4a55 0%, #26323a 45%, #3d4c57 46%, #2b3740 60%, #1d262c 100%); display: flex; align-items: center; justify-content: center; }
+  .glas::before { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,.10) 31%, rgba(255,255,255,.02) 42%, transparent 43%); }
+  .glas::after { content: "Schaufenster"; position: absolute; left: 14px; top: 12px; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: rgba(255,255,255,.7); }
+  .kleber { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; }
+  .kleber.rund { width: 140px; height: 140px; border-radius: 50%; background: var(--kreide); box-shadow: 0 2px 0 rgba(0,0,0,.15); flex-direction: column; gap: 6px; }
+  .kleber.rund img { width: 104px; }
+  .kleber.rund small { font-size: 9.5px; letter-spacing: .14em; text-transform: uppercase; color: #55554f; }
+  .kleber.frei img { height: 92px; filter: drop-shadow(0 2px 0 rgba(0,0,0,.2)); }
+  .kleber.icon img { width: 112px; border-radius: 22px; }
+
+  .foot { padding-top: 40px; font-size: 13px; color: #6b6b66; line-height: 1.6; }
+  .foot a { color: inherit; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <div class="kicker">tadaa! webdesign · Markenentwicklung · Dezember 2026</div>
+      <h1>Sechs neue Wege<br>zum «tadaa!»</h1>
+    </div>
+    <div>
+      <p>Das heutige Logo wirkt austauschbar. Hier sind sechs klar verschiedene Richtungen. Alle setzen auf denselben Gedanken: Das Ausrufezeichen ist der Moment, in dem die Website erscheint. Jede Richtung zeigt Wortmarke hell und dunkel, die Variante mit «webdesign», das Favicon in Originalgrösse und eine kleine Anwendung. Die Markenfarben bleiben unverändert.</p>
+      <div class="legend" title="Markenfarben">
+        <span style="background:#1c1c1c"></span><span style="background:#f2f2ef"></span><span style="background:#fff"></span><span style="background:#f5c84c"></span><span style="background:#aba3f2"></span><span style="background:#5b3fe4"></span><span style="background:#eb5f62"></span><span style="background:#b6d8f6"></span><span style="background:#ccdd7e"></span>
+      </div>
+    </div>
+  </header>
+
+  <main id="konzepte"></main>
+
+  <div class="foot">Alle Logos sind als reine Vektorpfade gezeichnet (SVG, ohne Schriftabhängigkeit). Verwendete Schriften: Funnel Display und Funnel Sans (SIL Open Font License). Konzept 06 ist komplett eigenes Lettering. Quellen und Prinzipien: INSPIRATION.md. Generator: _quelle/build.mjs.</div>
+</div>
+
+<script>
+const K = [
+  { nr: '01', slug: 'pop', name: 'Pop',
+    idee: 'Das Ausrufezeichen ist der Moment, in dem die Website erscheint: Der Punkt geht auf wie ein Licht. Die Wortmarke in Funnel Display bleibt ruhig und fett, so wirkt der «Pop» umso stärker. Das Motiv lässt sich direkt animieren: Erst kommt der Stamm, dann leuchtet der Punkt und die Striche springen auf.',
+    plus: 'Am nächsten an der Markenidee, eigenständiges «!», gut animierbar.',
+    minus: 'Die Pop-Striche verschwinden unter 24 px. Das Favicon lebt dann nur vom gelben Punkt.',
+    vk: 'frei', glas: 'icon' },
+  { nr: '02', slug: 'signet', name: 'Signet t!',
+    idee: 'Ein kompaktes Monogramm aus «t» und «!» im Sonnen-Quadrat, gebaut auf einem 100er-Raster. Der Fuss des «t» und der Punkt des «!» stehen auf derselben Linie. Das Signet trägt die Marke dort, wo kein Platz ist: als Favicon, Instagram-Avatar oder Stempel. Die Wortmarke daneben bleibt bewusst neutral.',
+    plus: 'Bestes Favicon im Set, sofort wiedererkennbar, sehr systemtauglich.',
+    minus: 'Die Wortmarke allein (Funnel Sans) ist wenig eigen. Die Marke lebt vom Signet.',
+    vk: 'frei', glas: 'icon' },
+  { nr: '03', slug: 'vorhang', name: 'Vorhang',
+    idee: 'Vorhang auf: Die Kundin muss nichts tun ausser zuschauen. Das Icon zeigt eine kleine Bühne mit Volant und gerafftem Vorhang, in der Mitte tritt das «!» auf. Erzählerisch die stärkste Idee und ideal für einen animierten Reveal beim Seitenstart.',
+    plus: 'Erzählt den Reveal wörtlich, bleibt im Kopf und ist ideal für Animation und Social Media.',
+    minus: 'Die illustrativste Lösung. Bei 16 px wird sie zur roten Fläche mit gelbem Strich, und die Wirkung grenzt an Theater-Klischee.',
+    vk: 'frei', glas: 'icon' },
+  { nr: '04', slug: 'sticker', name: 'Sticker',
+    idee: 'tadaa! als gestanzter Kleber: fette, weich gerundete Buchstaben auf einer Sonnen-Kontur, leicht schräg aufgeklebt. Das wirkt wie ein Sticker am Schaufenster oder auf dem Laptop, also nahbar, frech und sofort merchtauglich. Das Logo ist zugleich die Anwendung.',
+    plus: 'Sehr sympathisch und auffällig, perfekt für Kleber, Merch und Social Media.',
+    minus: 'Der Schrägstand und die Kontur brauchen Platz. In seriösen Kontexten (Offerte, Rechnung) wirkt das Logo laut.',
+    vk: 'frei', glas: 'frei' },
+  { nr: '05', slug: 'raster', name: 'Raster',
+    idee: 'Die Schweizer Variante: Funnel Sans, eng gesetzt, das «!» aus reinem Balken und Quadrat. Das Paprika-Quadrat zitiert das Schweizer Kreuz, ohne es zu zeigen. Präzise, ruhig und glaubwürdig, damit der Festpreis seriös wirkt.',
+    plus: 'Zeitlos, sehr sauber, funktioniert in jeder Grösse und jedem Medium.',
+    minus: 'Am wenigsten frech. Ohne das rote Quadrat wäre es fast generisch, und Sonne als Hauptakzent tritt in den Hintergrund.',
+    vk: 'frei', glas: 'icon' },
+  { nr: '06', slug: 'schnitt', name: 'Schnitt',
+    idee: 'Eigenes Stencil-Lettering aus Kreis und Balken: Jede Rundung ist vom Stamm abgeschnitten, als wäre der Schriftzug aus Karton geschnitten. Das erzählt vom Handwerk und vom Machen, passend für Coiffeure, Schreinereien und Cafés. Die experimentellste Richtung.',
+    plus: 'Am eigenständigsten, keine Schrift von der Stange, starke Plakatwirkung.',
+    minus: 'Die Lesbarkeit leidet. «tadaa» liest sich beim ersten Blick leicht als «tadcia», und die Form wirkt eher kühl als warm.',
+    vk: 'frei', glas: 'icon' },
+];
+
+const html = K.map(k => {
+  const d = `${k.nr}-${k.slug}/tadaa-${k.slug}`;
+  const ic = `${d}-icon.svg`;
+  const glas = k.glas === 'icon'
+    ? `<div class="kleber icon"><img src="${ic}" alt=""></div>`
+    : `<div class="kleber frei"><img src="${d}-webdesign.svg" alt="" style="height:130px"></div>`;
+  return `
+  <section class="k" id="k${k.nr}">
+    <div class="meta">
+      <div class="nr">Konzept ${k.nr}</div>
+      <h2>${k.name}</h2>
+      <p>${k.idee}</p>
+      <dl><dt>+</dt><dd>${k.plus}</dd><dt>–</dt><dd>${k.minus}</dd></dl>
+      <div class="files">${k.nr}-${k.slug}/</div>
+    </div>
+    <div>
+      <div class="grid">
+        <div class="panel hell gross"><span class="tag">Hauptlogo hell</span><img src="${d}.svg" alt="tadaa!"></div>
+        <div class="panel dunkel gross"><span class="tag">Hauptlogo dunkel</span><img src="${d}-dunkel.svg" alt="tadaa!"></div>
+        <div class="panel hell mittel"><span class="tag">tadaa! webdesign</span><img src="${d}-webdesign.svg" alt="tadaa! webdesign"></div>
+        <div class="panel dunkel mittel"><span class="tag">tadaa! webdesign</span><img src="${d}-webdesign-dunkel.svg" alt="tadaa! webdesign"></div>
+      </div>
+      <div class="row3">
+        <div class="fav">
+          <div class="lbl">Favicon 16 · 32 · 64 px</div>
+          <div class="sizes">
+            <figure><img src="${ic}" width="16" height="16" alt=""><figcaption>16</figcaption></figure>
+            <figure><img src="${ic}" width="32" height="32" alt=""><figcaption>32</figcaption></figure>
+            <figure><img src="${ic}" width="64" height="64" alt=""><figcaption>64</figcaption></figure>
+          </div>
+          <div class="on-dark"><img src="${ic}" width="16" height="16" alt=""><img src="${ic}" width="32" height="32" alt=""><img src="${ic}" width="64" height="64" alt=""></div>
+        </div>
+        <div class="browser">
+          <div class="tabs">
+            <div class="tab aktiv"><img src="${ic}" alt=""><span>tadaa! webdesign · Websites zum Festpreis</span></div>
+            <div class="tab aus"><span class="ph"></span><span>Coiffure Bella – Termine</span></div>
+          </div>
+          <div class="addr"><div>tadaa-webdesign.ch</div></div>
+          <div class="page"><img src="${d}.svg" alt=""><div class="nav"><span>Pakete</span><span>Beispiele</span><span>Ablauf</span><span class="cta">Website bestellen</span></div></div>
+        </div>
+      </div>
+      <div class="mocks">
+          <div class="card-scene">
+            <div class="vk v"><img class="l" src="${d}-webdesign.svg" alt=""><div class="t"><b>Websites zum Festpreis</b><br>tadaa! one CHF 499<br>tadaa! plus CHF 899</div></div>
+            <div class="vk r"><img src="${k.slug === 'sticker' ? d + '-dunkel.svg' : ic}" alt=""></div>
+          </div>
+          <div class="glas">${glas}</div>
+      </div>
+    </div>
+  </section>`;
+}).join('');
+document.getElementById('konzepte').innerHTML = html;
+</script>
+</body>
+</html>

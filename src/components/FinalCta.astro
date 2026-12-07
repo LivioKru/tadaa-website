@@ -1,0 +1,48 @@
+---
+import Bang from './Bang.astro';
+import Button from './Button.astro';
+interface Props { tone?: 'sonne' }
+const { tone } = Astro.props;
+---
+<section class:list={['final', tone && `band band--${tone}`]} aria-labelledby="final-title">
+  <div class="wrap">
+  <div class:list={['final__inner', tone ? 'final__inner--plain' : 'panel on-dark']}>
+    <h2 class="final__title display" id="final-title">Dein Business verdient mehr als eine Instagram-Bio<Bang class="final__bang" stem={tone ? 'var(--tinte)' : 'var(--kreide)'} dot={tone ? 'var(--weiss)' : undefined} /></h2>
+    <div class="final__row">
+      <p class="lead">Wähl dein Paket, erzähl uns von dir, und wir kümmern uns um den Rest. Onepager ab CHF 499, Fixpreis.</p>
+      <div class="final__actions">
+        <Button href="/bestellen" variant={tone ? "tinte" : "sonne"} size="lg" arrow>Website bestellen</Button>
+        {Astro.url.pathname !== '/preise' && <a class="final__link" href="/preise">Erst nochmals die Preise ansehen</a>}
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<style>
+  .final__inner {
+    position: relative; display: grid; gap: clamp(2.5rem, 5vw, 4rem);
+    background: var(--tinte); color: var(--kreide);
+    padding-block: clamp(3rem, 8vw, 6.5rem) var(--pad-box);
+  }
+  .final__inner--plain { background: none; color: var(--tinte); padding: 0; }
+  .final__title { max-width: 14ch; font-size: clamp(2.8rem, 7vw, 7rem); position: relative; z-index: 1; }
+  .final__bang { display: inline-block; width: 0.33em; height: 0.72em; margin-left: 0.04em; vertical-align: -0.03em; overflow: visible; }
+  .final__row { display: grid; gap: var(--s-6); position: relative; z-index: 1; }
+  .final__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-4) var(--s-6); }
+  .final__link { font-weight: 700; text-underline-offset: 4px; text-decoration-thickness: 2px; }
+  @media (min-width: 64rem) {
+    .final__row { grid-template-columns: 1fr auto; align-items: end; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .final.is-in .final__bang :global(.bang__dot) { animation: bounce 1.2s var(--ease-pop) 200ms both; }
+  }
+  @keyframes bounce {
+    0% { transform: translateY(-260%); }
+    45% { transform: translateY(0); }
+    62% { transform: translateY(-40%); }
+    80% { transform: translateY(0); }
+    90% { transform: translateY(-10%); }
+    100% { transform: translateY(0); }
+  }
+</style>

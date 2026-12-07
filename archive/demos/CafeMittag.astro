@@ -1,0 +1,110 @@
+---
+// FICTIONAL design example – café. All names, prices and data are invented.
+import '@fontsource-variable/fraunces/full.css';
+import '@fontsource-variable/fraunces/full-italic.css';
+const menu = [
+  { g: 'Kaffee', items: [['Espresso', '4.20'], ['Cappuccino', '5.20'], ['Flat White mit Hafer', '5.80'], ['Chai Latte', '5.50']] },
+  { g: 'Süss', items: [['Tageskuchen', '6.50'], ['Zimtschnecke', '4.80'], ['Rüeblitorte', '6.80']] },
+  { g: 'Mittag', items: [['Suppe des Tages mit Brot', '12.50'], ['Mittagsmenü, wechselnd', '19.50'], ['Grosser Salat', '17.00']] },
+];
+---
+<div class="cm">
+  <p class="cm-open"><span class="cm-dot"></span>Heute offen von 7 bis 17 Uhr</p>
+  <header class="cm-nav">
+    <a href="#" class="cm-logo">Café Mittag</a>
+    <nav aria-label="Demo-Navigation"><a href="#karte">Karte</a><a href="#besuch">Besuch</a></nav>
+  </header>
+
+  <section class="cm-hero">
+    <h1>Kaffee,<br /><i>Kuchen,</i><br />Mittag.</h1>
+    <div class="cm-art" aria-hidden="true">
+      <svg viewBox="0 0 420 420">
+        <circle cx="210" cy="210" r="200" fill="#ffd9d6"/>
+        <ellipse cx="210" cy="320" rx="150" ry="26" fill="#d7263d" opacity=".9"/>
+        <path d="M110 170h190l-18 140c-3 18-18 30-36 30h-82c-18 0-33-12-36-30z" fill="#fff6ee" stroke="#3a1d1f" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M300 195c40-6 56 22 44 46-10 22-34 26-52 22" fill="none" stroke="#3a1d1f" stroke-width="5" stroke-linecap="round"/>
+        <ellipse cx="205" cy="170" rx="95" ry="16" fill="#8b4a2b" stroke="#3a1d1f" stroke-width="5"/>
+        <path d="M190 166c10-8 24-8 30 0-8 6-20 6-30 0z" fill="#f2d3b3"/>
+        <g class="cm-steam" fill="none" stroke="#3a1d1f" stroke-width="5" stroke-linecap="round"><path d="M170 130c-14-20 14-30 0-52"/><path d="M210 124c-14-20 14-30 0-52"/><path d="M250 130c-14-20 14-30 0-52"/></g>
+      </svg>
+    </div>
+    <p class="cm-lead">Unser Quartiercafé in Luzern. Frisch gerösteter Kaffee, Kuchen von nebenan und jeden Mittag ein Menü, das nach Zuhause schmeckt.</p>
+  </section>
+
+  <svg class="cm-wave" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20 Q 50 0 100 20 T 200 20 T 300 20 T 400 20 T 500 20 T 600 20 T 700 20 T 800 20 T 900 20 T 1000 20 T 1100 20 T 1200 20 V40 H0Z" fill="#d7263d"/></svg>
+
+  <section class="cm-menu" id="karte">
+    <h2>Die Karte</h2>
+    <div class="cm-cols">
+      {menu.map((m) => (
+        <div>
+          <h3>{m.g}</h3>
+          <ul>{m.items.map(([n, p]) => <li><span>{n}</span><span>{p}</span></li>)}</ul>
+        </div>
+      ))}
+    </div>
+    <p class="cm-note">Alle Preise in CHF. Hafermilch ohne Aufpreis.</p>
+  </section>
+
+  <section class="cm-visit" id="besuch">
+    <div>
+      <h2>Komm vorbei.</h2>
+      <p>Mustergasse 9<br />6003 Luzern</p>
+    </div>
+    <dl>
+      <div><dt>Mo–Fr</dt><dd>7–17 Uhr</dd></div>
+      <div><dt>Sa</dt><dd>8–16 Uhr</dd></div>
+      <div><dt>So</dt><dd>Ruhetag</dd></div>
+    </dl>
+  </section>
+  <footer class="cm-foot">Café Mittag, fiktives Designbeispiel</footer>
+</div>
+
+<style>
+  .cm { --pink: #f7c6c7; --red: #d7263d; --cream: #fff6ee; --ink: #3a1d1f; background: var(--pink); color: var(--ink); font-family: var(--font); min-height: 100vh; }
+  .cm h1, .cm h2, .cm h3, .cm-logo { font-family: 'Fraunces Variable', Georgia, serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; font-weight: 700; letter-spacing: -0.02em; }
+  .cm-open { display: flex; align-items: center; justify-content: center; gap: 0.6rem; background: var(--ink); color: var(--cream); padding: 0.55rem; font-weight: 600; font-size: 0.9rem; }
+  .cm-dot { width: 0.6rem; height: 0.6rem; border-radius: 50%; background: #6ee07a; box-shadow: 0 0 0 4px #6ee07a33; }
+  .cm-nav { display: flex; justify-content: space-between; align-items: center; padding: 1.25rem clamp(1.25rem, 4vw, 3rem); }
+  .cm-logo { font-size: 1.6rem; color: var(--red); text-decoration: none; font-style: italic; }
+  .cm-nav nav { display: flex; gap: 1.5rem; }
+  .cm-nav nav a { color: inherit; font-weight: 600; text-decoration: none; border-bottom: 2px solid var(--red); }
+
+  .cm-hero { display: grid; gap: 1.5rem; padding: clamp(1rem, 4vw, 3rem) clamp(1.25rem, 4vw, 3rem) clamp(3rem, 6vw, 5rem); align-items: center; }
+  .cm-hero h1 { font-size: clamp(3.6rem, 11vw, 9.5rem); line-height: 0.88; color: var(--red); }
+  .cm-hero h1 i { color: var(--ink); font-weight: 400; }
+  .cm-art { max-width: 26rem; width: 100%; justify-self: center; }
+  .cm-art svg { width: 100%; height: auto; }
+  .cm-lead { font-size: 1.15rem; max-width: 28rem; }
+  @media (min-width: 56rem) {
+    .cm-hero { grid-template-columns: 1.1fr 1fr; }
+    .cm-lead { grid-column: 1; }
+    .cm-art { grid-row: span 2; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .cm-steam path { animation: cm-steam 3s ease-in-out infinite; }
+    .cm-steam path:nth-child(2) { animation-delay: 0.4s; }
+    .cm-steam path:nth-child(3) { animation-delay: 0.8s; }
+  }
+  @keyframes cm-steam { 0%, 100% { transform: translateY(0); opacity: 1; } 50% { transform: translateY(-8px); opacity: 0.4; } }
+
+  .cm-wave { display: block; width: 100%; height: 28px; margin-bottom: -1px; }
+  .cm-menu { background: var(--red); color: var(--cream); padding: clamp(3rem, 7vw, 5rem) clamp(1.25rem, 4vw, 3rem); }
+  .cm-menu h2 { font-size: clamp(2.6rem, 6vw, 5rem); font-style: italic; margin-bottom: 2rem; }
+  .cm-cols { display: grid; gap: 2.5rem; }
+  @media (min-width: 56rem) { .cm-cols { grid-template-columns: repeat(3, 1fr); } }
+  .cm-menu h3 { font-size: 1.6rem; margin-bottom: 1rem; border-bottom: 2px solid var(--cream); padding-bottom: 0.5rem; }
+  .cm-menu ul { list-style: none; padding: 0; display: grid; gap: 0.7rem; }
+  .cm-menu li { display: flex; justify-content: space-between; gap: 1rem; font-size: 1.05rem; }
+  .cm-menu li span:last-child { font-weight: 700; font-variant-numeric: tabular-nums; }
+  .cm-note { margin-top: 2rem; opacity: 0.85; font-size: 0.9rem; }
+
+  .cm-visit { display: grid; gap: 2rem; padding: clamp(3rem, 7vw, 6rem) clamp(1.25rem, 4vw, 3rem); background: var(--cream); }
+  .cm-visit h2 { font-size: clamp(2.6rem, 6vw, 5rem); color: var(--red); }
+  .cm-visit p { font-size: 1.2rem; margin-top: 1rem; }
+  .cm-visit dl { display: grid; gap: 0.75rem; font-size: 1.2rem; align-content: end; }
+  .cm-visit dl div { display: flex; justify-content: space-between; border-bottom: 2px dotted var(--red); padding-bottom: 0.6rem; }
+  .cm-visit dt { font-weight: 700; }
+  @media (min-width: 48rem) { .cm-visit { grid-template-columns: 1fr 1fr; } }
+  .cm-foot { background: var(--cream); padding: 1.25rem clamp(1.25rem, 4vw, 3rem); font-size: 0.8rem; opacity: 0.7; }
+</style>

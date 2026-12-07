@@ -1,0 +1,29 @@
+---
+/**
+ * tadaa! sticker logo (concept 04, chosen 2026-12-06).
+ * Source SVGs live in brand/logo/ and are inlined at build time.
+ */
+import light from '../../brand/logo/tadaa-sticker.svg?raw';
+import dark from '../../brand/logo/tadaa-sticker-dunkel.svg?raw';
+import lightWd from '../../brand/logo/tadaa-sticker-webdesign.svg?raw';
+import darkWd from '../../brand/logo/tadaa-sticker-webdesign-dunkel.svg?raw';
+
+interface Props { webdesign?: boolean; dark?: boolean; class?: string; title?: string; animate?: boolean }
+const { webdesign = false, dark: onDark = false, class: cls = '', title = 'tadaa! webdesign', animate = false } = Astro.props;
+const src = webdesign ? (onDark ? darkWd : lightWd) : (onDark ? dark : light);
+const viewBox = src.match(/viewBox="([^"]+)"/)![1];
+// keep only the drawing: drop the wrapper, title and the preview background of the dark files
+const inner = src
+  .replace(/^[\s\S]*?<svg[^>]*>/, '')
+  .replace(/<\/svg>\s*$/, '')
+  .replace(/<title>[\s\S]*?<\/title>/, '')
+  .replace(/<rect[^>]*fill="#1c1c1c"[^>]*\/>/, '');
+---
+<svg class:list={['logo', cls, { 'logo--animate': animate }]} viewBox={viewBox} role="img" aria-label={title} focusable="false" set:html={inner} />
+<style>
+  .logo { height: auto; overflow: visible; display: block; }
+  @media (prefers-reduced-motion: no-preference) {
+    .logo--animate { transition: transform 360ms var(--ease-pop); transform-origin: 50% 60%; }
+    a:hover > .logo--animate, a:focus-visible > .logo--animate { transform: rotate(-3deg) scale(1.04); }
+  }
+</style>

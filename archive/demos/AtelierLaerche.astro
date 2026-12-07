@@ -1,0 +1,114 @@
+---
+// FICTIONAL design example – architecture office. All names, projects and data are invented.
+const projects = [
+  { n: '01', t: 'Haus am Hang', p: 'Wohnhaus, Neubau', y: '2025', art: 'gable' },
+  { n: '02', t: 'Werkhof Süd', p: 'Gewerbe, Umbau', y: '2024', art: 'block' },
+  { n: '03', t: 'Hütte Oberalp', p: 'Ferienhaus, Holzbau', y: '2023', art: 'cabin' },
+];
+---
+<div class="al">
+  <header class="al-nav">
+    <a href="#" class="al-logo">Atelier Lärche</a>
+    <span class="al-sub">Architektur</span>
+    <nav aria-label="Demo-Navigation"><a href="#projekte">Projekte</a><a href="#buero">Büro</a><a href="#kontakt">Kontakt</a></nav>
+  </header>
+
+  <section class="al-hero">
+    <h1>Räume,<br />die bleiben.</h1>
+    <div class="al-hero__meta">
+      <p>Wir planen Wohnhäuser, Umbauten und Holzbauten in der Ostschweiz. Ruhig, präzise und mit Respekt vor dem, was schon da ist.</p>
+      <a href="#projekte" class="al-link">Projekte ansehen</a>
+    </div>
+  </section>
+
+  <section class="al-projects" id="projekte" aria-label="Projekte">
+    {projects.map((p) => (
+      <article class={`al-proj al-proj--${p.art}`}>
+        <div class="al-proj__img">
+          {p.art === 'gable' && (
+            <svg viewBox="0 0 400 300" aria-hidden="true"><rect width="400" height="300" fill="#e7e4dc"/><path d="M0 240 Q200 200 400 230 V300 H0Z" fill="#d6d1c4"/><path d="M110 236V140l90-70 90 70v96Z" fill="#fafaf7" stroke="#111" stroke-width="2"/><path d="M110 140l90-70 90 70" fill="none" stroke="#111" stroke-width="2"/><rect x="140" y="160" width="34" height="76" fill="#5e6b3a"/><rect x="196" y="160" width="70" height="40" fill="none" stroke="#111" stroke-width="2"/><path d="M200 70v-30" stroke="#111" stroke-width="2"/></svg>
+          )}
+          {p.art === 'block' && (
+            <svg viewBox="0 0 400 300" aria-hidden="true"><rect width="400" height="300" fill="#dfe2dc"/><rect x="60" y="80" width="280" height="160" fill="#fafaf7" stroke="#111" stroke-width="2"/>{[0,1,2,3,4,5,6].map((i) => <rect x={76 + i * 38} y="100" width="22" height="120" fill={i === 3 ? '#5e6b3a' : 'none'} stroke="#111" stroke-width="1.5"/>)}<path d="M40 240h320" stroke="#111" stroke-width="2"/></svg>
+          )}
+          {p.art === 'cabin' && (
+            <svg viewBox="0 0 400 300" aria-hidden="true"><rect width="400" height="300" fill="#e3e6ea"/><path d="M0 250 L120 120 L200 190 L290 90 L400 210 V300 H0Z" fill="#c9cdd3"/><path d="M150 250V170l50-60 50 60v80Z" fill="#7a5a3a" stroke="#111" stroke-width="2"/>{[0,1,2,3,4,5,6,7].map((i) => <path d={`M${158 + i * 12} 250V175`} stroke="#5b4129" stroke-width="2"/>)}<rect x="185" y="200" width="30" height="50" fill="#fafaf7" stroke="#111" stroke-width="2"/></svg>
+          )}
+        </div>
+        <div class="al-proj__cap">
+          <span class="al-n">{p.n}</span>
+          <h2>{p.t}</h2>
+          <p>{p.p}</p>
+          <p>{p.y}</p>
+        </div>
+      </article>
+    ))}
+  </section>
+
+  <section class="al-office" id="buero">
+    <h2>Büro</h2>
+    <div class="al-cols">
+      <p>Atelier Lärche ist ein kleines Büro mit drei Personen. Wir begleiten Projekte von der ersten Skizze bis zur Übergabe, persönlich und ohne Umwege.</p>
+      <p>Unser Material der Wahl ist Holz. Unser Werkzeug ist das Gespräch. Bevor wir zeichnen, hören wir zu: Wie lebst du, wie arbeitest du, was soll bleiben?</p>
+    </div>
+    <dl class="al-facts">
+      <div><dt>Leistungen</dt><dd>Neubau, Umbau, Holzbau, Bauberatung</dd></div>
+      <div><dt>Region</dt><dd>Ostschweiz und Graubünden</dd></div>
+      <div><dt>Team</dt><dd>3 Personen</dd></div>
+    </dl>
+  </section>
+
+  <section class="al-contact" id="kontakt">
+    <p class="al-big">Ein Projekt im Kopf?</p>
+    <a href="#" class="al-mail">hallo@atelier-laerche.example</a>
+    <p class="al-addr">Musterweg 4, 9000 St. Gallen</p>
+  </section>
+
+  <footer class="al-foot"><span>© Atelier Lärche</span><span>Fiktives Designbeispiel</span></footer>
+</div>
+
+<style>
+  .al { --ink: #111; --paper: #fafaf7; --green: #5e6b3a; --line: #11111125; background: var(--paper); color: var(--ink); font-family: var(--font); min-height: 100vh; }
+  .al-nav { display: grid; grid-template-columns: 1fr auto; gap: 0.25rem 2rem; padding: 1.5rem clamp(1.25rem, 4vw, 3rem); border-bottom: 1px solid var(--ink); font-size: 0.95rem; }
+  .al-logo { font-weight: 700; text-decoration: none; color: inherit; }
+  .al-sub { color: #6b6b66; grid-row: 2; }
+  .al-nav nav { grid-row: span 2; display: flex; gap: 1.5rem; align-items: start; }
+  .al-nav nav a { color: inherit; text-decoration: none; }
+  .al-nav nav a:hover { text-decoration: underline; }
+  @media (max-width: 36rem) { .al-nav nav { display: none; } }
+
+  .al-hero { display: grid; gap: 2rem; padding: clamp(3rem, 10vw, 9rem) clamp(1.25rem, 4vw, 3rem) clamp(3rem, 6vw, 5rem); border-bottom: 1px solid var(--ink); }
+  .al-hero h1 { font-weight: 250; font-stretch: 112%; font-size: clamp(3.4rem, 10.5vw, 10rem); line-height: 0.95; letter-spacing: -0.04em; }
+  .al-hero__meta { display: grid; gap: 1.5rem; max-width: 26rem; align-content: end; }
+  .al-hero__meta p { font-size: 1.1rem; line-height: 1.5; }
+  .al-link { color: var(--green); font-weight: 600; }
+  @media (min-width: 60rem) { .al-hero { grid-template-columns: 2fr 1fr; } }
+
+  .al-projects { display: grid; }
+  .al-proj { display: grid; border-bottom: 1px solid var(--ink); }
+  .al-proj__img svg { width: 100%; height: auto; display: block; }
+  .al-proj__cap { display: grid; grid-template-columns: 3rem 1fr; gap: 0.2rem 1rem; padding: 1.25rem clamp(1.25rem, 4vw, 3rem); align-content: start; }
+  .al-proj__cap p { grid-column: 2; color: #6b6b66; }
+  .al-n { font-size: 0.85rem; color: var(--green); font-weight: 600; padding-top: 0.4rem; }
+  .al-proj h2 { font-weight: 400; font-stretch: 112%; font-size: 1.8rem; letter-spacing: -0.02em; }
+  @media (min-width: 60rem) {
+    .al-projects { grid-template-columns: 1fr 1fr; }
+    .al-proj:first-child { grid-column: 1 / -1; grid-template-columns: 2fr 1fr; }
+    .al-proj:nth-child(2) { border-right: 1px solid var(--ink); }
+    .al-proj:first-child .al-proj__cap { border-left: 1px solid var(--ink); padding-top: 2rem; }
+  }
+
+  .al-office { display: grid; gap: 2rem; padding: clamp(3rem, 8vw, 7rem) clamp(1.25rem, 4vw, 3rem); border-bottom: 1px solid var(--ink); }
+  .al-office h2 { font-weight: 250; font-stretch: 112%; font-size: clamp(2.4rem, 5vw, 4rem); letter-spacing: -0.03em; }
+  .al-cols { display: grid; gap: 1.5rem; font-size: 1.1rem; line-height: 1.6; max-width: 60rem; }
+  @media (min-width: 48rem) { .al-cols { grid-template-columns: 1fr 1fr; gap: 3rem; } }
+  .al-facts { display: grid; border-top: 1px solid var(--ink); max-width: 60rem; }
+  .al-facts div { display: grid; grid-template-columns: 9rem 1fr; padding: 0.9rem 0; border-bottom: 1px solid var(--line); }
+  .al-facts dt { color: #6b6b66; }
+
+  .al-contact { padding: clamp(4rem, 10vw, 9rem) clamp(1.25rem, 4vw, 3rem); display: grid; gap: 1rem; background: var(--green); color: var(--paper); }
+  .al-big { font-weight: 250; font-stretch: 112%; font-size: clamp(2.6rem, 7vw, 6rem); letter-spacing: -0.04em; line-height: 1; }
+  .al-mail { color: inherit; font-size: clamp(1.2rem, 2.5vw, 2rem); overflow-wrap: anywhere; }
+  .al-addr { opacity: 0.8; }
+  .al-foot { display: flex; justify-content: space-between; padding: 1.25rem clamp(1.25rem, 4vw, 3rem); font-size: 0.8rem; color: #6b6b66; }
+</style>

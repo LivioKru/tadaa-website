@@ -1,0 +1,28 @@
+# dependencies & builds
+node_modules/
+dist/
+.astro/
+.wrangler/
+
+# local data – inquiries, customer data, never public
+.data/
+
+# secrets
+.env
+.env.*
+!.env.example
+.dev.vars
+
+# internal working files
+.scratch/
+.impeccable/
+# third-party inspiration, not ours to publish
+references/
+scripts/fonts/*.ttf
+brand/logo-konzepte/_quelle/fonts/
+
+# OS / editor
+.DS_Store
+*.log
+.vscode/
+.idea/

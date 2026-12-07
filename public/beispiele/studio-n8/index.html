@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Studio N°8 · Coiffeur in Zürich</title>
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Studio N°8: Schnitt, Farbe und Styling. Ein fiktiver Coiffeursalon, Referenzprojekt von himbeerrot.">
+  <meta name="theme-color" content="#e6e8e8">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/anybody-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="assets/img/web/hero-arch-1400.webp" imagesrcset="assets/img/web/hero-arch-800.webp 800w, assets/img/web/hero-arch-1400.webp 1400w" imagesizes="(max-width: 760px) 88vw, 46vw">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <script>document.documentElement.classList.add('js');if('scrollRestoration' in history && !location.hash){history.scrollRestoration='manual';}</script>
+</head>
+<body>
+<!-- tadaa! disclosure: this page is a design example for a fictional business -->
+<aside id="tadaa-note" role="note" aria-label="Hinweis" style="position:fixed;left:12px;bottom:12px;z-index:2147483000;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;max-width:calc(100vw - 24px);padding:10px 12px 10px 16px;background:#1c1c1c;color:#f2f2ef;border-radius:999px;font:600 13px/1.3 system-ui,-apple-system,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.25)">
+  <span><span style="color:#f5c84c">Designbeispiel.</span> Studio N°8 ist ein fiktiver Salon.</span>
+  <a href="/beispiele" style="color:#f2f2ef">Zurück zu tadaa!</a>
+  <a href="/bestellen" style="background:#f5c84c;color:#1c1c1c;padding:6px 12px;border-radius:999px;text-decoration:none">Auch so eine Website?</a>
+</aside>
+<script>if(/[?&]shot=1/.test(location.search))document.getElementById('tadaa-note').remove();</script>
+  <a class="skip" href="#main">Zum Inhalt springen</a>
+
+  <header class="site-header" data-header>
+    <a class="wordmark" href="#top" aria-label="Studio N°8, zum Seitenanfang">Studio <span>N°8</span></a>
+    <div class="site-header__actions">
+      <button class="btn btn--accent btn--small" type="button" data-book>
+        <span class="btn__label">Termin buchen</span>
+      </button>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" data-menu-toggle>
+        <span class="menu-toggle__label">Menü</span>
+        <span class="menu-toggle__lines" aria-hidden="true"><i></i><i></i></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Vollbildmenü -->
+  <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Hauptmenü" hidden data-menu>
+    <div class="menu__inner">
+      <nav class="menu__nav" aria-label="Abschnitte">
+        <ol>
+          <li><a href="#studio" data-menu-link data-img="0"><span>Studio</span></a></li>
+          <li><a href="#leistungen" data-menu-link data-img="1"><span>Leistungen</span></a></li>
+          <li><a href="#looks" data-menu-link data-img="2"><span>Looks</span></a></li>
+          <li><a href="#atelier" data-menu-link data-img="3"><span>Atelier</span></a></li>
+          <li><a href="#team" data-menu-link data-img="4"><span>Team</span></a></li>
+          <li><a href="#kontakt" data-menu-link data-img="5"><span>Kontakt</span></a></li>
+        </ol>
+      </nav>
+      <div class="menu__mirror" aria-hidden="true">
+        <img src="assets/img/web/schnitt-card-700.webp" alt="" class="is-active" loading="lazy">
+        <img src="assets/img/web/farbe-card-700.webp" alt="" loading="lazy">
+        <img src="assets/img/web/look-silber-thumb-600.webp" alt="" loading="lazy">
+        <img src="assets/img/web/atelier-cut-tall-800.webp" alt="" loading="lazy">
+        <img src="assets/img/web/team-noa-portrait-500.webp" alt="" loading="lazy">
+        <img src="assets/img/web/look-afro-thumb-600.webp" alt="" loading="lazy">
+      </div>
+      <div class="menu__foot">
+        <p>Silbergasse 8, 8001 Zürich<br>Di bis Fr 9 bis 19 Uhr, Sa 8 bis 15 Uhr</p>
+        <button class="btn btn--accent" type="button" data-book>
+          <span class="btn__label">Termin buchen</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <main id="main">
+    <!-- Einstieg -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <svg class="strand strand--hero" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M-20 455 C 180 400, 330 520, 560 470 S 860 150, 1060 170 S 1320 470, 1460 430" />
+      </svg>
+
+      <div class="hero__copy">
+        <p class="hero__lede">Coiffeur in Zürich. Schnitt, Farbe und Styling für Haar, das sich bewegt.</p>
+      </div>
+
+      <figure class="hero__figure" data-hero-figure>
+        <img class="hero__photo" data-hero-photo
+             src="assets/img/web/hero-arch-1400.webp"
+             srcset="assets/img/web/hero-arch-800.webp 800w, assets/img/web/hero-arch-1400.webp 1400w"
+             sizes="(max-width: 760px) 88vw, 46vw"
+             width="1400" height="1890"
+             alt="Frau im dunklen Mantel wirft ihr langes braunes Haar nach oben, die Strähnen fächern sich auf.">
+        <img class="hero__breakout" data-hero-breakout
+             src="assets/img/web/hero-breakout-1400.webp" width="1400" height="1890" alt="" aria-hidden="true">
+        <span class="hero__rim" aria-hidden="true"></span>
+      </figure>
+
+      <div class="hero__mirror" aria-hidden="true" data-hero-mirror>
+        <span class="hero__title hero__title--silver" data-hero-silver>
+          <span class="line"><span class="word">Studio</span></span>
+          <span class="line line--indent"><span class="word">N°8</span></span>
+        </span>
+      </div>
+
+      <h1 class="hero__title" id="hero-title" data-hero-title>
+        <span class="line"><span class="word">Studio</span></span>
+        <span class="line line--indent"><span class="word">N°8</span></span>
+      </h1>
+    </section>
+
+    <!-- Studio -->
+    <section class="studio" id="studio" aria-labelledby="studio-title">
+      <h2 class="studio__statement" id="studio-title">
+        Wir schneiden Form
+        <span class="inline-img" data-inline-img><img src="assets/img/web/schnitt-card-700.webp" alt="" loading="lazy" width="700" height="876"></span>
+        färben Licht
+        <span class="inline-img inline-img--pill" data-inline-img><img src="assets/img/web/farbe-card-700.webp" alt="" loading="lazy" width="700" height="876"></span>
+        und stylen Haltung
+        <span class="inline-img" data-inline-img><img src="assets/img/web/styling-card-700.webp" alt="" loading="lazy" width="700" height="874"></span>
+      </h2>
+      <div class="studio__body">
+        <p>Studio N°8 ist ein kleines Atelier mit vier Plätzen, grossen Spiegeln und viel Tageslicht. Wir nehmen uns Zeit für die Beratung und arbeiten mit deinem Haar, nicht gegen es.</p>
+        <p class="studio__name">Der Name stammt aus der Farbskala der Coiffeure. Dort steht die 8 für Hellblond: hell genug, um Licht zu spiegeln, dunkel genug, um Tiefe zu behalten.</p>
+      </div>
+    </section>
+
+    <!-- Durch den Spiegel -->
+    <section class="mirror" id="spiegel" aria-labelledby="mirror-title" data-mirror>
+      <div class="mirror__stage" data-mirror-stage>
+        <h2 class="mirror__title" id="mirror-title">
+          <span class="mirror__word mirror__word--l" data-mirror-l>Farbe,</span>
+          <span class="mirror__word mirror__word--r" data-mirror-r>die sich bewegt.</span>
+        </h2>
+        <div class="mirror__frame" data-mirror-frame>
+          <picture>
+            <source media="(max-width: 760px)" srcset="assets/img/web/mirror-tall-900.webp">
+            <img src="assets/img/web/mirror-wide-2200.webp"
+                 srcset="assets/img/web/mirror-wide-1200.webp 1200w, assets/img/web/mirror-wide-2200.webp 2200w"
+                 sizes="100vw" width="2200" height="1461" loading="lazy" data-mirror-img
+                 alt="Frau mit pinkem Haar wirft den Kopf in den Nacken, die Strähnen fliegen nach hinten.">
+          </picture>
+        </div>
+      </div>
+    </section>
+
+    <!-- Leistungen -->
+    <section class="services" id="leistungen" aria-labelledby="services-title" data-theme="ink">
+      <svg class="wave wave--top" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+        <path data-wave d="M0 120 L0 60 C 240 60, 480 60, 720 60 C 960 60, 1200 60, 1440 60 L1440 120 Z" />
+      </svg>
+      <div class="services__inner">
+        <h2 class="visually-hidden" id="services-title">Leistungen</h2>
+
+        <ul class="service-list" data-service-list>
+          <li class="service" data-service="0">
+            <div class="service__head">
+              <h3 class="service__name"><span>Schnitt</span></h3>
+              <p class="service__price">ab CHF 68</p>
+            </div>
+            <div class="service__body">
+              <p>Präzise Linien oder weicher Fall. Wir schneiden nach Kopfform, Haarstruktur und Alltag, und zeigen dir, wie der Schnitt ohne Salon funktioniert.</p>
+              <dl class="service__facts">
+                <div><dt>Damen</dt><dd>ab CHF 98</dd></div>
+                <div><dt>Herren</dt><dd>ab CHF 68</dd></div>
+                <div><dt>Dauer</dt><dd>45 bis 75 Min.</dd></div>
+              </dl>
+            </div>
+            <span class="service__thumb" aria-hidden="true"><img src="assets/img/web/schnitt-card-700.webp" alt="" loading="lazy" width="700" height="876"></span>
+          </li>
+          <li class="service" data-service="1">
+            <div class="service__head">
+              <h3 class="service__name"><span>Farbe</span></h3>
+              <p class="service__price">ab CHF 140</p>
+            </div>
+            <div class="service__body">
+              <p>Balayage, Glossing, Vollfarbe. Pigmente, die zu deinem Hautton passen und schön herauswachsen.</p>
+              <div class="scale" role="img" aria-label="Farbskala von Stufe 1, Schwarz, bis Stufe 10, Hell-Lichtblond. Stufe 8, Hellblond, ist hervorgehoben.">
+                <span style="--c:#1d1715"></span><span style="--c:#2e221c"></span><span style="--c:#3f2d22"></span><span style="--c:#55392a"></span><span style="--c:#6f4b33"></span><span style="--c:#8a6343"></span><span style="--c:#a47e58"></span><span class="is-eight" style="--c:#c3a173"></span><span style="--c:#d8be93"></span><span style="--c:#e8d6b4"></span>
+              </div>
+            </div>
+            <span class="service__thumb" aria-hidden="true"><img src="assets/img/web/farbe-card-700.webp" alt="" loading="lazy" width="700" height="876"></span>
+          </li>
+          <li class="service" data-service="2">
+            <div class="service__head">
+              <h3 class="service__name"><span>Styling</span></h3>
+              <p class="service__price">ab CHF 55</p>
+            </div>
+            <div class="service__body">
+              <p>Föhnen, Wellen, Hochsteckfrisuren für Anlässe. Mit einer kurzen Anleitung, damit es auch am nächsten Morgen sitzt.</p>
+              <dl class="service__facts">
+                <div><dt>Brushing</dt><dd>ab CHF 55</dd></div>
+                <div><dt>Anlass</dt><dd>ab CHF 120</dd></div>
+                <div><dt>Dauer</dt><dd>30 bis 90 Min.</dd></div>
+              </dl>
+            </div>
+            <span class="service__thumb" aria-hidden="true"><img src="assets/img/web/styling-card-700.webp" alt="" loading="lazy" width="700" height="874"></span>
+          </li>
+        </ul>
+        <p class="services__note">Preise sind fiktive Richtwerte dieses Demo-Salons.</p>
+      </div>
+
+      <!-- schwebender Spiegel für Hover (Desktop) -->
+      <div class="float-mirror" aria-hidden="true" data-float-mirror>
+        <img src="assets/img/web/schnitt-card-700.webp" alt="">
+        <img src="assets/img/web/farbe-card-700.webp" alt="">
+        <img src="assets/img/web/styling-card-700.webp" alt="">
+      </div>
+
+      <svg class="wave wave--bottom" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 0 L0 40 C 300 130, 520 -10, 820 60 S 1260 110, 1440 30 L1440 0 Z" />
+      </svg>
+    </section>
+
+    <!-- Looks -->
+    <section class="looks" id="looks" aria-labelledby="looks-title">
+      <div class="looks__head">
+        <h2 class="looks__title" id="looks-title">Looks</h2>
+        <p class="looks__intro">Sieben Looks aus dem Studio. Ziehen oder wischen, antippen öffnet die grosse Ansicht.</p>
+        <div class="looks__controls">
+          <button class="round-btn" type="button" data-looks-prev aria-label="Vorherige Looks">
+            <svg viewBox="0 0 24 12" aria-hidden="true"><path d="M24 6H2M7 1L2 6l5 5"/></svg>
+          </button>
+          <button class="round-btn" type="button" data-looks-next aria-label="Nächste Looks">
+            <svg viewBox="0 0 24 12" aria-hidden="true"><path d="M0 6h22M17 1l5 5-5 5"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="looks__track" data-looks-track tabindex="0" aria-label="Look-Galerie, horizontal scrollbar">
+        <ul class="looks__list" role="list">
+          <li class="look look--arch">
+            <button class="look__btn" type="button" data-look="platin" aria-haspopup="dialog">
+              <span class="look__frame"><img src="assets/img/web/look-platin-thumb-600.webp" srcset="assets/img/web/look-platin-thumb-600.webp 600w, assets/img/web/look-platin-thumb-960.webp 960w" sizes="(max-width: 760px) 70vw, 26vw" width="600" height="800" loading="lazy" alt="Platinblonder Bob mit Pony, Profil nach rechts, dunkler Mantel."></span>
+              <span class="look__name">Platin-Bob</span>
+              <span class="look__meta">Schnitt und Farbe</span>
+            </button>
+          </li>
+          <li class="look look--pill look--low">
+            <button class="look__btn" type="button" data-look="blonde" aria-haspopup="dialog">
+              <span class="look__frame"><img src="assets/img/web/look-blonde-thumb-600.webp" srcset="assets/img/web/look-blonde-thumb-600.webp 600w, assets/img/web/look-blonde-thumb-960.webp 960w" sizes="(max-width: 760px) 70vw, 26vw" width="600" height="801" loading="lazy" alt="Schulterlanger Shag in kühlem Silberblond mit dunklem Ansatz."></span>
+              <span class="look__name">Silberblond Shag</span>
+              <span class="look__meta">Farbe</span>
+            </button>
+          </li>
+          <li class="look look--arch-down">
+            <button class="look__btn" type="button" data-look="afro" aria-haspopup="dialog">
+              <span class="look__frame"><img src="assets/img/web/look-afro-thumb-600.webp" srcset="assets/img/web/look-afro-thumb-600.webp 600w, assets/img/web/look-afro-thumb-960.webp 960w" sizes="(max-width: 760px) 70vw, 26vw" width="600" height="800" loading="lazy" alt="Voller, runder Afro, Porträt mit Blick in die Kamera."></span>
+              <span class="look__name">Volumen pur</span>
+              <span class="look__meta">Pflege und Form</span>
+            </button>
+          </li>
+          <li class="look look--arch look--low">
+            <button class="look__btn" type="button" data-look="curls" aria-haspopup="dialog">
+              <span class="look__frame"><img src="assets/img/web/look-curls-thumb-600.webp" srcset="assets/img/web/look-curls-thumb-600.webp 600w, assets/img/web/look-curls-thumb-960.webp 960w" sizes="(max-width: 760px) 70vw, 26vw" width="600" height="799" loading="lazy" alt="Lockige, honigbraune Haare, Profil mit nackter Schulter."></span>
+              <span class="look__name">Offene Locken</span>
+              <span class="look__meta">Lockenschnitt</span>
+            </button>
+          </li>
+          <li class="look look--pill">
+            <button class="look__btn" type="button" data-look="black" aria-haspopup="dialog">
+              <span class="look__frame"><img src="assets/img/web/look-black-thumb-600.webp" srcset="assets/img/web/look-black-thumb-600.webp 600w, assets/img/web/look-black-thumb-960.webp 960w" sizes="(max-width: 760px) 70vw, 26vw" width="600" height="800" loading="lazy" alt="Glattes, glänzend schwarzes Haar auf Schulterlänge."></span>
+              <span class="look__name">Tintenschwarz</span>
+              <span class="look__meta">Glossing</span>
+            </button>
+          </li>
+          <li class="look look--arch-down look--low">
+            <button class="look__btn" type="button" data-look="silber" aria-haspopup="dialog">
+              <span class="look__frame"><img src="assets/img/web/look-silber-thumb-600.webp" srcset="assets/img/web/look-silber-thumb-600.webp 600w, assets/img/web/look-silber-thumb-960.webp 960w" sizes="(max-width: 760px) 70vw, 26vw" width="600" height="800" loading="lazy" alt="Silbergrau gefärbter, strukturierter Pixie, Kopf leicht geneigt."></span>
+              <span class="look__name">Silber-Pixie</span>
+              <span class="look__meta">Farbe</span>
+            </button>
+          </li>
+          <li class="look look--arch">
+            <button class="look__btn" type="button" data-look="herren" aria-haspopup="dialog">
+              <span class="look__frame"><img src="assets/img/web/look-herren-thumb-600.webp" srcset="assets/img/web/look-herren-thumb-600.webp 600w, assets/img/web/look-herren-thumb-960.webp 960w" sizes="(max-width: 760px) 70vw, 26vw" width="600" height="800" loading="lazy" alt="Junger Mann mit kurzen, dichten Locken, Blick zur Seite."></span>
+              <span class="look__name">Kurze Locke</span>
+              <span class="look__meta">Herren</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+      <div class="looks__progress" aria-hidden="true"><span data-looks-progress></span></div>
+    </section>
+
+    <!-- Atelier -->
+    <section class="atelier" id="atelier" aria-labelledby="atelier-title">
+      <div class="atelier__collage">
+        <figure class="atelier__room" data-drift="-0.06">
+          <img src="assets/img/web/atelier-room-wide-1600.webp" srcset="assets/img/web/atelier-room-wide-900.webp 900w, assets/img/web/atelier-room-wide-1600.webp 1600w" sizes="(max-width: 760px) 100vw, 58vw" width="1600" height="1424" loading="lazy" alt="Salon mit dunkler Wand, runden Spiegeln und schwarzen Stühlen auf hellem Boden.">
+        </figure>
+        <figure class="atelier__cut" data-drift="0.08">
+          <img src="assets/img/web/atelier-cut-tall-800.webp" srcset="assets/img/web/atelier-cut-tall-800.webp 800w, assets/img/web/atelier-cut-tall-1200.webp 1200w" sizes="(max-width: 760px) 54vw, 22vw" width="800" height="1000" loading="lazy" alt="Hände schneiden mit Schere und Kamm nasses, langes Haar.">
+        </figure>
+        <figure class="atelier__blow" data-drift="0.16">
+          <img src="assets/img/web/atelier-blow-wide-900.webp" srcset="assets/img/web/atelier-blow-wide-900.webp 900w, assets/img/web/atelier-blow-wide-1600.webp 1600w" sizes="(max-width: 760px) 60vw, 24vw" width="900" height="601" loading="lazy" alt="Eine Coiffeuse föhnt mit Rundbürste schulterlanges Haar.">
+        </figure>
+      </div>
+
+      <div class="atelier__text">
+        <h2 class="atelier__title" id="atelier-title">Atelier</h2>
+        <p>Vier Plätze, ein langer Spiegel, Musik leiser als die Föhns. Wer bei uns sitzt, hat die ganze Aufmerksamkeit einer Person, vom ersten Gespräch bis zum letzten Blick in den Spiegel.</p>
+      </div>
+    </section>
+
+    <!-- Team -->
+    <section class="team" id="team" aria-labelledby="team-title" data-theme="ink">
+      <div class="team__head">
+        <h2 class="team__title" id="team-title">Team</h2>
+        <p class="team__intro">Vier Menschen, vier Spezialgebiete. Du buchst immer direkt bei der Person, die dich von Anfang bis Ende begleitet.</p>
+      </div>
+      <div class="crew">
+        <ul class="crew__row" role="list" aria-label="Team">
+          <li class="crew__member">
+            <span class="crew__mirror"><img src="assets/img/web/team-noa-portrait-500.webp" srcset="assets/img/web/team-noa-portrait-500.webp 500w, assets/img/web/team-noa-portrait-800.webp 800w, assets/img/web/team-noa-portrait-1200.webp 1200w" sizes="(max-width: 760px) 50vw, 34vw" width="500" height="624" loading="lazy" alt="Porträt von Noa Keller: pinker Bob, grauer Blazer über gestreiftem Shirt."></span>
+            <span class="crew__caption"><span class="crew__name">Noa Keller</span><span class="crew__role">Inhaberin, Schnitt</span></span>
+          </li>
+          <li class="crew__member">
+            <span class="crew__mirror"><img src="assets/img/web/team-leandra-portrait-500.webp" srcset="assets/img/web/team-leandra-portrait-500.webp 500w, assets/img/web/team-leandra-portrait-800.webp 800w" sizes="(max-width: 760px) 44vw, 22vw" width="500" height="625" loading="lazy" alt="Porträt von Leandra Brunner: lange, glatte haselnussbraune Haare, weisses Top."></span>
+            <span class="crew__caption"><span class="crew__name">Leandra Brunner</span><span class="crew__role">Farbe und Balayage</span></span>
+          </li>
+          <li class="crew__member">
+            <span class="crew__mirror"><img src="assets/img/web/team-matteo-portrait-500.webp" srcset="assets/img/web/team-matteo-portrait-500.webp 500w, assets/img/web/team-matteo-portrait-800.webp 800w" sizes="(max-width: 760px) 44vw, 22vw" width="500" height="625" loading="lazy" alt="Porträt von Matteo Rossi: lachend, Bart, zurückgekämmtes Haar, grauer Pullover."></span>
+            <span class="crew__caption"><span class="crew__name">Matteo Rossi</span><span class="crew__role">Herren und Styling</span></span>
+          </li>
+          <li class="crew__member">
+            <span class="crew__mirror"><img src="assets/img/web/team-selin-portrait-500.webp" srcset="assets/img/web/team-selin-portrait-500.webp 500w, assets/img/web/team-selin-portrait-800.webp 800w" sizes="(max-width: 760px) 44vw, 22vw" width="500" height="625" loading="lazy" alt="Porträt von Selin Aydın im Profil: strukturierter Shag mit lila und grünen Strähnen."></span>
+            <span class="crew__caption"><span class="crew__name">Selin Aydın</span><span class="crew__role">Locken und Textur</span></span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Abschluss -->
+    <section class="close" id="kontakt" aria-labelledby="close-title">
+      <h2 class="visually-hidden" id="close-title">Kontakt und Termin</h2>
+      <button class="close__arch" type="button" data-book>
+        <span class="close__arch-fill" aria-hidden="true"></span>
+        <span class="close__arch-text">
+          <span class="close__arch-big">Termin buchen</span>
+          <span class="close__arch-small">Online in zwei Minuten, Bestätigung per E‑Mail.</span>
+        </span>
+        <svg class="arrow arrow--big" viewBox="0 0 24 12" aria-hidden="true"><path d="M0 6h22M17 1l5 5-5 5"/></svg>
+      </button>
+
+      <div class="close__info">
+        <div>
+          <h3>Adresse</h3>
+          <p>Silbergasse 8<br>8001 Zürich</p>
+        </div>
+        <div>
+          <h3>Öffnungszeiten</h3>
+          <p>Di bis Fr 9 bis 19 Uhr<br>Sa 8 bis 15 Uhr</p>
+        </div>
+        <div>
+          <h3>Kontakt</h3>
+          <p><a class="link-strand" href="tel:+41440000808">+41 44 000 08 08</a><br><a class="link-strand" href="mailto:hallo@studio-n8.example">hallo@studio-n8.example</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__top">
+      <div class="site-footer__about">
+        <p class="site-footer__mark">Studio <span>N°8</span></p>
+        <p>Coiffeur für Schnitt, Farbe und Styling in Zürich.</p>
+      </div>
+      <nav class="site-footer__nav" aria-label="Fusszeile">
+        <ul role="list">
+          <li><a class="link-strand" href="#studio">Studio</a></li>
+          <li><a class="link-strand" href="#leistungen">Leistungen</a></li>
+          <li><a class="link-strand" href="#looks">Looks</a></li>
+          <li><a class="link-strand" href="#atelier">Atelier</a></li>
+          <li><a class="link-strand" href="#team">Team</a></li>
+          <li><a class="link-strand" href="#kontakt">Kontakt</a></li>
+        </ul>
+      </nav>
+      <div class="site-footer__meta">
+        <a class="to-top" href="#top">
+          <span class="round-btn" aria-hidden="true"><svg viewBox="0 0 12 24"><path d="M6 24V2M1 7l5-5 5 5"/></svg></span>
+          Nach oben
+        </a>
+        <details class="credits">
+          <summary>Bildnachweis</summary>
+          <p>Fotografien via Unsplash (Unsplash-Lizenz), von himbeerrot neu gegradet und zugeschnitten: Vinicius Amano, George Bohunicky, Lera Kogan, Hàn Vi Phạm Thị, Jenna Oslin, Oladimeji Odunsi, Raissa for Good Faces Agency, Huha Inc., Hugo Rouquette, David Banjo, MohammadReza BaBaei, Alef Morais, Adam Winger, Farhad Ibrahimzade, Greg Trowman, Andy Stirling, Dmitry Reshetnikov, M. Brauer, Christian Werther.</p>
+        </details>
+      </div>
+    </div>
+
+    <div class="site-footer__sign" aria-hidden="true">
+      <svg class="strand strand--footer" viewBox="0 0 1440 300" preserveAspectRatio="none">
+        <path d="M-20 286 C 220 230, 430 300, 720 262 S 1180 215, 1460 250" />
+      </svg>
+      <span class="site-footer__giant" data-footer-giant>Studio N°8</span>
+    </div>
+
+    <div class="site-footer__legal">
+      <p>Studio N°8 ist ein fiktiver Salon. Namen, Adresse, Preise und Team sind erfunden, die Porträts zeigen Models.</p>
+      <p>Ein Referenzprojekt von <a class="link-strand" href="https://himbeerrot.ch">himbeerrot</a></p>
+    </div>
+  </footer>
+
+  <!-- Look-Ansicht -->
+  <div class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lb-title" hidden data-lightbox>
+    <div class="lightbox__backdrop" data-lb-close></div>
+    <div class="lightbox__panel">
+      <div class="lightbox__media" data-lb-media>
+        <img src="assets/img/web/look-platin-thumb-960.webp" alt="" data-lb-img>
+      </div>
+      <div class="lightbox__info">
+        <h2 class="lightbox__title" id="lb-title" data-lb-title></h2>
+        <p class="lightbox__text" data-lb-text></p>
+        <dl class="lightbox__facts" data-lb-facts></dl>
+        <div class="lightbox__actions">
+          <button class="btn btn--accent" type="button" data-lb-book><span class="btn__label">Termin buchen</span></button>
+        </div>
+        <div class="lightbox__nav">
+          <p class="lightbox__count" data-lb-count></p>
+          <button class="round-btn" type="button" data-lb-prev aria-label="Vorheriger Look"><svg viewBox="0 0 24 12" aria-hidden="true"><path d="M24 6H2M7 1L2 6l5 5"/></svg></button>
+          <button class="round-btn" type="button" data-lb-next aria-label="Nächster Look"><svg viewBox="0 0 24 12" aria-hidden="true"><path d="M0 6h22M17 1l5 5-5 5"/></svg></button>
+        </div>
+      </div>
+      <button class="close-btn" type="button" data-lb-close aria-label="Ansicht schliessen"><span aria-hidden="true"></span></button>
+    </div>
+  </div>
+
+  <!-- Demo-Buchung -->
+  <dialog class="booking" aria-labelledby="booking-title" data-booking>
+    <form class="booking__form" novalidate data-booking-form>
+      <header class="booking__head">
+        <p class="demo-stamp">Demo · es werden keine Daten gesendet</p>
+        <h2 id="booking-title">Termin buchen</h2>
+        <ol class="booking__steps" aria-label="Fortschritt">
+          <li data-step-tab="0" aria-current="step">Leistung</li>
+          <li data-step-tab="1">Termin</li>
+          <li data-step-tab="2">Kontakt</li>
+        </ol>
+        <button class="close-btn" type="button" data-booking-close aria-label="Buchung schliessen"><span aria-hidden="true"></span></button>
+      </header>
+
+      <div class="booking__body">
+        <fieldset class="step is-active" data-step="0">
+          <legend>Was dürfen wir machen?</legend>
+          <div class="choice-grid">
+            <label class="choice"><input type="radio" name="service" value="Schnitt"><span><b>Schnitt</b><small>45 bis 75 Min.</small></span></label>
+            <label class="choice"><input type="radio" name="service" value="Farbe"><span><b>Farbe</b><small>2 bis 3 Std.</small></span></label>
+            <label class="choice"><input type="radio" name="service" value="Styling"><span><b>Styling</b><small>30 bis 90 Min.</small></span></label>
+            <label class="choice"><input type="radio" name="service" value="Beratung"><span><b>Beratung</b><small>20 Min., kostenlos</small></span></label>
+          </div>
+          <p class="field-error" data-error="service" hidden>Bitte wähle eine Leistung.</p>
+        </fieldset>
+
+        <fieldset class="step" data-step="1" hidden>
+          <legend>Wann passt es dir?</legend>
+          <p class="step__label" id="day-label">Tag</p>
+          <div class="day-strip" role="radiogroup" aria-labelledby="day-label" data-days></div>
+          <p class="step__label" id="slot-label">Uhrzeit</p>
+          <div class="slot-grid" role="radiogroup" aria-labelledby="slot-label" data-slots>
+            <p class="slot-empty">Wähle zuerst einen Tag.</p>
+          </div>
+          <p class="field-error" data-error="slot" hidden>Bitte wähle Tag und Uhrzeit.</p>
+        </fieldset>
+
+        <fieldset class="step" data-step="2" hidden>
+          <legend>Wie erreichen wir dich?</legend>
+          <div class="field">
+            <label for="b-name">Name</label>
+            <input id="b-name" name="name" type="text" autocomplete="name" required>
+            <p class="field-error" data-error="name" hidden>Bitte gib deinen Namen an.</p>
+          </div>
+          <div class="field">
+            <label for="b-mail">E‑Mail</label>
+            <input id="b-mail" name="email" type="email" autocomplete="email" inputmode="email" required>
+            <p class="field-error" data-error="email" hidden>Bitte prüfe die E-Mail-Adresse, z. B. name@beispiel.ch.</p>
+          </div>
+          <div class="field">
+            <label for="b-note">Notiz <span class="optional">optional</span></label>
+            <textarea id="b-note" name="note" rows="2"></textarea>
+          </div>
+        </fieldset>
+
+        <div class="step step--done" data-step="3" hidden>
+          <p class="done__big">Danke, <span data-done-name></span>.</p>
+          <p class="done__summary" data-done-summary></p>
+          <p class="done__demo">Das war eine Demo. Es wurde nichts gesendet und nichts gespeichert.</p>
+        </div>
+      </div>
+
+      <footer class="booking__foot" data-booking-foot>
+        <button class="btn btn--ghost" type="button" data-step-back hidden><span class="btn__label">Zurück</span></button>
+        <button class="btn btn--accent" type="submit" data-step-next><span class="btn__label">Weiter</span></button>
+      </footer>
+    </form>
+  </dialog>
+
+  <script src="assets/js/vendor/gsap.min.js" defer></script>
+  <script src="assets/js/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="assets/js/vendor/Flip.min.js" defer></script>
+  <script src="assets/js/vendor/CustomEase.min.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>

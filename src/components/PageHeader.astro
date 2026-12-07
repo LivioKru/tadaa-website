@@ -1,0 +1,44 @@
+---
+/**
+ * Full-width "stage" header for subpages – the smaller sibling of the home hero.
+ * The title ends with the tadaa! bang when `bang` is set.
+ */
+import Bang from './Bang.astro';
+interface Props { title: string; lead?: string; bang?: boolean; tone?: 'tinte' | 'sonne' | 'flieder' }
+const { title, lead, bang = false, tone = 'tinte' } = Astro.props;
+---
+<header class="ph">
+  <div class="wrap wrap--full">
+    <div class:list={['ph__stage', `ph__stage--${tone}`, { 'on-dark': tone === 'tinte' }]}>
+      <h1 class="ph__title display">{title}{bang && <Bang class="ph__bang" dot={tone === 'sonne' ? 'var(--weiss)' : 'var(--sonne)'} />}</h1>
+      <div class="ph__side">
+        {lead && <p class="ph__lead">{lead}</p>}
+        <slot />
+      </div>
+    </div>
+  </div>
+</header>
+<style>
+  .ph__stage {
+    display: grid; gap: var(--s-6);
+    padding: clamp(2rem, 6vw, 5rem) clamp(1.25rem, 3vw, 2.75rem) clamp(1.75rem, 4vw, 3rem);
+    border-radius: var(--r-box);
+  }
+  .ph__stage--tinte { background: var(--tinte); color: var(--kreide); }
+  .ph__stage--sonne { background: var(--sonne); color: var(--tinte); }
+  .ph__stage--flieder { background: var(--flieder); color: var(--tinte); }
+  .ph__title { font-size: clamp(3rem, 7.4vw, 8.5rem); max-width: 14ch; }
+  .ph__bang { display: inline-block; width: 0.33em; height: 0.72em; margin-left: 0.04em; vertical-align: -0.03em; }
+  .ph__side { display: grid; gap: var(--s-5); justify-items: start; align-content: end; }
+  .ph__lead { font-size: var(--fs-lead); line-height: 1.45; max-width: 34rem; }
+  .ph__stage--tinte .ph__lead { color: var(--grau-on-dark); }
+  @media (min-width: 64rem) {
+    .ph__stage { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); align-items: end; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .ph__title { animation: ph-rise 800ms var(--ease-out) both; }
+    .ph__bang { animation: ph-drop 900ms var(--ease-pop) 400ms both; transform-origin: 50% 100%; }
+  }
+  @keyframes ph-rise { from { opacity: 0; transform: translateY(0.25em); } }
+  @keyframes ph-drop { 0% { transform: translateY(-120%) rotate(-25deg); opacity: 0; } 60% { opacity: 1; transform: translateY(5%) rotate(6deg); } 100% { transform: none; } }
+</style>

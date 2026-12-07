@@ -1,0 +1,11 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import Work from '../../components/Work.astro';
+import FinalCta from '../../components/FinalCta.astro';
+---
+<Base title="Beispiele" description="Designbeispiel von tadaa! webdesign: die Website für den fiktiven Coiffeursalon Studio N°8. Gestaltet, nicht aus dem Baukasten.">
+  <PageHeader title="Sieht nicht nach Baukasten aus" bang lead="Jede tadaa!-Website wird für ein Business gestaltet, nicht aus einem Template gezogen. Dieses Beispiel zeigt einen erfundenen Coiffeursalon, damit du siehst, was drinliegt. Klick rein, es funktioniert." />
+  <Work head={false} />
+  <FinalCta />
+</Base>
