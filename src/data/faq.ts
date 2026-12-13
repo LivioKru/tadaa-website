@@ -11,7 +11,7 @@ export const faq: FaqGroup[] = [
     items: [
       {
         q: 'Was kostet eine Website bei euch?',
-        a: 'tadaa! one, der Onepager, kostet einmalig CHF 499. tadaa! plus mit bis zu fünf Seiten kostet einmalig CHF 899. Optional kommt tadaa! care für CHF 29 pro Monat dazu, mit Hosting, Wartung und Support.',
+        a: 'tadaa! one, der Onepager, kostet einmalig CHF 999. tadaa! plus mit bis zu fünf Seiten kostet einmalig CHF 1’490. Optional kommt tadaa! care für CHF 29 pro Monat dazu, mit Hosting, Wartung und Support.',
       },
       {
         q: 'Gibt es versteckte Kosten?',

@@ -17,7 +17,7 @@ export const packages: Record<PackageId, Package> = {
   one: {
     id: 'one',
     name: 'tadaa! one',
-    price: 499,
+    price: 999,
     tagline: 'Der Onepager',
     forWhom: 'Für alle, die schnell und sauber online sein wollen: alles Wichtige auf einer Seite.',
     features: [
@@ -35,7 +35,7 @@ export const packages: Record<PackageId, Package> = {
   plus: {
     id: 'plus',
     name: 'tadaa! plus',
-    price: 899,
+    price: 1490,
     tagline: 'Die Website mit Unterseiten',
     forWhom: 'Für Betriebe mit mehr zu erzählen: mehrere Angebote, Team, Galerie, Preise.',
     features: [
@@ -77,4 +77,4 @@ export const care = {
   notIncluded: 'Inhaltliche Änderungen wie neue Texte, Bilder oder Seiten sind nicht im Abo enthalten. Die machen wir gern auf Anfrage, mit Preis vorab.',
 } as const;
 
-export const chf = (n: number) => `CHF ${n.toLocaleString('de-CH')}`;
+export const chf = (n: number) => `CHF ${n.toLocaleString('de-CH').replace(/['\u2019]/g, '’')}`;

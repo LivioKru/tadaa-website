@@ -9,7 +9,7 @@ const { tone } = Astro.props;
   <div class:list={['final__inner', tone ? 'final__inner--plain' : 'panel on-dark']}>
     <h2 class="final__title display" id="final-title">Dein Business verdient mehr als eine Instagram-Bio<Bang class="final__bang" stem={tone ? 'var(--tinte)' : 'var(--kreide)'} dot={tone ? 'var(--weiss)' : undefined} /></h2>
     <div class="final__row">
-      <p class="lead">Wähl dein Paket, erzähl uns von dir, und wir kümmern uns um den Rest. Onepager ab CHF 499, Fixpreis.</p>
+      <p class="lead">Wähl dein Paket, erzähl uns von dir, und wir kümmern uns um den Rest. Onepager ab CHF 999, Fixpreis.</p>
       <div class="final__actions">
         <Button href="/bestellen" variant={tone ? "tinte" : "sonne"} size="lg" arrow>Website bestellen</Button>
         {Astro.url.pathname !== '/preise' && <a class="final__link" href="/preise">Erst nochmals die Preise ansehen</a>}

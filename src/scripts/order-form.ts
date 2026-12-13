@@ -9,7 +9,7 @@ import { packages, care } from '../data/packages';
 
 const DRAFT_KEY = 'tadaa-order-draft-v1';
 const STEP_NAMES = ['Paket', 'Business', 'Inhalte', 'Look', 'Kontakt', 'Übersicht'];
-const fmt = (n: number) => `CHF ${n.toLocaleString('de-CH')}`;
+const fmt = (n: number) => `CHF ${n.toLocaleString('de-CH').replace(/['\u2019]/g, '’')}`;
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
 
 export function initOrderForm() {

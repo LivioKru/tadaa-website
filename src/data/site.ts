@@ -10,9 +10,9 @@ export const site = {
   fullName: 'tadaa! webdesign',
   claim: 'Deine Website. Kein Drama.',
   description:
-    'Professionelle Websites für Selbstständige und kleine Betriebe in der Schweiz. Onepager ab CHF 499 zum Fixpreis, ohne Offerten-Pingpong und ohne Meeting-Marathon.',
+    'Professionelle Websites für Selbstständige und kleine Betriebe in der Schweiz. Onepager ab CHF 999 zum Fixpreis, ohne Offerten-Pingpong und ohne Meeting-Marathon.',
   locale: 'de-CH',
-  email: 'tadaa.webdesign@gmail.com',
+  email: 'hallo@tadaa-webdesign.ch',
   phone: PLACEHOLDER('Telefonnummer'),
   company: {
     legalName: PLACEHOLDER('Rechtsform und Firmenname, z. B. Einzelunternehmen / GmbH'),

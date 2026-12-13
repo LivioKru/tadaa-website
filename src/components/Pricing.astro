@@ -109,8 +109,8 @@ const yes = (v: string | boolean) => (v === true ? 'Ja' : v);
         tadaa! care.
       </p>
       <output class="calc__out" aria-live="polite">
-        Das macht <strong data-once>{chf(499)}</strong> einmalig<span data-monthly-wrap> und <strong data-monthly>{chf(29)}</strong> pro Monat</span>.
-        Im ersten Jahr sind das <strong data-year>{chf(499 + 29 * 12)}</strong>, zuzüglich Domain.
+        Das macht <strong data-once>{chf(999)}</strong> einmalig<span data-monthly-wrap> und <strong data-monthly>{chf(29)}</strong> pro Monat</span>.
+        Im ersten Jahr sind das <strong data-year>{chf(999 + 29 * 12)}</strong>, zuzüglich Domain.
       </output>
       <Button type="submit" variant="sonne" size="lg" arrow class="calc__cta">So bestellen</Button>
     </form>
@@ -183,7 +183,7 @@ const yes = (v: string | boolean) => (v === true ? 'Ja' : v);
 <script>
   import { packages, care } from '../data/packages';
   const form = document.querySelector<HTMLFormElement>('[data-calc]');
-  const fmt = (n: number) => `CHF ${n.toLocaleString('de-CH')}`;
+  const fmt = (n: number) => `CHF ${n.toLocaleString('de-CH').replace(/['\u2019]/g, '’')}`;
   const update = () => {
     if (!form) return;
     const data = new FormData(form);

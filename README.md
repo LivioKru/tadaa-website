@@ -2,8 +2,8 @@
 
 Website und Brand für **tadaa! webdesign**: professionelle Websites für Selbstständige und kleine Betriebe in der Schweiz, zum Fixpreis.
 
-- Onepager **tadaa! one**: CHF 499 einmalig
-- **tadaa! plus** (bis 5 Seiten): CHF 899 einmalig
+- Onepager **tadaa! one**: CHF 999 einmalig
+- **tadaa! plus** (bis 5 Seiten): CHF 1’490 einmalig
 - **tadaa! care** (Hosting, Wartung, Support): CHF 29 pro Monat, optional
 
 ---
