@@ -13,7 +13,7 @@ export default defineConfig({
   build: { format: 'file' },
   integrations: [
     sitemap({
-      filter: (page) => !/\/(brand|bestellen\/danke|social|beispiele\/)/.test(page),
+      filter: (page) => !/\/(brand|bestellen\/danke|social|beispiele\/|impressum|datenschutz|agb)/.test(page),
     }),
   ],
   // 'class' lets parent-scoped styles reach child components via the passed class prop

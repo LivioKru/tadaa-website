@@ -24,8 +24,8 @@ const isPlaceholder = (v: string) => v.startsWith('[PLATZHALTER');
       <h2 class="footer__h">Kontakt</h2>
       <ul role="list">
         <li>{isPlaceholder(site.email) ? <span class="ph">{site.email}</span> : <a href={`mailto:${site.email}`}>{site.email}</a>}</li>
-        <li>{isPlaceholder(site.phone) ? <span class="ph">{site.phone}</span> : <a href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phone}</a>}</li>
-        <li><span class="ph">{site.company.city}</span></li>
+        {site.phone && <li><a href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phone}</a></li>}
+        <li><a href="/bestellen">Anfrage starten</a></li>
       </ul>
     </div>
 

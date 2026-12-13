@@ -13,14 +13,16 @@ export const site = {
     'Professionelle Websites für Selbstständige und kleine Betriebe in der Schweiz. Onepager ab CHF 999 zum Fixpreis, ohne Offerten-Pingpong und ohne Meeting-Marathon.',
   locale: 'de-CH',
   email: 'hallo@tadaa-webdesign.ch',
-  phone: PLACEHOLDER('Telefonnummer'),
+  phone: null as string | null, // no public phone number (decided 2026-12-13)
   company: {
-    legalName: PLACEHOLDER('Rechtsform und Firmenname, z. B. Einzelunternehmen / GmbH'),
-    street: PLACEHOLDER('Strasse und Nr.'),
-    city: PLACEHOLDER('PLZ und Ort'),
-    uid: PLACEHOLDER('UID-Nummer / Handelsregister, falls vorhanden'),
-    // Person name: legally required only in the Impressum (identity of the provider, UWG Art. 3
-    // Abs. 1 lit. s). Shown nowhere else on the website. With a GmbH it can be set to null.
+    // Einzelunternehmen, not in the commercial register (decided 2026-12-13).
+    // Name and address appear ONLY in Impressum and Datenschutz (legally required:
+    // UWG Art. 3 Abs. 1 lit. s, DSG Art. 19). Nowhere else on the website.
+    legalName: 'tadaa! webdesign',
+    legalForm: 'Einzelunternehmen (nicht im Handelsregister eingetragen)',
+    street: 'Luzernstrasse 3',
+    city: '6102 Malters',
+    uid: null as string | null,
     owner: 'Samuel Krummenacher' as string | null,
   },
   social: {

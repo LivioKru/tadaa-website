@@ -1,31 +1,59 @@
 ---
 import Legal from '../layouts/Legal.astro';
 import { site } from '../data/site';
+const c = site.company;
+const mail = site.email;
 ---
 <Legal title="Datenschutz" description="Datenschutzerklärung von tadaa! webdesign.">
-  <p>Wir behandeln deine Daten so, wie wir unsere eigenen behandelt haben möchten: sparsam und nur für das, wofür du sie uns gibst. Diese Erklärung richtet sich nach dem Schweizer Datenschutzgesetz (DSG).</p>
+  <p>Wir behandeln deine Daten so, wie wir unsere eigenen behandelt haben möchten: sparsam und nur für das, wofür du sie uns gibst. Diese Erklärung richtet sich nach dem Schweizer Datenschutzgesetz (DSG). Sie gilt für diese Website, für Anfragen und Aufträge und für unsere Kontaktaufnahme mit Betrieben.</p>
 
-  <h2>Verantwortliche Stelle</h2>
-  <p><span class="ph">{site.company.legalName}</span>, <span class="ph">{site.company.street}</span>, <span class="ph">{site.company.city}</span>, <a href={`mailto:${site.email}`}>{site.email}</a></p>
+  <h2>Verantwortlich</h2>
+  <p>
+    {c.legalName}, {c.owner && <>Inhaber {c.owner}, </>}{c.street}, {c.city}, Schweiz<br />
+    E-Mail: <a href={`mailto:${mail}`}>{mail}</a>
+  </p>
+  <p>Für alle Fragen zum Datenschutz und für deine Rechte erreichst du uns unter dieser Adresse.</p>
 
   <h2>Welche Daten wir bearbeiten</h2>
   <ul>
-    <li><strong>Bestell- und Anfrageformular:</strong> Angaben zu deinem Unternehmen, deinen Wünschen und deine Kontaktdaten (Name, E-Mail, optional Telefon). Wir verwenden sie, um deine Anfrage zu bearbeiten, dich zu kontaktieren und einen allfälligen Auftrag abzuwickeln.</li>
-    <li><strong>Server-Logs:</strong> Beim Aufruf der Website speichert der Hosting-Anbieter technisch notwendige Daten wie IP-Adresse, Zeitpunkt und aufgerufene Seite, um den sicheren Betrieb zu gewährleisten. <span class="ph">[PLATZHALTER: Hosting-Anbieter, Serverstandort und Aufbewahrungsdauer der Logs]</span></li>
+    <li><strong>Besuch der Website:</strong> Beim Aufruf der Website verarbeitet unser Hosting-Anbieter technisch notwendige Daten wie IP-Adresse, Zeitpunkt, aufgerufene Seite und Browsertyp. Das ist nötig, damit die Website ausgeliefert werden kann und vor Angriffen geschützt ist. Wir werten diese Daten nicht aus und verknüpfen sie nicht mit dir.</li>
+    <li><strong>Bestell- und Anfrageformular:</strong> Angaben zu deinem Betrieb, deinen Wünschen und deine Kontaktdaten (Name, E-Mail, optional Telefon). Wir verwenden sie, um deine Anfrage zu beantworten und einen allfälligen Auftrag abzuwickeln. Zum Schutz vor Missbrauch wird deine IP-Adresse dabei für höchstens 10 Minuten gespeichert, um zu viele Anfragen in kurzer Zeit zu verhindern.</li>
+    <li><strong>E-Mail:</strong> Wenn du uns schreibst, bearbeiten wir deine Nachricht und deine Kontaktdaten, um dir zu antworten.</li>
+    <li><strong>Aufträge:</strong> Für Kundinnen und Kunden bearbeiten wir zusätzlich die Daten, die für Umsetzung, Rechnung und Buchhaltung nötig sind, sowie die Inhalte, die du uns für deine Website gibst.</li>
   </ul>
+
+  <h2>Kontaktaufnahme mit Betrieben</h2>
+  <p>Wir schreiben kleine Betriebe an, die keine oder eine veraltete Website haben. Dafür verwenden wir nur öffentlich zugängliche Geschäftsangaben, zum Beispiel aus OpenStreetMap oder von der bisherigen Website eines Betriebs: Name des Betriebs, Branche, Adresse, geschäftliche Kontaktdaten und öffentlich sichtbare Merkmale der Website. Wir schreiben jeden Betrieb einzeln an und verschicken keine Massenmails.</p>
+  <p>Wenn du keine weiteren Nachrichten von uns möchtest, genügt eine kurze Antwort. Wir melden uns dann nicht mehr und behalten nur einen Sperrvermerk, damit wir dich nicht versehentlich erneut anschreiben.</p>
 
   <h2>Keine Tracker, keine Werbe-Cookies</h2>
   <p>Wir setzen keine Analyse- oder Werbe-Tools ein und laden keine Schriften oder Skripte von Drittanbietern. Damit dein Formular-Entwurf beim Neuladen nicht verloren geht, speichert dein Browser ihn vorübergehend im Sitzungsspeicher (sessionStorage). Er wird beim Schliessen des Tabs gelöscht und nicht an uns übertragen, bevor du die Anfrage absendest.</p>
 
-  <h2>Weitergabe</h2>
-  <p>Wir geben deine Daten nicht an Dritte weiter, ausser an Dienstleister, die wir für den Betrieb brauchen (z. B. Hosting, E-Mail). <span class="ph">[PLATZHALTER: Liste der Auftragsbearbeiter, inkl. allfälliger Bekanntgabe ins Ausland]</span></p>
+  <h2>Dienstleister und Bekanntgabe ins Ausland</h2>
+  <p>Wir verkaufen deine Daten nicht und geben sie nur an Dienstleister weiter, die wir für den Betrieb brauchen. Sie bearbeiten die Daten in unserem Auftrag:</p>
+  <ul>
+    <li><strong>Cloudflare, Inc. (USA):</strong> Hosting der Website, Zwischenspeicherung von Anfragen bis zur Übernahme in unser System, Weiterleitung von E-Mails an unsere Adresse.</li>
+    <li><strong>Google LLC (USA):</strong> Unser E-Mail-Postfach (Gmail).</li>
+  </ul>
+  <p>Beide Anbieter können Daten auch ausserhalb der Schweiz bearbeiten, insbesondere in den USA. Beide sind unter dem Swiss-U.S. Data Privacy Framework zertifiziert, das der Bundesrat als angemessenen Datenschutz anerkannt hat. Anfragen aus dem Formular übernehmen wir anschliessend in unser eigenes, lokal betriebenes System und löschen sie beim Hosting-Anbieter.</p>
 
   <h2>Aufbewahrung</h2>
-  <p><span class="ph">[PLATZHALTER: Aufbewahrungsdauer für Anfragen ohne Auftrag und für Kundendaten (gesetzliche Aufbewahrungspflichten)]</span></p>
+  <ul>
+    <li>Anfragen, aus denen kein Auftrag entsteht: höchstens 12 Monate.</li>
+    <li>Angaben zu angeschriebenen Betrieben ohne Antwort: höchstens 12 Monate, ein Sperrvermerk nach Widerspruch so lange wie nötig.</li>
+    <li>Auftrags- und Buchhaltungsunterlagen: 10 Jahre, wie es das Gesetz verlangt (Art. 958f OR).</li>
+  </ul>
+  <p>Danach löschen oder anonymisieren wir die Daten.</p>
+
+  <h2>Sicherheit</h2>
+  <p>Die Website ist nur verschlüsselt (HTTPS) erreichbar. Zugriff auf deine Daten haben nur wir. Wir schützen sie mit angemessenen technischen und organisatorischen Massnahmen.</p>
 
   <h2>Deine Rechte</h2>
-  <p>Du kannst jederzeit Auskunft über deine bei uns gespeicherten Daten verlangen und sie berichtigen oder löschen lassen. Schreib uns dazu an <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+  <p>Du kannst jederzeit Auskunft über deine bei uns gespeicherten Daten verlangen, sie berichtigen oder löschen lassen, der Bearbeitung widersprechen und deine Daten herausverlangen, soweit das Gesetz es vorsieht. Schreib uns dazu an <a href={`mailto:${mail}`}>{mail}</a>. Wenn du findest, dass wir deine Daten nicht richtig bearbeiten, kannst du dich beim Eidgenössischen Datenschutz- und Öffentlichkeitsbeauftragten (EDÖB) beschweren.</p>
+
+  <h2>Änderungen</h2>
+  <p>Wir passen diese Erklärung an, wenn sich unsere Abläufe oder das Recht ändern. Es gilt die jeweils hier veröffentlichte Fassung.</p>
 
   <h2>Stand</h2>
-  <p><span class="ph">[PLATZHALTER: Datum]</span></p>
+  <p>13. Dezember 2026</p>
 </Legal>

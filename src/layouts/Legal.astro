@@ -1,16 +1,17 @@
 ---
 import Base from './Base.astro';
 import PageHeader from '../components/PageHeader.astro';
-interface Props { title: string; description?: string }
-const { title, description } = Astro.props;
+interface Props { title: string; description?: string; draft?: boolean }
+const { title, description, draft = false } = Astro.props;
 ---
-<Base title={title} description={description}>
+<!-- Legal pages are kept out of search engines (owner name only where legally required, not findable via Google). -->
+<Base title={title} description={description} noindex>
   <PageHeader title={title} />
   <div class="wrap">
     <article class="legal">
-      <div class="legal__warn" role="note">
+      {draft && <div class="legal__warn" role="note">
         <strong>Entwurf mit Platzhaltern.</strong> Dieser Text ist nicht rechtsverbindlich und muss vor der Veröffentlichung mit den echten Unternehmensdaten ergänzt und rechtlich geprüft werden.
-      </div>
+      </div>}
       <div class="legal__body"><slot /></div>
     </article>
   </div>
