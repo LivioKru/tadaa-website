@@ -1,0 +1,10 @@
+# Cloudflare Pages: tadaa-webdesign (https://tadaa-webdesign.ch, fallback https://tadaa-webdesign.pages.dev)
+# Deploy: SITE_URL=https://tadaa-webdesign.ch npm run build && npx wrangler pages deploy --project-name tadaa-webdesign --branch main
+# Secret OS_SYNC_TOKEN: npx wrangler pages secret put OS_SYNC_TOKEN --project-name tadaa-webdesign
+name = "tadaa-webdesign"
+pages_build_output_dir = "./dist"
+compatibility_date = "2026-12-01"
+
+[[kv_namespaces]]
+binding = "INQUIRIES"
+id = "0cc49b81cdec472c9c982ce73621a233"

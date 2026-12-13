@@ -7,13 +7,13 @@ const c = site.company;
   <h2>Verantwortlich für den Inhalt</h2>
   <p>
     <span class="ph">{c.legalName}</span><br />
-    {c.owner}<br />
+    {c.owner && <>Inhaber: {c.owner}<br /></>}
     <span class="ph">{c.street}</span><br />
     <span class="ph">{c.city}</span><br />
     Schweiz
   </p>
   <h2>Kontakt</h2>
-  <p>E-Mail: <span class="ph">{site.email}</span><br />Telefon: <span class="ph">{site.phone}</span></p>
+  <p>E-Mail: <a href={`mailto:${site.email}`}>{site.email}</a><br />Telefon: <span class="ph">{site.phone}</span></p>
   <h2>Unternehmensangaben</h2>
   <p><span class="ph">{c.uid}</span></p>
   <h2>Haftungsausschluss</h2>

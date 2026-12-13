@@ -6,7 +6,7 @@ import { site } from '../data/site';
   <p>Wir behandeln deine Daten so, wie wir unsere eigenen behandelt haben möchten: sparsam und nur für das, wofür du sie uns gibst. Diese Erklärung richtet sich nach dem Schweizer Datenschutzgesetz (DSG).</p>
 
   <h2>Verantwortliche Stelle</h2>
-  <p><span class="ph">{site.company.legalName}</span>, <span class="ph">{site.company.street}</span>, <span class="ph">{site.company.city}</span>, <span class="ph">{site.email}</span></p>
+  <p><span class="ph">{site.company.legalName}</span>, <span class="ph">{site.company.street}</span>, <span class="ph">{site.company.city}</span>, <a href={`mailto:${site.email}`}>{site.email}</a></p>
 
   <h2>Welche Daten wir bearbeiten</h2>
   <ul>
@@ -24,7 +24,7 @@ import { site } from '../data/site';
   <p><span class="ph">[PLATZHALTER: Aufbewahrungsdauer für Anfragen ohne Auftrag und für Kundendaten (gesetzliche Aufbewahrungspflichten)]</span></p>
 
   <h2>Deine Rechte</h2>
-  <p>Du kannst jederzeit Auskunft über deine bei uns gespeicherten Daten verlangen und sie berichtigen oder löschen lassen. Schreib uns dazu an <span class="ph">{site.email}</span>.</p>
+  <p>Du kannst jederzeit Auskunft über deine bei uns gespeicherten Daten verlangen und sie berichtigen oder löschen lassen. Schreib uns dazu an <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
 
   <h2>Stand</h2>
   <p><span class="ph">[PLATZHALTER: Datum]</span></p>

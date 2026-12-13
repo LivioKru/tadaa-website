@@ -1,7 +1,7 @@
 ---
 import { faq } from '../data/faq';
 import Icon from './Icon.astro';
-interface Props { head?: boolean; pick?: string[]; tone?: 'weiss' }
+interface Props { head?: boolean; pick?: string[]; tone?: 'weiss' | 'kreide' }
 const { head = true, pick, tone } = Astro.props;
 const groups = pick
   ? [{ title: '', items: pick.map((q) => faq.flatMap((g) => g.items).find((i) => i.q === q)!).filter(Boolean) }]
